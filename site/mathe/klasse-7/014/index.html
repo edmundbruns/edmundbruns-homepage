@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 014 · Dreisatz | SOL Mathematik 7</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dr. Edmund Bruns">
+  <meta property="og:title" content="Modul 014 · Dreisatz | SOL Mathematik 7">
+  <meta property="og:description" content="Was kosten 7 Hefte, wenn 3 Hefte 4,50 € kosten? Mit dem Dreisatz rechnest du in drei Schritten jede proportionale Aufgabe aus.">
+  <meta property="og:image" content="https://www.edmundbruns.com/assets/og/og-mathe.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mathe, die man verstehen kann">
+  <meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Was kosten 7 Hefte, wenn 3 Hefte 4,50 € kosten? Mit dem Dreisatz rechnest du in drei Schritten jede proportionale Aufgabe aus.">
+<link rel="canonical" href="https://www.edmundbruns.com/mathe/klasse-7/014/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#115e59">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--brand:#5b3fa0;--brand2:#3d2a73;--soft:#efeafb;--ink:#1c1830;--muted:#5a5670;--line:#d6d0e6;--paper:#f6f4fb;--card:#fff;
+--good:#166534;--goodbg:#ecfdf3;--bad:#991b1b;--badbg:#fff1f1;--warn:#8a4b06;--warnbg:#fff7e6;--focus:#f59e0b;--r:16px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+body.easy{font-size:19px;line-height:1.8;letter-spacing:.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+a{color:var(--brand)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.hero{background:linear-gradient(120deg,var(--brand2),var(--brand));color:#fff;padding:22px 0 30px}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:.95rem}.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{background:#fff;color:var(--ink);border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
+.hero-main{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:18px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:700;opacity:.85;margin:0}
+.hero h1{font-size:clamp(1.8rem,4.6vw,3rem);line-height:1.1;margin:.2em 0 .3em}
+.lead{margin:0;max-width:640px;opacity:.95}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 20px;text-align:center;min-width:150px;display:flex;flex-direction:column}
+.badge strong{font-size:2rem;line-height:1.2}
+.progress{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.prog-in{display:flex;align-items:center;gap:14px;padding:10px 18px}
+.track{flex:1;height:10px;background:#e6e1f2;border-radius:9px;overflow:hidden}#bar{height:100%;width:0;background:var(--brand);transition:width .4s}
+#progText{font-size:.85rem;font-weight:700;white-space:nowrap}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:22px;padding-top:22px;padding-bottom:30px;align-items:start}
+#nav{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;position:sticky;top:60px;display:flex;flex-direction:column}
+#nav a{text-decoration:none;color:var(--ink);font-weight:600;padding:8px 12px;border-radius:10px;font-size:.95rem}
+#nav a.done::after{content:" ✓";color:var(--good)}#nav a.active{background:var(--soft);color:var(--brand2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.sec h2{margin:0 0 .6em;font-size:1.6rem}.sec h3{margin:1.2em 0 .4em}
+.facts,.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+.facts>div,.summary>div{background:var(--soft);border:1px solid #ddd3f3;border-radius:12px;padding:10px 12px}
+.facts b,.summary b{display:block;font-size:.85rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inp{display:block;margin:0 0 14px}.inp>span:first-child{display:block;font-weight:700;margin-bottom:4px}
+.inp small{display:block;color:var(--muted);font-size:.82rem;margin-top:4px}
+input[type=text],input[type=email],input:not([type]),input[inputmode]{width:100%;font:inherit;padding:11px 12px;border:2px solid #b9b2cc;border-radius:10px;background:#fff;color:var(--ink)}
+input:disabled{background:#f2f0f6}
+.inrow{display:flex;align-items:center;gap:8px}.inrow input{max-width:260px}.unit{font-weight:700}
+.inputs{display:flex;flex-wrap:wrap;gap:4px 18px}.inputs .inp{min-width:180px}
+fieldset{border:0;padding:0;margin:0 0 12px}legend{font-weight:700;margin-bottom:6px}
+.ways{display:flex;flex-wrap:wrap;gap:8px}.ways legend{width:100%}
+.way,.chip,.opt{position:relative;cursor:pointer}
+.way input,.chip input{position:absolute;opacity:0;pointer-events:none}
+.way span,.chip span{display:inline-block;border:2px solid #b9b2cc;border-radius:12px;padding:9px 14px;font-weight:700;background:#fff}
+.way input:checked+span,.chip input:checked+span{border-color:var(--brand);background:var(--soft);box-shadow:0 0 0 2px var(--brand) inset}
+.way input:focus-visible+span,.chip input:focus-visible+span{outline:3px solid var(--focus)}
+.chip span{padding:6px 12px;font-size:.92rem;margin:0 6px 6px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#fff}
+.opt input{margin-top:5px;accent-color:var(--brand);width:18px;height:18px}
+.note{background:var(--soft);border-left:5px solid var(--brand);padding:10px 14px;border-radius:10px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:11px;padding:10px 18px;background:var(--brand);color:#fff;cursor:pointer}
+.btn:hover{background:var(--brand2)}.btn.ghost{background:#ece8f5;color:var(--ink)}.btn.ghost:hover{background:#ddd5ee}
+.btn.big{padding:13px 26px;font-size:1.05rem}.btn:disabled{opacity:.55;cursor:default}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+.fb{margin:10px 0 0;min-height:1em}.fb:empty{display:none}
+.fb.good,.fb.bad,.fb.hint{padding:10px 14px;border-radius:10px}
+.fb.good{background:var(--goodbg);color:var(--good)}.fb.bad{background:var(--badbg);color:var(--bad)}.fb.hint{background:var(--warnbg);color:var(--warn)}
+.fb ul{margin:.4em 0 0;padding-left:1.2em}
+.task{border:1px solid var(--line);border-left:6px solid var(--brand);border-radius:14px;padding:16px 18px;margin:14px 0;background:#fdfcff}
+.task.solved{border-left-color:var(--good)}
+.thead{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tag{font-size:.75rem;font-weight:700;background:var(--soft);color:var(--brand2);border-radius:20px;padding:2px 10px}.tag.plain{background:#eee}.tag.ok{background:var(--goodbg);color:var(--good)}
+.q{margin:0 0 10px}.hints .hint{background:#fffbea;border:1px solid #f5e3a3;border-radius:10px;padding:8px 12px;margin-top:8px}.hint.sol{background:#f0f9ff;border-color:#bfe0f5}
+.merk{background:var(--soft);border:2px solid var(--brand);border-radius:14px;padding:12px 16px;margin:14px 0}.merk b:first-child{color:var(--brand2)}
+.goals li{margin:.3em 0}.terms div{margin:0 0 8px}.terms dt{font-weight:700}.terms dd{margin:0;color:var(--muted)}
+.steps li{margin:8px 0;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.story{font-size:1.02rem}.video{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;margin-bottom:14px;background:#000}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.95em;margin:0 .15em;line-height:1.15}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+.big-math{font-size:1.35rem;font-weight:700}
+.lc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.viz{width:100%;max-width:520px;height:auto;display:block;margin:8px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:10px 0}.ctl label{font-weight:700}
+.ctl input[type=range]{width:220px;accent-color:var(--brand)}
+.ctl select{font:inherit;padding:8px;border-radius:10px;border:2px solid #b9b2cc}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:34px;color:var(--muted);font-size:.9rem}
+table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{border:1px solid var(--line);padding:6px 12px;text-align:center}table.tab th{background:var(--soft)}
+@media (max-width:860px){.layout{grid-template-columns:1fr}#nav{position:static;flex-direction:row;overflow-x:auto;gap:4px;padding:8px;-webkit-overflow-scrolling:touch}#nav a{white-space:nowrap}
+.hero-main{flex-direction:column;align-items:flex-start}.badge{flex-direction:row;gap:10px;align-items:baseline;min-width:0}.badge strong{font-size:1.3rem}}
+@media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
+@media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
+
+:root{--brand:#0f766e;--brand2:#115e59;--soft:#e6f4f1;--line:#c9e4de;--paper:#f3faf8}.track{background:#d5ece7}#nav a.active{color:#115e59}.facts>div,.summary>div{border-color:#c6e3dc}.merk{border-color:#0f766e}.merk b:first-child{color:#115e59}.btn.ghost{background:#e1f1ed}.btn.ghost:hover{background:#cde7e0}input:not([type]),input[inputmode],.way span,.chip span{border-color:#acd0c8}input:disabled{background:#eef6f4}.layout>*,main,.card,.sec{min-width:0}.card table{max-width:100%}
+</style>
+<script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
+window.ebSend=async function(url,payload){var r,t="",j=null;
+ try{r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});t=await r.text();}
+ catch(e){return{ok:false,msg:"Keine Verbindung zum Auswertungssystem. Prüfe das Internet und versuche es noch einmal."};}
+ try{j=JSON.parse(t);}catch(e){}
+ if(j&&(j.ok===true||/^(ok|gespeichert|success)$/i.test(String(j.status||""))))return{ok:true,data:j};
+ return{ok:false,msg:(j&&(j.error||j.message))?String(j.error||j.message):"Das Auswertungssystem hat die Abgabe nicht bestätigt."};};
+</script>
+</head>
+<body>
+<div id="app"><noscript><p style="padding:20px">Dieses Lernmodul braucht JavaScript. Bitte aktiviere JavaScript in deinem Browser.</p></noscript></div>
+<script>
+/* SOL Mathe 8 · Rechenhilfen (Brüche, Terme, Zufall). Läuft im Browser und in Node. */
+var M = (function () {
+  'use strict';
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a || 1; }
+  function lcm(a, b) { return Math.abs(a * b) / gcd(a, b); }
+  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function shuffle(arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function nz(a, b) { var v; do { v = rnd(a, b); } while (v === 0); return v; }
+
+  /* Bruch {n,d} immer mit d>0 */
+  function F(n, d) { if (d === undefined) d = 1; if (d === 0) throw new Error('Nenner 0'); if (d < 0) { n = -n; d = -d; } return { n: n, d: d }; }
+  function red(f) { var g = gcd(f.n, f.d); return F(f.n / g, f.d / g); }
+  function fmul(a, b) { return red(F(a.n * b.n, a.d * b.d)); }
+  function fdiv(a, b) { return red(F(a.n * b.d, a.d * b.n)); }
+  function fadd(a, b) { return red(F(a.n * b.d + b.n * a.d, a.d * b.d)); }
+  function feq(a, b) { return a.n * b.d === b.n * a.d; }
+  function isReduced(f) { return gcd(f.n, f.d) === 1; }
+  function fstr(f) { f = red(f); return f.d === 1 ? String(f.n) : f.n + '/' + f.d; }
+  function fhtml(f, keep) {
+    if (!keep) f = red(f);
+    if (f.d === 1) return '<span class="num">' + fmtNum(f.n) + '</span>';
+    var s = f.n < 0 ? '−' : '';
+    return s + '<span class="frac"><span>' + Math.abs(f.n) + '</span><span>' + f.d + '</span></span>';
+  }
+  function fmtNum(x, dec) {
+    if (dec === undefined) { var r = Math.round(x * 1e6) / 1e6; dec = (String(r).split('.')[1] || '').length; }
+    var s = Math.abs(x).toFixed(dec).replace('.', ',');
+    var parts = s.split(','); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return (x < 0 ? '−' : '') + parts.join(',');
+  }
+
+  function clean(s) {
+    return String(s == null ? '' : s).trim()
+      .replace(/[−–—]/g, '-').replace(/[·×⋅]/g, '*').replace(/:/g, '/').replace(/÷/g, '/')
+      .replace(/\s+/g, ' ');
+  }
+  /* Zahl aus Eingabe: "1,5" "1.5" "-3" "1 000" ; null wenn keine Zahl */
+  function parseNum(s) {
+    s = clean(s).replace(/\s(?=\d{3}\b)/g, '').replace(/(mm²|cm²|dm²|m²|cm³|dm³|m³|mm|cm|dm|km|m|€|%|°|grad)$/i, '').trim();
+    if (!/^[+-]?(\d+([.,]\d+)?|[.,]\d+)$/.test(s)) return null;
+    return parseFloat(s.replace(',', '.'));
+  }
+  /* Bruch aus Eingabe: "3/4", "-3/4", "1 1/2", "0,75", "2" ; null wenn ungültig */
+  function parseFrac(s) {
+    s = clean(s);
+    var m;
+    if ((m = s.match(/^([+-])?\s*(\d+)\s+(\d+)\s*\/\s*(\d+)$/))) { var d = +m[4]; if (!d) return null; var f = F(+m[2] * d + +m[3], d); if (m[1] === '-') f.n = -f.n; f.mixed = true; return f; }
+    if ((m = s.match(/^([+-])?\s*\(?\s*(\d+)\s*\/\s*(\d+)\s*\)?$/))) { if (!+m[3]) return null; var g = F(+m[2], +m[3]); if (m[1] === '-') g.n = -g.n; return g; }
+    var x = parseNum(s); if (x === null) return null;
+    var den = 1; while (Math.abs(x * den - Math.round(x * den)) > 1e-9 && den < 1e6) den *= 10;
+    var r = red(F(Math.round(x * den), den)); r.decimal = true; return r;
+  }
+
+  /* ---------- Terme: Parser und Auswertung ---------- */
+  function tokenize(s) {
+    s = clean(s).toLowerCase().replace(/²/g, '^2').replace(/³/g, '^3').replace(/,/g, '.');
+    var out = [], i = 0;
+    while (i < s.length) {
+      var c = s[i];
+      if (c === ' ') { i++; continue; }
+      if (/[0-9.]/.test(c)) { var j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; var num = s.slice(i, j); if (!/^\d*\.?\d+$|^\d+\.$/.test(num)) throw new Error('Zahl'); out.push({ t: 'n', v: parseFloat(num) }); i = j; continue; }
+      if (/[a-z]/.test(c)) { out.push({ t: 'v', v: c }); i++; continue; }
+      if ('+-*/^()'.indexOf(c) >= 0) { out.push({ t: c }); i++; continue; }
+      throw new Error('Zeichen ' + c);
+    }
+    /* implizite Multiplikation: 3x, 2(, )(, x(, )x, xy */
+    var res = [];
+    for (var k = 0; k < out.length; k++) {
+      var a = out[k - 1], b = out[k];
+      if (a && (a.t === 'n' || a.t === 'v' || a.t === ')') && (b.t === 'n' || b.t === 'v' || b.t === '(') && !(a.t === 'n' && b.t === 'n')) res.push({ t: '*' });
+      res.push(b);
+    }
+    return res;
+  }
+  function parseTerm(s) {
+    var tk = tokenize(s), p = 0;
+    if (!tk.length) throw new Error('leer');
+    function peek() { return tk[p]; }
+    function eat(t) { if (!tk[p] || tk[p].t !== t) throw new Error('erwartet ' + t); p++; }
+    function expr() { var n = term(); while (peek() && (peek().t === '+' || peek().t === '-')) { var op = tk[p++].t; n = { op: op, a: n, b: term() }; } return n; }
+    function term() { var n = unary(); while (peek() && (peek().t === '*' || peek().t === '/')) { var op = tk[p++].t; n = { op: op, a: n, b: unary() }; } return n; }
+    function unary() { if (peek() && (peek().t === '-' || peek().t === '+')) { var op = tk[p++].t; var u = unary(); return op === '-' ? { op: 'neg', a: u } : u; } return power(); }
+    function power() { var b = atom(); if (peek() && peek().t === '^') { p++; var e = unary(); return { op: '^', a: b, b: e }; } return b; }
+    function atom() {
+      var t = peek(); if (!t) throw new Error('Ende');
+      if (t.t === 'n') { p++; return { num: t.v }; }
+      if (t.t === 'v') { p++; return { v: t.v }; }
+      if (t.t === '(') { p++; var e = expr(); eat(')'); return e; }
+      throw new Error('unerwartet');
+    }
+    var tree = expr(); if (p !== tk.length) throw new Error('Rest');
+    return tree;
+  }
+  function evalTree(n, env) {
+    if (n.num !== undefined) return n.num;
+    if (n.v !== undefined) { if (!(n.v in env)) throw new Error('Variable ' + n.v); return env[n.v]; }
+    var a = evalTree(n.a, env);
+    if (n.op === 'neg') return -a;
+    var b = evalTree(n.b, env);
+    switch (n.op) { case '+': return a + b; case '-': return a - b; case '*': return a * b; case '/': return a / b; case '^': return Math.pow(a, b); }
+    throw new Error('op');
+  }
+  function varsOf(n, set) { set = set || {}; if (!n) return set; if (n.v) set[n.v] = 1; varsOf(n.a, set); varsOf(n.b, set); return set; }
+  /* gleichwertige Terme? prüft an mehreren Stellen */
+  function termEq(s1, s2) {
+    var t1, t2; try { t1 = parseTerm(s1); t2 = parseTerm(s2); } catch (e) { return false; }
+    var vs = Object.keys(Object.assign(varsOf(t1), varsOf(t2)));
+    var pts = [-2.5, -1.3, 0.7, 1.9, 3.1, 4.6];
+    for (var i = 0; i < pts.length; i++) {
+      var env = {}; vs.forEach(function (v, k) { env[v] = pts[(i + k * 2) % pts.length] + k * 0.37; });
+      var a = evalTree(t1, env), b = evalTree(t2, env);
+      if (!isFinite(a) || !isFinite(b) || Math.abs(a - b) > 1e-7 * Math.max(1, Math.abs(a))) return false;
+    }
+    return true;
+  }
+  function termValid(s) { try { parseTerm(s); return true; } catch (e) { return false; } }
+  /* Term schön darstellen: 3x^2 -> 3x², * -> · */
+  function tpretty(s) { return String(s).replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\*/g, '·').replace(/-/g, '−'); }
+  /* lineares Glied a·x mit Vorzeichen für Ausgabe */
+  function mono(c, v, first) {
+    if (c === 0) return first ? '0' : '';
+    var sign = c < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + ');
+    var a = Math.abs(c), core = v ? ((a === 1 ? '' : a) + v) : String(a);
+    return sign + core;
+  }
+  function poly(coeffs) { /* [[c,'x²'],[c,'x'],[c,'']] */
+    var s = '', first = true;
+    coeffs.forEach(function (p) { if (p[0] === 0) return; s += mono(p[0], p[1], first); first = false; });
+    return s || '0';
+  }
+
+  function check(inp, raw) {
+    raw = String(raw == null ? '' : raw).trim();
+    if (inp.kind === 'mc') return raw === '' ? { ok: false, empty: true } : { ok: +raw === inp.answer };
+    if (!raw) return { ok: false, empty: true };
+    if (inp.kind === 'num') { var x = parseNum(raw); if (x === null) return { ok: false, msg: 'Gib eine Zahl ein, zum Beispiel 12 oder 3,5.' }; return { ok: Math.abs(x - inp.answer) <= (inp.tol != null ? inp.tol : 1e-9) }; }
+    if (inp.kind === 'frac') {
+      var f = parseFrac(raw); if (!f) return { ok: false, msg: 'Schreibe den Bruch so: 3/4. Ein gemischter Bruch geht so: 1 1/2.' };
+      var ans = F(inp.answer.n, inp.answer.d);
+      if (!feq(f, ans)) return { ok: false };
+      if (inp.reduce && !f.decimal && !f.mixed && !isReduced(f)) return { ok: false, almost: true, msg: 'Richtig gerechnet. Kürze das Ergebnis noch vollständig.' };
+      return { ok: true };
+    }
+    if (inp.kind === 'term') {
+      if (!termValid(raw)) return { ok: false, msg: 'Der Term ist nicht lesbar. Beispiel: 3x + 12 oder 4(x − 2). Für „hoch 2“ schreibst du x^2.' };
+      if (!termEq(raw, inp.answer)) return { ok: false };
+      if (inp.form === 'expanded' && /\(/.test(raw)) return { ok: false, almost: true, msg: 'Der Term ist gleichwertig, aber noch nicht ausmultipliziert. Löse die Klammer auf.' };
+      if (inp.form === 'factored') { var tr = parseTerm(raw); while (tr.op === 'neg') tr = tr.a; if (!/\(/.test(raw) || (tr.op !== '*' && tr.op !== '^')) return { ok: false, almost: true, msg: 'Gleichwertig, aber noch nicht als Produkt geschrieben. Schreibe den Term als Produkt mit Klammer.' }; }
+      if (inp.form === 'factored' && !/\(/.test(raw)) return { ok: false, almost: true, msg: 'Gleichwertig, aber noch nicht ausgeklammert. Schreibe den Term als Produkt mit Klammer.' };
+      if (inp.factor) {
+        var z = clean(raw).toLowerCase().replace(/\s+/g, '').replace(/\*/g, ''), fct = String(inp.factor).toLowerCase().replace(/\s+/g, '');
+        if (!(z.indexOf(fct + '(') === 0 || (z.slice(-fct.length - 1) === ')' + fct && z.charAt(0) === '('))) return { ok: false, almost: true, msg: 'Gleichwertig, aber du kannst noch mehr ausklammern. Klammere den größten gemeinsamen Faktor aus.' };
+      }
+      if (inp.form === 'simplified' && inp.maxTerms && (clean(raw).replace(/^[-+]/, '').split(/[+-]/).length > inp.maxTerms)) return { ok: false, almost: true, msg: 'Gleichwertig, aber du kannst noch weiter zusammenfassen.' };
+      return { ok: true };
+    }
+    if (inp.kind === 'text') { var opts = [].concat(inp.answer).map(function (a) { return String(a).toLowerCase(); }); return { ok: opts.indexOf(raw.toLowerCase()) >= 0 }; }
+    return { ok: false };
+  }
+  return { check: check, gcd: gcd, lcm: lcm, rnd: rnd, nz: nz, pick: pick, shuffle: shuffle, F: F, red: red, fmul: fmul, fdiv: fdiv, fadd: fadd, feq: feq,
+    isReduced: isReduced, fstr: fstr, fhtml: fhtml, fmtNum: fmtNum, clean: clean, parseNum: parseNum, parseFrac: parseFrac,
+    parseTerm: parseTerm, evalTree: evalTree, termEq: termEq, termValid: termValid, tpretty: tpretty, mono: mono, poly: poly };
+})();
+if (typeof module !== 'undefined') module.exports = M;
+
+</script>
+<script>
+window.CONFIG = {"jahrgang": "7", "endpoint": "https://script.google.com/macros/s/AKfycbxpbjq4u7xOEi94XymjPmODt4KIoBf1XvAVzBK-DMk21X8usQOQyz3LMQd5k41h41Ru/exec", "iservDomain": "", "version": "1.0.0", "backUrl": "../index.html"};
+/* Modul 014 (Klasse 7) · Dreisatz */
+var MODULE = (function () {
+  var LINE = '#115e59', FILL = '#e6f4f1', ACC = '#d97706', HI = '#0f766e';
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function f(x) { return M.fmtNum(r2(x)); }
+  function eur(x) { return M.fmtNum(r2(x), 2) + ' €'; }
+  function tab(rows) { return '<div style="overflow-x:auto;max-width:calc(100vw - 72px)"><table class="tab">' + rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return i === 0 ? '<th>' + c + '</th>' : '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>'; }
+  /* Dreisatz-Schema: rows = [[links, rechts], ...], ops = [[op links, op rechts], ...] zwischen den Zeilen */
+  function schema(rows, ops, hiLast) {
+    var H = rows.length * 55 + 6, g = '<svg class="viz" viewBox="0 0 360 ' + H + '" role="img" aria-label="Dreisatz-Schema" style="max-width:420px">';
+    rows.forEach(function (r, i) {
+      var y = 15 + i * 55, last = hiLast && i === rows.length - 1;
+      g += '<rect x="58" y="' + y + '" width="112" height="34" rx="8" fill="' + FILL + '" stroke="' + LINE + '" stroke-width="1.5"/><text x="114" y="' + (y + 22) + '" font-size="14" font-weight="700" text-anchor="middle" fill="#1c1830">' + r[0] + '</text>';
+      g += '<text x="180" y="' + (y + 22) + '" font-size="16" text-anchor="middle" fill="' + LINE + '">→</text>';
+      g += '<rect x="190" y="' + y + '" width="112" height="34" rx="8" fill="' + (last ? '#fff4e0' : FILL) + '" stroke="' + (last ? ACC : LINE) + '" stroke-width="' + (last ? 2.5 : 1.5) + '"/><text x="246" y="' + (y + 22) + '" font-size="14" font-weight="700" text-anchor="middle" fill="#1c1830">' + r[1] + '</text>';
+      if (i < rows.length - 1 && ops[i]) {
+        g += '<line x1="48" y1="' + (y + 30) + '" x2="48" y2="' + (y + 50) + '" stroke="' + ACC + '" stroke-width="2"/><path d="M43 ' + (y + 49) + ' L53 ' + (y + 49) + ' L48 ' + (y + 57) + ' z" fill="' + ACC + '"/><text x="42" y="' + (y + 47) + '" font-size="13" font-weight="700" text-anchor="end" fill="#b45309">' + ops[i][0] + '</text>';
+        g += '<line x1="312" y1="' + (y + 30) + '" x2="312" y2="' + (y + 50) + '" stroke="' + ACC + '" stroke-width="2"/><path d="M307 ' + (y + 49) + ' L317 ' + (y + 49) + ' L312 ' + (y + 57) + ' z" fill="' + ACC + '"/><text x="318" y="' + (y + 47) + '" font-size="13" font-weight="700" fill="#b45309">' + ops[i][1] + '</text>';
+      }
+    });
+    return g + '</svg>';
+  }
+  function three(n, P, m, uL, fmtR, unitOne) {
+    var one = P / n;
+    return schema([[n + ' ' + uL[1], fmtR(P)], ['1 ' + uL[0], fmtR(one)], [m + ' ' + (m === 1 ? uL[0] : uL[1]), fmtR(one * m)]], [[': ' + n, ': ' + n], ['· ' + m, '· ' + m]], true);
+  }
+  var ITEMS = [['Heft', 'Hefte', [0.8, 1.2, 1.5, 0.9]], ['Kugel Eis', 'Kugeln Eis', [1.2, 1.5, 1.8, 2]], ['Brötchen', 'Brötchen', [0.4, 0.45, 0.5, 0.6]], ['Busfahrkarte', 'Busfahrkarten', [2.5, 2.8, 3.2]], ['Kinokarte', 'Kinokarten', [7.5, 8, 9.5]], ['Flasche Saft', 'Flaschen Saft', [1.3, 1.6, 2.4]]];
+  function addMist(P, n, m, ans) {
+    return function (v) {
+      var x = M.parseNum(v[v.length - 1]); if (x === null || Math.abs(x - ans) < 0.006) return null;
+      if (Math.abs(x - r2(P + (m - n))) < 0.006) return 'Du hast den Unterschied der Anzahlen einfach addiert. Beim Dreisatz rechnest du erst auf 1 herunter (teilen) und dann auf die gesuchte Anzahl hoch (malnehmen).';
+      if (Math.abs(x - r2(P * m)) < 0.006) return 'Du hast den Gesamtbetrag mit ' + m + ' multipliziert. Rechne zuerst aus, was <b>1</b> Stück kostet: ' + f(P) + ' : ' + n + '.';
+      return null;
+    };
+  }
+  var RECIPES = [
+    ['Pfannkuchen', 'Mehl', 'g', [50, 60, 75]], ['Pfannkuchen', 'Milch', 'ml', [100, 125, 150]], ['Nudelauflauf', 'Nudeln', 'g', [100, 125]], ['Nudelauflauf', 'Käse', 'g', [40, 50, 30]], ['Obstsalat', 'Äpfel', 'g', [80, 100, 120]], ['Kakao', 'Kakaopulver', 'g', [15, 20, 25]]];
+  var PROPS = ['Ein Heft kostet 1,20 €. Was kosten 7 Hefte?', '5 kg Kartoffeln kosten 4 €. Was kosten 8 kg?', 'Ein Drucker druckt 12 Seiten in einer Minute. Wie viele Seiten in 5 Minuten?', 'Für 4 Personen braucht man 200 g Reis. Wie viel für 6 Personen?'];
+  var NONPROPS = ['3 Maler streichen ein Haus in 8 Tagen. Wie lange brauchen 6 Maler?', 'Ein 10-jähriges Kind ist 1,40 m groß. Wie groß ist es mit 20 Jahren?', 'Ein Taxi kostet 4 € Grundgebühr plus 2 € pro km. Was kosten 10 km?', 'Ein Läufer schafft 100 m in 15 Sekunden. Wie lange braucht er für einen Marathon?', 'Ein Futtervorrat reicht für 4 Pferde 12 Tage. Wie lange reicht er für 6 Pferde?'];
+
+  var gen = {
+    einkauf: function (lvl) {
+      var it = M.pick(ITEMS), u = lvl <= 1 ? M.pick(it[2].filter(function (z) { return z >= 1; }).concat([2, 3])) : M.pick(it[2]), n = M.rnd(2, 6), m; do { m = M.rnd(2, 12); } while (m === n);
+      var P = r2(u * n), ans = r2(u * m);
+      return { skill: 'Dreisatz beim Einkauf', q: n + ' ' + it[1] + ' kosten ' + eur(P) + '. Was kosten ' + m + ' ' + (m === 1 ? it[0] : it[1]) + '?<br>Rechne mit dem Dreisatz: erst der Preis für 1 Stück, dann für ' + m + ' Stück.',
+        inputs: [{ kind: 'num', answer: u, tol: 0.005, label: 'Preis für 1 ' + it[0], unit: '€' }, { kind: 'num', answer: ans, tol: 0.005, label: 'Preis für ' + m + ' ' + it[1], unit: '€' }],
+        hints: ['Schreibe die drei Zeilen untereinander: ' + n + ' Stück → ' + eur(P) + ', 1 Stück → ?, ' + m + ' Stück → ?', '1 Stück kostet ' + eur(P) + ' : ' + n + ' = ' + eur(u) + '.', m + ' Stück kosten ' + eur(u) + ' · ' + m + '.'],
+        solution: three(n, P, m, [it[0], it[1]], eur) + n + ' ' + it[1] + ' → ' + eur(P) + '<br>1 ' + it[0] + ' → ' + eur(P) + ' : ' + n + ' = ' + eur(u) + '<br>' + m + ' ' + it[1] + ' → ' + eur(u) + ' · ' + m + ' = <b>' + eur(ans) + '</b>',
+        mistakes: addMist(P, n, m, ans),
+        verify: function () { return Math.abs(ans * n - P * m) < 1e-6 || 'Verhältnis falsch'; } };
+    },
+    rezept: function (lvl) {
+      var r = M.pick(RECIPES), per = M.pick(r[3]), p = M.pick([4, 6, 8]), q; do { q = M.rnd(2, 10); } while (q === p);
+      var a = per * p, ans = per * q, g = M.gcd(p, q);
+      var via = (lvl >= 2 && g > 1 && g < p) ? g : 1;
+      var mid = a / p * via;
+      return { skill: 'Rezept umrechnen', q: 'Ein Rezept für <b>' + r[0] + '</b> ist für ' + p + ' Personen. Man braucht dafür ' + a + ' ' + r[2] + ' ' + r[1] + '.<br>Wie viel ' + r[1] + ' braucht man für ' + q + ' Personen?',
+        inputs: [{ kind: 'num', answer: ans, label: r[1], unit: r[2] }],
+        hints: ['Rechne zuerst aus, wie viel ' + r[1] + ' man für ' + (via === 1 ? '1 Person' : via + ' Personen') + ' braucht.', p + ' Personen → ' + a + ' ' + r[2] + '. ' + (via === 1 ? '1 Person' : via + ' Personen') + ' → ' + a + ' : ' + (p / via) + ' = ' + mid + ' ' + r[2] + '.', 'Jetzt mal ' + (q / via) + ': ' + mid + ' ' + r[2] + ' · ' + (q / via) + '.'],
+        solution: schema([[p + ' Personen', a + ' ' + r[2]], [(via === 1 ? '1 Person' : via + ' Personen'), mid + ' ' + r[2]], [q + ' Personen', ans + ' ' + r[2]]], [[': ' + (p / via), ': ' + (p / via)], ['· ' + (q / via), '· ' + (q / via)]], true) + 'Für ' + q + ' Personen braucht man <b>' + ans + ' ' + r[2] + ' ' + r[1] + '</b>.' + (via > 1 ? ' Der Umweg über ' + via + ' Personen spart Rechenarbeit. Über 1 Person geht es auch: ' + a + ' : ' + p + ' = ' + per + ', ' + per + ' · ' + q + ' = ' + ans + '.' : ''),
+        mistakes: function (v) { var x = M.parseNum(v[0]); if (x === null || x === ans) return null; if (x === a + (q - p)) return 'Du hast den Unterschied der Personenzahl addiert. Für mehr Personen brauchst du anteilig mehr: erst durch ' + p + ' teilen, dann mal ' + q + '.'; if (x === a * q) return 'Du hast vergessen, zuerst durch ' + p + ' zu teilen. ' + a + ' ' + r[2] + ' reichen für ' + p + ' Personen, nicht für eine.'; return null; },
+        verify: function () { return ans / q === a / p || 'Rezept falsch'; } };
+    },
+    rueckwaerts: function () {
+      var it = M.pick([['kg Kartoffeln', [0.8, 1.2, 1.5]], ['kg Äpfel', [2, 2.5, 3]], ['m Stoff', [4, 5, 6.5]], ['Liter Benzin', [1.7, 1.8]]]), u = M.pick(it[1]), n = M.rnd(2, 5), m; do { m = M.rnd(2, 12); } while (m === n);
+      var P = r2(u * n), Q = r2(u * m);
+      return { skill: 'Menge zum Preis berechnen', q: n + ' ' + it[0] + ' kosten ' + eur(P) + '. Wie viele ' + it[0] + ' bekommt man für ' + eur(Q) + '?',
+        inputs: [{ kind: 'num', answer: m, label: 'Menge', unit: it[0].split(' ')[0] }],
+        hints: ['Rechne zuerst den Preis für 1 ' + it[0].split(' ')[0] + ' aus: ' + eur(P) + ' : ' + n + ' = ' + eur(u) + '.', 'Wie oft passt ' + eur(u) + ' in ' + eur(Q) + '? Teile: ' + eur(Q) + ' : ' + eur(u) + '.', 'Kontrolle: Menge · ' + eur(u) + ' muss ' + eur(Q) + ' ergeben.'],
+        solution: '1 ' + it[0].split(' ')[0] + ' kostet ' + eur(P) + ' : ' + n + ' = ' + eur(u) + '. Für ' + eur(Q) + ' bekommt man ' + eur(Q) + ' : ' + eur(u) + ' = <b>' + m + ' ' + it[0].split(' ')[0] + '</b>. Probe: ' + m + ' · ' + eur(u) + ' = ' + eur(Q) + '.',
+        mistakes: function (v) { var x = M.parseNum(v[0]); if (x !== null && Math.abs(x - r2(Q * n / P)) > 0.01 && Math.abs(x - r2(Q / n)) < 0.01) return 'Du hast den Betrag durch ' + n + ' geteilt. Teile ihn durch den Preis für 1 ' + it[0].split(' ')[0] + '.'; return null; },
+        verify: function () { return Math.abs(Q / (P / n) - m) < 1e-9 || 'Menge falsch'; } };
+    },
+    verbrauch: function () {
+      var c = M.pick([5, 6, 7, 8]), d = M.pick([150, 250, 300, 350, 450, 500, 600]), ans = c * d / 100;
+      return { skill: 'Verbrauch berechnen', q: 'Ein Auto verbraucht ' + c + ' Liter Benzin auf 100 km. Wie viel Benzin braucht es für eine Fahrt von ' + d + ' km?',
+        inputs: [{ kind: 'num', answer: ans, label: 'Benzin', unit: 'Liter' }],
+        hints: ['100 km → ' + c + ' Liter. Rechne erst auf 1 km oder geschickter auf 50 km.', '50 km → ' + f(c / 2) + ' Liter.', d + ' km sind ' + (d / 50) + ' · 50 km. Also ' + f(c / 2) + ' Liter · ' + (d / 50) + '.'],
+        solution: schema([['100 km', c + ' l'], ['50 km', f(c / 2) + ' l'], [d + ' km', f(ans) + ' l']], [[': 2', ': 2'], ['· ' + (d / 50), '· ' + (d / 50)]], true) + 'Für ' + d + ' km braucht das Auto <b>' + f(ans) + ' Liter</b>.',
+        verify: function () { return Math.abs(ans / d * 100 - c) < 1e-9 || 'Verbrauch falsch'; } };
+    },
+    lohn: function () {
+      var w = M.pick([12, 12.5, 13, 14, 15]), h = M.rnd(2, 5), m; do { m = M.rnd(3, 10); } while (m === h);
+      var P = w * h, ans = w * m, who = M.pick(['Jonas', 'Aylin', 'Mia', 'Ben']);
+      return { skill: 'Lohn berechnen', q: who + ' hilft in den Ferien im Supermarkt. Für ' + h + ' Stunden bekommt ' + who + ' ' + eur(P) + '. Wie viel bekommt ' + who + ' für ' + m + ' Stunden?',
+        inputs: [{ kind: 'num', answer: ans, tol: 0.005, label: 'Lohn für ' + m + ' Stunden', unit: '€' }],
+        hints: ['Rechne den Stundenlohn aus: ' + eur(P) + ' : ' + h + '.', 'Der Stundenlohn beträgt ' + eur(w) + '.', 'Für ' + m + ' Stunden: ' + eur(w) + ' · ' + m + '.'],
+        solution: h + ' h → ' + eur(P) + '<br>1 h → ' + eur(P) + ' : ' + h + ' = ' + eur(w) + '<br>' + m + ' h → ' + eur(w) + ' · ' + m + ' = <b>' + eur(ans) + '</b>',
+        mistakes: addMist(P, h, m, ans),
+        verify: function () { return Math.abs(ans / m - P / h) < 1e-9 || 'Lohn falsch'; } };
+    },
+    erkennen: function () {
+      var right = M.pick(PROPS), opts = M.shuffle([right].concat(M.shuffle(NONPROPS).slice(0, 3)));
+      return { skill: 'Wann passt der Dreisatz?', level: 1, q: 'Bei welcher Aufgabe kannst du mit dem <b>proportionalen Dreisatz</b> (erst teilen, dann malnehmen) rechnen?',
+        inputs: [{ kind: 'mc', label: 'Wähle', options: opts, answer: opts.indexOf(right) }],
+        hints: ['Der proportionale Dreisatz funktioniert nur, wenn die Zuordnung proportional ist.', 'Frage: Gehört zum Doppelten wirklich das Doppelte?', 'Vorsicht bei Grundgebühren, beim Wachsen und wenn mehr Personen oder Tiere eine Sache schneller schaffen oder aufbrauchen.'],
+        solution: '<b>' + right + '</b> Hier gehört zum Doppelten das Doppelte, also passt der proportionale Dreisatz. Bei den anderen Aufgaben ist die Zuordnung nicht proportional.' };
+    },
+    rezept2: function () {
+      var nk = M.pick([4, 6]), mk = M.pick([2, 3, 5, 8, 9, 10].filter(function (z) { return z !== nk; })), eggPer = M.pick([1, 2]), flourPer = M.pick([50, 75, 100]);
+      var eggs = eggPer * nk, flour = flourPer * nk;
+      return { skill: 'Zwei Zutaten umrechnen', level: 3, q: 'Für ' + nk + ' Portionen Waffelteig braucht man ' + eggs + ' Eier und ' + flour + ' g Mehl. Wie viel braucht man für ' + mk + ' Portionen?',
+        inputs: [{ kind: 'num', answer: eggPer * mk, label: 'Eier' }, { kind: 'num', answer: flourPer * mk, label: 'Mehl', unit: 'g' }],
+        hints: ['Rechne beide Zutaten getrennt mit dem Dreisatz.', 'Für 1 Portion: ' + eggs + ' : ' + nk + ' = ' + eggPer + ' Ei' + (eggPer > 1 ? 'er' : '') + ' und ' + flour + ' g : ' + nk + ' = ' + flourPer + ' g Mehl.', 'Nimm beides mal ' + mk + '.'],
+        solution: '1 Portion: ' + eggPer + ' Ei' + (eggPer > 1 ? 'er' : '') + ', ' + flourPer + ' g Mehl.<br>' + mk + ' Portionen: ' + eggPer + ' · ' + mk + ' = <b>' + (eggPer * mk) + ' Eier</b> und ' + flourPer + ' g · ' + mk + ' = <b>' + (flourPer * mk) + ' g Mehl</b>.',
+        verify: function () { return (eggPer * mk) / mk === eggs / nk && (flourPer * mk) / mk === flour / nk || 'falsch'; } };
+    },
+    dezimal: function () {
+      var u = M.pick([2, 3, 4, 6, 8]), n = M.pick([1.5, 2.5, 0.5, 3.5]), m = M.pick([2, 3, 4, 5, 6]), P = r2(u * n), ans = u * m;
+      var obj = M.pick([['m Stoff', 'm'], ['m Kabel', 'm'], ['kg Kirschen', 'kg']]);
+      return { skill: 'Dreisatz mit Dezimalzahlen', level: 3, q: M.fmtNum(n) + ' ' + obj[0] + ' kosten ' + eur(P) + '. Was kosten ' + m + ' ' + obj[0] + '?',
+        inputs: [{ kind: 'num', answer: ans, tol: 0.005, label: 'Preis', unit: '€' }],
+        hints: ['Rechne zuerst den Preis für 1 ' + obj[1] + ': ' + eur(P) + ' : ' + M.fmtNum(n) + '.', (n === 0.5 ? 'Verdopple: 1 ' + obj[1] + ' kostet ' + eur(P) + ' · 2.' : 'Tipp: Verdopple zuerst. ' + M.fmtNum(n * 2) + ' ' + obj[1] + ' kosten ' + eur(P * 2) + '. Dann teilst du durch ' + M.fmtNum(n * 2) + '.'), '1 ' + obj[1] + ' kostet ' + eur(u) + '. Jetzt mal ' + m + '.'],
+        solution: M.fmtNum(n) + ' ' + obj[1] + ' → ' + eur(P) + '<br>1 ' + obj[1] + ' → ' + eur(P) + ' : ' + M.fmtNum(n) + ' = ' + eur(u) + '<br>' + m + ' ' + obj[1] + ' → ' + eur(u) + ' · ' + m + ' = <b>' + eur(ans) + '</b>',
+        verify: function () { return Math.abs(ans / m - P / n) < 1e-9 || 'falsch'; } };
+    },
+    angebot: function () {
+      var sizes = M.shuffle([150, 200, 250, 400, 500, 750]).slice(0, 2), us = M.shuffle([0.6, 0.8, 0.9, 1.2, 1.4]).slice(0, 2);
+      var a = sizes[0], b = sizes[1], pA = r2(us[0] * a / 100), pB = r2(us[1] * b / 100);
+      if (Math.abs(pA - us[0] * a / 100) > 1e-9 || Math.abs(pB - us[1] * b / 100) > 1e-9) return gen.angebot();
+      var prod = M.pick(['Müsli', 'Kaffee', 'Nudeln', 'Käse']), cheaper = us[0] < us[1] ? 0 : 1;
+      return { skill: 'Angebote vergleichen', level: 3, q: prod + ' gibt es in zwei Packungen: <b>Packung A</b> mit ' + a + ' g kostet ' + eur(pA) + ', <b>Packung B</b> mit ' + b + ' g kostet ' + eur(pB) + '.<br>a) Berechne für beide Packungen den Preis für 100 g.<br>b) Welche Packung ist günstiger?',
+        inputs: [{ kind: 'num', answer: us[0], tol: 0.005, label: 'a) A: Preis für 100 g', unit: '€' }, { kind: 'num', answer: us[1], tol: 0.005, label: 'a) B: Preis für 100 g', unit: '€' }, { kind: 'mc', label: 'b) Günstiger ist', options: ['Packung A', 'Packung B'], answer: cheaper }],
+        hints: ['Vergleiche nicht die Packungspreise, sondern den Preis für dieselbe Menge, zum Beispiel 100 g.', 'A: ' + a + ' g → ' + eur(pA) + '. Teile durch ' + f(a / 100) + ', dann hast du den Preis für 100 g.', 'B: ' + eur(pB) + ' : ' + f(b / 100) + '. Die Packung mit dem kleineren Preis pro 100 g ist günstiger.'],
+        solution: 'A: ' + eur(pA) + ' : ' + f(a / 100) + ' = ' + eur(us[0]) + ' pro 100 g.<br>B: ' + eur(pB) + ' : ' + f(b / 100) + ' = ' + eur(us[1]) + ' pro 100 g.<br>Also ist <b>Packung ' + (cheaper ? 'B' : 'A') + '</b> günstiger.',
+        verify: function () { return ((pA / a < pB / b) === (cheaper === 0)) || 'Vergleich falsch'; } };
+    }
+  };
+
+  return {
+    id: '014', title: 'Dreisatz', bereich: 'Zuordnungen', minutes: '45 bis 60',
+    vorkenntnisse: 'Proportionale Zuordnungen, Multiplizieren und Dividieren mit Dezimalzahlen',
+    lead: 'Was kosten 7 Hefte, wenn 3 Hefte 4,50 € kosten? Mit dem Dreisatz rechnest du in drei Schritten jede proportionale Aufgabe aus.',
+    einstieg: { html: '<p>Die Klasse 7b backt Pfannkuchen für das Schulfest. Im Rezept steht: <b>Für 4 Personen: 300 g Mehl, 500 ml Milch</b>. Es kommen aber <b>10 Personen</b>.</p><p class="note">Wie viel Mehl braucht ihr? Einfach 6 g mehr nehmen, weil 6 Personen mehr kommen, ist sicher falsch. Aber wie rechnet man richtig?</p><p>Der Trick: Rechne erst aus, wie viel <b>eine</b> Person braucht. Dann ist der Rest ganz leicht. Dieses Verfahren heißt <b>Dreisatz</b>.</p>' },
+    ziele: ['Ich rechne proportionale Aufgaben mit dem Dreisatz in drei Schritten.', 'Ich schreibe den Dreisatz übersichtlich als Schema auf.', 'Ich rechne Rezepte auf eine andere Personenzahl um.', 'Ich nutze geschickte Zwischenschritte statt immer über 1 zu gehen.', 'Ich erkenne, wann der proportionale Dreisatz nicht passt.'],
+    fachwoerter: [['Dreisatz', 'Rechenverfahren in drei Sätzen: Gegeben, auf 1 herunterrechnen, auf die gesuchte Größe hochrechnen.'], ['Einheit', 'Der Wert für 1 Stück, 1 kg oder 1 Person. Daher sagt man auch: „auf die Einheit schließen“.'], ['proportional', 'Zum Doppelten gehört das Doppelte. Nur dann passt dieser Dreisatz.'], ['Preis pro 100 g', 'Damit vergleicht man verschieden große Packungen fair.']],
+    diagnose: [
+      { q: 'Was ergibt 7,50 : 3?', options: ['2,50', '2,05', '25', 'Weiß ich noch nicht'], answer: 0, why: '3 · 2,50 = 7,50.', review: 'Dezimalzahlen dividieren' },
+      { q: 'Was ergibt 0,45 · 8?', options: ['3,6', '3,2', '0,36', 'Weiß ich noch nicht'], answer: 0, why: '45 · 8 = 360, zwei Stellen nach dem Komma: 3,60.', review: 'Dezimalzahlen multiplizieren' },
+      { q: '2 kg Äpfel kosten 4 €. Die Zuordnung ist proportional. Was kosten 6 kg?', options: ['12 €', '8 €', '6 €', 'Weiß ich noch nicht'], answer: 0, why: '6 kg sind das Dreifache von 2 kg, also 3 · 4 € = 12 €.', review: 'Proportionale Zuordnungen (Modul 013)' },
+      { q: 'Welche Zuordnung ist proportional?', options: ['Anzahl Brötchen → Preis', 'Alter → Körpergröße', 'Taxi-km → Preis mit Grundgebühr', 'Weiß ich noch nicht'], answer: 0, why: 'Nur hier gehört zum Doppelten genau das Doppelte.', review: 'Proportionale Zuordnungen erkennen' }],
+    erklaerung:
+      '<h3>1. Drei Schritte zum Ziel</h3><p>3 Hefte kosten 4,50 €. Was kosten 7 Hefte? Die Zuordnung Anzahl → Preis ist proportional. Deshalb kannst du so rechnen:</p>' +
+      three(3, 4.5, 7, ['Heft', 'Hefte'], eur) +
+      '<ol class="steps"><li><b>Gegeben:</b> 3 Hefte kosten 4,50 €.</li><li><b>Auf 1 herunter:</b> 1 Heft kostet 4,50 € : 3 = 1,50 €.</li><li><b>Auf die gesuchte Menge hoch:</b> 7 Hefte kosten 1,50 € · 7 = 10,50 €.</li></ol>' +
+      '<div class="merk"><b>Merke:</b> Beim <b>proportionalen Dreisatz</b> rechnest du links und rechts immer <b>dasselbe</b>: Erst teilst du beide Seiten durch dieselbe Zahl (auf 1), dann multiplizierst du beide Seiten mit derselben Zahl.</div>' +
+      '<h3>2. Geschickte Zwischenschritte</h3><p>Du musst nicht immer über 1 gehen. Für 4 Personen braucht man 300 g Mehl. Für 6 Personen geht es schneller über <b>2 Personen</b>:</p>' +
+      schema([['4 Personen', '300 g'], ['2 Personen', '150 g'], ['6 Personen', '450 g']], [[': 2', ': 2'], ['· 3', '· 3']], true) +
+      '<h3>3. Wann passt der Dreisatz nicht?</h3><p class="note">Der proportionale Dreisatz funktioniert nur bei <b>proportionalen</b> Zuordnungen. Bei einer Taxifahrt mit Grundgebühr oder wenn 3 Maler schneller fertig sind als einer, darfst du so <b>nicht</b> rechnen. Prüfe deshalb immer zuerst: Gehört zum Doppelten das Doppelte?</p>' +
+      '<p><b>Kontrolle:</b> Wird die Menge größer, muss auch der Preis größer werden. Ist dein Ergebnis kleiner, hast du dich verrechnet.</p>',
+    entdecken: {
+      html: '<p>Wähle ein Rezept und die Anzahl der Personen. Das Dreisatz-Schema rechnet mit.</p><div class="ctl"><label>Rezept <select id="e_r"><option value="0">Pfannkuchen (4 Personen)</option><option value="1">Obstsalat (6 Personen)</option><option value="2">Kakao (8 Personen)</option></select></label><label>Personen: <b id="v_p"></b> <input type="range" id="r_p" min="1" max="16" step="1" value="5"></label></div><div id="e_s"></div><div id="e_t"></div><p class="note">Was ändert sich im Schema, wenn du die Personenzahl veränderst? Was bleibt gleich?</p>',
+      init: function (root, done) {
+        var R = [[4, [['Mehl', 300, 'g'], ['Milch', 500, 'ml'], ['Eier', 4, '']]], [6, [['Äpfel', 600, 'g'], ['Bananen', 3, ''], ['Trauben', 300, 'g']]], [8, [['Milch', 2000, 'ml'], ['Kakaopulver', 160, 'g'], ['Zucker', 80, 'g']]]];
+        var n = 0;
+        function draw() {
+          var rc = R[+root.querySelector('#e_r').value], p = +root.querySelector('#r_p').value, base = rc[0], z = rc[1][0];
+          root.querySelector('#v_p').textContent = p;
+          root.querySelector('#e_s').innerHTML = schema([[base + ' Personen', f(z[1]) + ' ' + z[2]], ['1 Person', f(z[1] / base) + ' ' + z[2]], [p + (p === 1 ? ' Person' : ' Personen'), f(z[1] / base * p) + ' ' + z[2]]], [[': ' + base, ': ' + base], ['· ' + p, '· ' + p]], true);
+          root.querySelector('#e_t').innerHTML = tab([['Zutat'].concat(rc[1].map(function (q) { return q[0]; })), [base + ' Personen'].concat(rc[1].map(function (q) { return f(q[1]) + (q[2] ? ' ' + q[2] : ''); })), [p + ' Pers.'].concat(rc[1].map(function (q) { return f(q[1] / base * p) + (q[2] ? ' ' + q[2] : ''); }))]);
+        }
+        function ch() { draw(); n++; if (n >= 3) done('Gut beobachtet: Der erste Schritt (durch die Personenzahl des Rezepts teilen) bleibt gleich. Nur der zweite Schritt, das Malnehmen, ändert sich.'); }
+        root.querySelector('#e_r').addEventListener('change', ch); root.querySelector('#r_p').addEventListener('input', ch); draw();
+      }
+    },
+    beispiel: { title: 'Eis für alle', q: '4 Kugeln Eis kosten 6,00 €. Was kosten 9 Kugeln?',
+      steps: ['Prüfen: Doppelt so viele Kugeln kosten doppelt so viel. Die Zuordnung ist proportional, der Dreisatz passt.', 'Gegeben: 4 Kugeln → 6,00 €.', 'Auf 1 herunter: 1 Kugel → 6,00 € : 4 = 1,50 €.', 'Auf 9 hoch: 9 Kugeln → 1,50 € · 9 = 13,50 €.', 'Kontrolle: 8 Kugeln kosten das Doppelte von 6 €, also 12 €. Eine Kugel mehr ergibt 13,50 €. Stimmt!' + three(4, 6, 9, ['Kugel', 'Kugeln'], eur)] },
+    tasks: { gen: gen,
+      plan: { G: ['erkennen:1', 'einkauf:1', 'rezept:1', 'lohn:2'], S: ['einkauf:1', 'rezept:2', 'lohn:2', 'verbrauch:2', 'rueckwaerts:2'], E: ['einkauf:2', 'rezept:2', 'verbrauch:2', 'rueckwaerts:2', 'dezimal:3', 'rezept2:3'] },
+      extra: 'angebot', test: ['erkennen:1', 'einkauf:2', 'rezept:2', 'verbrauch:2', 'rueckwaerts:2', 'dezimal:3'] },
+    lerncheck: ['Ich rechne mit dem Dreisatz über die Einheit 1.', 'Ich rechne Rezepte für andere Personenzahlen um.', 'Ich finde geschickte Zwischenschritte.', 'Ich prüfe vorher, ob die Zuordnung proportional ist.']
+  };
+})();
+
+window.MODULE = MODULE;
+</script>
+<script>
+/* SOL Mathe 8 · Lern-Engine. Erwartet window.MODULE und window.CONFIG. */
+(function () {
+  'use strict';
+  var MOD = window.MODULE, CFG = window.CONFIG;
+  var KEY = 'sol8-' + MOD.id;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  /* Anzeige-Feinschliff: echtes Minuszeichen und 1x → x, nur im Text, nie in Attributen */
+  function nice(h) { return String(h == null ? '' : h).split(/(<[^>]*>)/).map(function (p) { return p.charAt(0) === '<' ? p : p.replace(/(^|[\s(=:\[{>])-(?=\d)/g, '$1\u2212').replace(/(^|[\s(=:+\u2212·>])1x(?![\w²³^])/g, '$1x'); }).join(''); }
+  function h(tag, attrs, html) { var e = document.createElement(tag); if (attrs) Object.keys(attrs).forEach(function (k) { if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }); if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var SECTIONS = [
+    ['start', 'Start'], ['einstieg', 'Einstieg'], ['ziele', 'Lernziele'], ['diagnose', 'Startdiagnose'], ['erklaerung', 'Erklärung'],
+    ['entdecken', 'Ausprobieren'], ['beispiel', 'Beispiel'], ['ueben', 'Üben'], ['weiterdenken', 'Weiterdenken'], ['test', 'Abschlusstest'],
+    ['lerncheck', 'Mein Lerncheck'], ['ergebnis', 'Ergebnis']
+  ];
+  var REQUIRED = ['einstieg', 'diagnose', 'erklaerung', 'entdecken', 'ueben', 'test', 'lerncheck'];
+  function req() { return S.way === 'E' ? REQUIRED.slice(0, 5).concat(['weiterdenken'], REQUIRED.slice(5)) : REQUIRED; }
+  var WAYS = { G: 'Sicher · G', S: 'Standard · G/E', E: 'Weiterdenken · E' };
+  var WAY_INFO = { G: 'Sicher: weniger Aufgaben, Tipps sind sofort sichtbar. Weiterdenken ist freiwillig.', S: 'Standard: du bearbeitest alle Pflichtaufgaben und kannst Tipps öffnen.', E: 'Weiterdenken: mehr und schwierigere Aufgaben. Die Weiterdenken-Aufgabe ist Pflicht.' };
+  var LC_SCALE = ['Sicher', 'Meistens', 'Mit Hilfe', 'Noch nicht'];
+
+  /* ---------- Zustand ---------- */
+  var S = load() || { v: 1, lerncode: '', klasse: '', email: '', way: 'S', started: false, sec: 'start', done: {}, diag: {}, diagChecked: false,
+    slots: [], extra: null, test: null, lc: {}, stats: { attempts: 0, firstTry: 0, hints: 0, solutions: 0 }, startedAt: null, sent: false, abgabeId: null };
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+  function load() { try { var d = JSON.parse(localStorage.getItem(KEY) || 'null'); return d && d.v === 1 ? d : null; } catch (e) { return null; } }
+  function mark(k) { if (!S.done[k]) { S.done[k] = true; save(); progress(); navState(); } }
+
+  /* ---------- Normalisierung Lernende ---------- */
+  function normCode(v) { var t = String(v || '').toUpperCase().replace(/[^A-ZÄÖÜ]/g, ''); return t.length === 2 ? t : ''; }
+  function normKlasse(v) { var m = String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '').match(new RegExp(CFG.jahrgang + '([a-z]?)$')); return m ? CFG.jahrgang + m[1] : ''; }
+  function emailOk(v) { v = String(v || '').trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return false; return !CFG.iservDomain || v.toLowerCase().slice(-CFG.iservDomain.length - 1) === '@' + CFG.iservDomain.toLowerCase(); }
+
+  /* ---------- Aufgaben prüfen ---------- */
+  var checkInput = M.check;
+  function renderInputs(task, prefix, values) {
+    return task.inputs.map(function (inp, i) {
+      var id = prefix + '-' + i, val = values && values[i] != null ? values[i] : '';
+      if (inp.kind === 'mc') {
+        return '<fieldset class="mc"><legend>' + (inp.label || 'Wähle aus') + '</legend>' + inp.options.map(function (o, k) {
+          return '<label class="opt"><input type="radio" name="' + id + '" value="' + k + '"' + (String(val) === String(k) ? ' checked' : '') + '><span>' + o + '</span></label>';
+        }).join('') + '</fieldset>';
+      }
+      var mode = inp.kind === 'term' || inp.kind === 'text' ? 'text' : 'decimal';
+      return '<label class="inp"><span>' + (inp.label || 'Ergebnis') + '</span><span class="inrow"><input id="' + id + '" inputmode="' + mode + '" autocomplete="off" spellcheck="false" value="' + esc(val) + '"' + (inp.placeholder ? ' placeholder="' + esc(inp.placeholder) + '"' : '') + '>' + (inp.unit ? '<b class="unit">' + inp.unit + '</b>' : '') + '</span></label>';
+    }).join('');
+  }
+  function readInputs(task, prefix, root) {
+    return task.inputs.map(function (inp, i) {
+      if (inp.kind === 'mc') { var c = $('input[name="' + prefix + '-' + i + '"]:checked', root); return c ? c.value : ''; }
+      var e = $('#' + prefix + '-' + i, root); return e ? e.value : '';
+    });
+  }
+  /* Reproduzierbarer Zufall: gleiche Startzahl, gleiche Aufgabe (damit Fehlerhinweise nach dem Neuladen erhalten bleiben) */
+  function seeded(seed, fn) {
+    var orig = Math.random, s = seed >>> 0;
+    Math.random = function () { s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    try { return fn(); } finally { Math.random = orig; }
+  }
+  function revive(t) {
+    if (!t || t.seed == null || typeof t.mistakes === 'function' || !MOD.tasks.gen[t.key]) return t;
+    try { var r = gen(t.key, t.level, t.seed); if (r.q === t.q && r.mistakes) t.mistakes = r.mistakes; } catch (e) { }
+    return t;
+  }
+  function gen(key, level, seed) { if (seed == null) seed = Math.floor(Math.random() * 4294967296); var t = seeded(seed, function () { return MOD.tasks.gen[key](level || 2); }); t.seed = seed; t.key = key; t.level = t.level || level || 2; t.q = nice(t.q); t.solution = nice(t.solution); t.hints = (t.hints || []).map(nice); t.inputs.forEach(function (i) { if (i.options) i.options = i.options.map(nice); }); return t; }
+
+  /* ---------- Fortschritt und Navigation ---------- */
+  function progress() {
+    var n = req().filter(function (k) { return S.done[k]; }).length;
+    $('#bar').style.width = Math.round(n / req().length * 100) + '%';
+    $('#progText').textContent = n + ' von ' + req().length + ' Pflichtschritten';
+  }
+  function navState() {
+    $$('#nav a').forEach(function (a) { var k = a.dataset.sec; a.classList.toggle('active', k === S.sec); a.classList.toggle('done', !!S.done[k]); a.setAttribute('aria-current', k === S.sec ? 'step' : 'false'); });
+  }
+  function go(sec, noScroll) {
+    if (!S.started && sec !== 'start') { show('start'); fb('#startFb', 'Bitte trage zuerst Lerncode, Klasse und IServ-Adresse ein und tippe auf „Start“.', 'bad'); return; }
+    show(sec); if (!noScroll) { var m = $('#main'); if (m.getBoundingClientRect().top < 0) m.scrollIntoView({ behavior: 'smooth' }); }
+  }
+  function show(sec) {
+    S.sec = sec; save();
+    $$('.sec').forEach(function (s) { s.hidden = s.id !== 'sec-' + sec; });
+    navState();
+    if (RENDER[sec]) RENDER[sec]();
+    try { history.replaceState(null, '', '#' + sec); } catch (e) { }
+  }
+  function fb(sel, msg, kind) { var e = $(sel); if (!e) return; e.className = 'fb ' + (kind || ''); e.innerHTML = msg; }
+  function pager(sec) {
+    var i = SECTIONS.findIndex(function (s) { return s[0] === sec; });
+    var prev = SECTIONS[i - 1], next = SECTIONS[i + 1];
+    return '<div class="pager">' + (prev && i > 1 ? '<button class="btn ghost" data-go="' + prev[0] + '">← ' + prev[1] + '</button>' : '<span></span>') +
+      (next ? '<button class="btn" data-go="' + next[0] + '">' + next[1] + ' →</button>' : '') + '</div>';
+  }
+
+  /* ---------- Abschnitte ---------- */
+  var RENDER = {};
+  function buildShell() {
+    var app = $('#app');
+    app.innerHTML =
+      '<header class="hero"><div class="wrap hero-in"><div class="hero-top"><span class="brand">SOL Mathematik ' + CFG.jahrgang + ' · Oberschule Niedersachsen</span>' +
+      '<span class="tools"><button class="tbtn" id="easyBtn" aria-pressed="false">Leichter lesen</button><button class="tbtn" id="readBtn">Vorlesen</button><button class="tbtn" id="stopBtn">Stopp</button></span></div>' +
+      '<div class="hero-main"><div><p class="eyebrow">' + MOD.bereich + '</p><h1>' + MOD.title + '</h1><p class="lead">' + MOD.lead + '</p></div>' +
+      '<div class="badge"><span>Modul</span><strong>' + MOD.id + '</strong><span>' + MOD.minutes + ' Minuten</span></div></div></div></header>' +
+      '<div class="progress"><div class="wrap prog-in"><div class="track"><div id="bar"></div></div><span id="progText"></span></div></div>' +
+      '<div class="wrap layout"><nav id="nav" aria-label="Abschnitte">' + SECTIONS.map(function (s) { return '<a href="#' + s[0] + '" data-sec="' + s[0] + '">' + s[1] + '</a>'; }).join('') + '</nav>' +
+      '<main id="main">' + SECTIONS.map(function (s) { return '<section class="sec card" id="sec-' + s[0] + '" hidden aria-labelledby="h-' + s[0] + '"></section>'; }).join('') + '</main></div>' +
+      '<footer class="foot wrap"><a href="' + CFG.backUrl + '">← Zur Übersicht Klasse ' + CFG.jahrgang + '</a><span>© Dr. Edmund Bruns · CC BY-NC 4.0 · <a href="../../../datenschutz/index.html">Datenschutz</a> · <a href="../../../impressum/index.html">Impressum</a></span></footer>';
+    $('#nav').addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; e.preventDefault(); go(a.dataset.sec); });
+    app.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); go(b.dataset.go); } });
+    $('#easyBtn').addEventListener('click', function () { var on = document.body.classList.toggle('easy'); this.setAttribute('aria-pressed', String(on)); });
+    $('#readBtn').addEventListener('click', function () { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); var sec = $('#sec-' + S.sec); var u = new SpeechSynthesisUtterance(sec.innerText.replace(/[←→]/g, '')); u.lang = 'de-DE'; u.rate = 0.95; speechSynthesis.speak(u); });
+    $('#stopBtn').addEventListener('click', function () { if ('speechSynthesis' in window) speechSynthesis.cancel(); });
+  }
+
+  RENDER.start = function () {
+    var s = $('#sec-start'); if (s.dataset.r) return; s.dataset.r = 1;
+    s.innerHTML = '<h2 id="h-start">Bevor du beginnst</h2>' +
+      '<div class="facts"><div><b>Klasse</b>' + CFG.jahrgang + '</div><div><b>Vorkenntnisse</b>' + MOD.vorkenntnisse + '</div><div><b>Du brauchst</b>Heft, Stift und dieses Gerät</div></div>' +
+      '<div class="grid2"><label class="inp"><span>Lerncode *</span><input id="lerncode" maxlength="2" autocomplete="off" placeholder="z. B. MS" value="' + esc(S.lerncode) + '"><small>Erster Buchstabe deines Vornamens und erster Buchstabe deines Nachnamens. Beispiel: Mia Schulte → MS</small></label>' +
+      '<label class="inp"><span>Klasse *</span><input id="klasse" maxlength="12" autocomplete="off" placeholder="z. B. ' + CFG.jahrgang + 'a" value="' + esc(S.klasse) + '"><small>„' + CFG.jahrgang + 'a“, „Klasse ' + CFG.jahrgang + 'a“ oder nur „' + CFG.jahrgang + '“ sind möglich.</small></label></div>' +
+      '<label class="inp"><span>IServ-E-Mail-Adresse *</span><input id="email" type="email" autocomplete="email" placeholder="vorname.nachname@…" value="' + esc(S.email) + '"><small>Deine Schul-Adresse aus IServ. Sie wird nur mit deinem Ergebnis an deine Lehrkraft übertragen.</small></label>' +
+      '<fieldset class="ways"><legend>Mein Lernweg</legend>' + Object.keys(WAYS).map(function (k) { return '<label class="way"><input type="radio" name="way" value="' + k + '"' + (S.way === k ? ' checked' : '') + '><span>' + WAYS[k] + '</span></label>'; }).join('') + '</fieldset>' +
+      '<p class="note" id="wayInfo">' + WAY_INFO[S.way] + '</p>' +
+      '<div class="actions"><button class="btn big" id="startBtn">Start</button>' + (S.started ? '<button class="btn ghost" id="resetBtn">Neu beginnen</button>' : '') + '</div><p class="fb" id="startFb" role="status"></p>';
+    $$('input[name=way]', s).forEach(function (r) { r.addEventListener('change', function () { if (S.slots.length && S.slots.some(function (x) { return x.solved; })) { fb('#startFb', 'Hinweis: Wenn du den Lernweg änderst, werden deine Übungsaufgaben neu zusammengestellt.', 'hint'); } $('#wayInfo').textContent = WAY_INFO[this.value]; }); });
+    ['lerncode', 'klasse', 'email'].forEach(function (id) { $('#' + id).addEventListener('input', function () { S[id] = this.value; save(); }); });
+    $('#startBtn').addEventListener('click', function () {
+      var c = normCode($('#lerncode').value), k = normKlasse($('#klasse').value), e = $('#email').value.trim();
+      if (!c) return fb('#startFb', 'Der Lerncode besteht aus genau zwei Buchstaben, zum Beispiel MS.', 'bad');
+      if (!k) return fb('#startFb', 'Diese Klasse gehört nicht zu Jahrgang ' + CFG.jahrgang + '. Schreibe zum Beispiel ' + CFG.jahrgang + 'a oder nur ' + CFG.jahrgang + '.', 'bad');
+      if (!emailOk(e)) return fb('#startFb', CFG.iservDomain ? 'Bitte gib deine IServ-Adresse ein. Sie endet auf @' + CFG.iservDomain + '.' : 'Bitte gib eine gültige IServ-E-Mail-Adresse ein.', 'bad');
+      var w = ($('input[name=way]:checked', s) || {}).value || 'S';
+      if (w !== S.way) { S.slots = []; S.extra = null; S.done.ueben = false; }
+      S.lerncode = c; S.klasse = k; S.email = e; S.way = w; S.started = true; if (!S.startedAt) S.startedAt = Date.now();
+      $('#lerncode').value = c; $('#klasse').value = k; save(); go('einstieg');
+    });
+    var rb = $('#resetBtn'); if (rb) rb.addEventListener('click', function () { if (!confirm('Wirklich neu beginnen? Dein bisheriger Stand in diesem Modul wird gelöscht.')) return; try { localStorage.removeItem(KEY); } catch (e) { } location.hash = ''; location.reload(); });
+  };
+
+  RENDER.einstieg = function () {
+    var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
+    var v = MOD.einstieg.video;
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+      '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    mark('einstieg');
+  };
+  RENDER.ziele = function () {
+    var s = $('#sec-ziele'); if (s.dataset.r) return; s.dataset.r = 1;
+    s.innerHTML = '<h2 id="h-ziele">Das lernst du in diesem Modul</h2><ul class="goals">' + MOD.ziele.map(function (z) { return '<li>' + z + '</li>'; }).join('') + '</ul>' +
+      (MOD.fachwoerter ? '<h3>Fachwörter</h3><dl class="terms">' + MOD.fachwoerter.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl>' : '') + pager('ziele');
+  };
+  RENDER.diagnose = function () {
+    var s = $('#sec-diagnose'); if (s.dataset.r) return; s.dataset.r = 1;
+    s.innerHTML = '<h2 id="h-diagnose">Startdiagnose</h2><p>Finde heraus, was du schon kannst. Das ist kein Test, es zählt nur für dich.</p>' +
+      MOD.diagnose.map(function (d, i) { return '<div class="task"><p class="q"><b>' + (i + 1) + '.</b> ' + d.q + '</p>' + d.options.map(function (o, k) { return '<label class="opt"><input type="radio" name="dg' + i + '" value="' + k + '"' + (S.diag[i] === k ? ' checked' : '') + '><span>' + o + '</span></label>'; }).join('') + '<p class="fb" id="dgfb' + i + '"></p></div>'; }).join('') +
+      '<div class="actions"><button class="btn" id="dgBtn">Auswerten</button></div><div class="fb" id="dgSum" role="status"></div>' + pager('diagnose');
+    $$('input[type=radio]', s).forEach(function (r) { r.addEventListener('change', function () { S.diag[+this.name.slice(2)] = +this.value; save(); }); });
+    $('#dgBtn').addEventListener('click', function () { evalDiag(true); });
+    if (S.diagChecked) evalDiag(false);
+  };
+  function evalDiag(user) {
+    var missing = MOD.diagnose.some(function (d, i) { return S.diag[i] == null; });
+    if (missing && user) return fb('#dgSum', 'Beantworte bitte alle Fragen. Wenn du etwas nicht weißt, wähle „Weiß ich noch nicht“.', 'bad');
+    var pts = 0, tips = [];
+    MOD.diagnose.forEach(function (d, i) { var ok = S.diag[i] === d.answer; if (ok) pts++; else if (d.review) tips.push(d.review); fb('#dgfb' + i, (ok ? '✓ ' : '✗ ') + d.why, ok ? 'good' : 'bad'); });
+    S.diagChecked = true; S.diagPts = pts; save(); mark('diagnose');
+    fb('#dgSum', '<b>' + pts + ' von ' + MOD.diagnose.length + ' richtig.</b> ' + (pts === MOD.diagnose.length ? 'Super, die Grundlagen sitzen. Du kannst auch den Lernweg „Weiterdenken“ wählen.' : 'Das solltest du dir vorher noch einmal ansehen:<ul>' + tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'), pts === MOD.diagnose.length ? 'good' : 'hint');
+  }
+  RENDER.erklaerung = function () {
+    var s = $('#sec-erklaerung'); if (s.dataset.r) return; s.dataset.r = 1;
+    s.innerHTML = '<h2 id="h-erklaerung">Erklärung</h2>' + MOD.erklaerung + '<div class="actions"><button class="btn" id="exOk">Verstanden</button></div><p class="fb" id="exFb"></p>' + pager('erklaerung');
+    $('#exOk').addEventListener('click', function () { mark('erklaerung'); fb('#exFb', 'Prima. Probiere es jetzt selbst aus.', 'good'); });
+    if (S.done.erklaerung) fb('#exFb', '✓ Erledigt', 'good');
+  };
+  RENDER.entdecken = function () {
+    var s = $('#sec-entdecken'); if (s.dataset.r) return; s.dataset.r = 1;
+    s.innerHTML = '<h2 id="h-entdecken">Ausprobieren</h2><div id="explore">' + MOD.entdecken.html + '</div><p class="fb" id="enFb"></p>' + pager('entdecken');
+    MOD.entdecken.init($('#explore'), function (msg) { mark('entdecken'); if (msg) fb('#enFb', msg, 'good'); });
+  };
+  RENDER.beispiel = function () {
+    var s = $('#sec-beispiel'); if (s.dataset.r) return; s.dataset.r = 1;
+    var B = MOD.beispiel;
+    s.innerHTML = '<h2 id="h-beispiel">Beispiel: ' + B.title + '</h2><div class="task"><p class="q">' + B.q + '</p><ol class="steps" id="bsSteps"></ol><div class="actions"><button class="btn" id="bsNext">Nächster Schritt</button></div></div>' + pager('beispiel');
+    var i = 0; $('#bsNext').addEventListener('click', function () { if (i < B.steps.length) { $('#bsSteps').appendChild(h('li', null, B.steps[i])); i++; } if (i >= B.steps.length) { this.disabled = true; this.textContent = 'Alle Schritte gezeigt'; } });
+  };
+
+  /* Üben */
+  function plan() { return MOD.tasks.plan[S.way] || MOD.tasks.plan.S; }
+  RENDER.ueben = function () {
+    var s = $('#sec-ueben');
+    var p = plan();
+    if (S.slots.length !== p.length) { S.slots = p.map(function (k) { var parts = k.split(':'); return { key: parts[0], level: +(parts[1] || 2), task: gen(parts[0], +(parts[1] || 2)), solved: false, tries: 0, hints: 0, shown: false, values: [] }; }); save(); }
+    s.innerHTML = '<h2 id="h-ueben">Üben</h2><p>Bearbeite alle ' + p.length + ' Aufgaben. Bei jeder Aufgabe kannst du Tipps öffnen. Mit „Neue Aufgabe“ bekommst du neue Zahlen.</p><div id="slots"></div><div class="fb" id="ubSum" role="status"></div>' + pager('ueben');
+    var box = $('#slots'); S.slots.forEach(function (sl, i) { box.appendChild(slotCard(sl, i)); });
+    ubSum();
+  };
+  function levelTag(l) { return ['', 'Grundlage', 'Standard', 'Knobeln'][l] || ''; }
+  function slotCard(sl, i) {
+    var t = sl.task, c = h('div', { class: 'task' + (sl.solved ? ' solved' : ''), id: 'slot' + i });
+    var showHints = S.way === 'G' ? 1 : 0;
+    c.innerHTML = '<div class="thead"><span class="tag">' + levelTag(sl.level) + '</span><span class="tag plain">Aufgabe ' + (i + 1) + '</span>' + (sl.solved ? '<span class="tag ok">✓ gelöst</span>' : '') + '</div>' +
+      '<div class="q">' + t.q + '</div><div class="inputs">' + renderInputs(t, 's' + i, sl.values) + '</div>' +
+      '<div class="actions"><button class="btn" data-a="check">Prüfen</button><button class="btn ghost" data-a="hint">Tipp</button><button class="btn ghost" data-a="new">Neue Aufgabe</button></div>' +
+      '<div class="hints"></div><p class="fb" role="status"></p>';
+    var hintsBox = $('.hints', c);
+    function drawHints() { hintsBox.innerHTML = t.hints.slice(0, Math.max(sl.hints, showHints)).map(function (x, k) { return '<div class="hint"><b>Tipp ' + (k + 1) + ':</b> ' + x + '</div>'; }).join('') + (sl.shown ? '<div class="hint sol"><b>Lösungsweg:</b> ' + t.solution + '</div>' : ''); }
+    drawHints();
+    c.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-a]'); if (!b) return;
+      var a = b.dataset.a, f = $('.fb', c);
+      if (a === 'check') {
+        var vals = readInputs(t, 's' + i, c); sl.values = vals;
+        var res = t.inputs.map(function (inp, k) { return checkInput(inp, vals[k]); });
+        if (res.some(function (r) { return r.empty; })) { f.className = 'fb bad'; f.textContent = 'Fülle bitte alle Felder aus.'; return; }
+        sl.tries++; S.stats.attempts++;
+        var ok = res.every(function (r) { return r.ok; });
+        if (ok) {
+          if (!sl.solved) { sl.solved = true; if (sl.tries === 1 && !sl.hints && !sl.shown) S.stats.firstTry++; }
+          if (sl === S.extra) mark('weiterdenken');
+          f.className = 'fb good'; f.innerHTML = '✓ Richtig! ' + (t.praise || '');
+          c.classList.add('solved'); var hd = $('.thead', c); if (!$('.tag.ok', hd)) hd.appendChild(h('span', { class: 'tag ok' }, '✓ gelöst'));
+        } else {
+          var msg = (res.filter(function (r) { return r.msg; })[0] || {}).msg;
+          var spec = !msg && t.mistakes ? t.mistakes(vals) : null;
+          f.className = 'fb ' + (res.some(function (r) { return r.almost; }) ? 'hint' : 'bad');
+          f.innerHTML = msg || spec || (sl.tries >= 2 ? 'Noch nicht. Öffne einen Tipp, der hilft dir weiter.' : 'Noch nicht richtig. Prüfe deine Rechnung noch einmal.');
+        }
+        save(); ubSum();
+      } else if (a === 'hint') {
+        if (Math.max(sl.hints, showHints) < t.hints.length) { sl.hints = Math.max(sl.hints, showHints) + 1; S.stats.hints++; }
+        else if (!sl.shown) { sl.shown = true; S.stats.solutions++; }
+        drawHints(); save();
+        b.textContent = sl.shown ? 'Lösungsweg gezeigt' : (Math.max(sl.hints, showHints) >= t.hints.length ? 'Lösungsweg zeigen' : 'Weiterer Tipp');
+      } else if (a === 'new') {
+        if (!sl.solved && !sl.shown && sl.tries < 2) { f.className = 'fb hint'; f.textContent = 'Versuche die Aufgabe erst zweimal oder öffne den Lösungsweg. Dann bekommst du eine neue.'; return; }
+        var wasSolved = sl.solved;
+        var nt = gen(sl.key, sl.level); sl.task = nt; sl.tries = 0; sl.hints = 0; sl.shown = false; sl.values = []; sl.solved = false; if (wasSolved) sl.solved = false;
+        save(); c.replaceWith(slotCard(sl, i)); ubSum();
+      }
+    });
+    return c;
+  }
+  function ubSum() {
+    var n = S.slots.filter(function (x) { return x.solved; }).length;
+    if (n === S.slots.length && n > 0) { mark('ueben'); fb('#ubSum', '<b>Alle ' + n + ' Aufgaben gelöst.</b> Weiter geht es mit „Weiterdenken“ oder direkt mit dem Abschlusstest.', 'good'); }
+    else fb('#ubSum', n + ' von ' + S.slots.length + ' Aufgaben gelöst.', '');
+  }
+
+  RENDER.weiterdenken = function () {
+    var s = $('#sec-weiterdenken');
+    if (!S.extra) { S.extra = { task: gen(MOD.tasks.extra, 3), solved: false, hints: 0, shown: false, values: [], tries: 0 }; save(); }
+    var sl = S.extra, t = sl.task;
+    s.innerHTML = '<h2 id="h-weiterdenken">Weiterdenken</h2><p>' + (S.way === 'E' ? 'Diese Aufgabe ist für deinen Lernweg Pflicht.' : 'Diese Aufgabe ist freiwillig. Sie zeigt dir, ob du das Thema auch in neuen Situationen nutzen kannst.') + '</p>';
+    var c = slotCard(sl, 'x'); s.appendChild(c); s.insertAdjacentHTML('beforeend', pager('weiterdenken'));
+  };
+
+  /* Abschlusstest */
+  RENDER.test = function () {
+    var s = $('#sec-test');
+    if (!S.test) { S.test = { items: MOD.tasks.test.map(function (k) { var p = k.split(':'); return gen(p[0], +(p[1] || 2)); }), values: [], done: false, pts: 0, runs: 0, best: 0, details: [] }; save(); }
+    var T = S.test;
+    s.innerHTML = '<h2 id="h-test">Abschlusstest</h2><p>' + T.items.length + ' Aufgaben ohne Tipps. Rechne im Heft mit und trage dann deine Ergebnisse ein. Du wertest den Test einmal aus.</p>' +
+      T.items.map(function (t, i) { return '<div class="task" id="ti' + i + '"><div class="thead"><span class="tag plain">Aufgabe ' + (i + 1) + '</span></div><div class="q">' + t.q + '</div><div class="inputs">' + renderInputs(t, 't' + i, T.values[i]) + '</div><p class="fb"></p></div>'; }).join('') +
+      '<div class="actions"><button class="btn" id="tBtn"' + (T.done ? ' disabled' : '') + '>Test auswerten</button>' + (T.done ? '<button class="btn ghost" id="tNew">Noch einmal mit neuen Aufgaben</button>' : '') + '</div><div class="fb" id="tSum" role="status"></div>' + pager('test');
+    T.items.forEach(function (t, i) { $$('input', $('#ti' + i)).forEach(function (el) { el.addEventListener('input', function () { T.values[i] = readInputs(t, 't' + i, $('#ti' + i)); save(); }); el.addEventListener('change', function () { T.values[i] = readInputs(t, 't' + i, $('#ti' + i)); save(); }); }); });
+    $('#tBtn').addEventListener('click', function () {
+      var vals = T.items.map(function (t, i) { return readInputs(t, 't' + i, $('#ti' + i)); });
+      var empty = vals.some(function (v) { return v.some(function (x) { return String(x).trim() === ''; }); });
+      if (empty && !confirm('Du hast noch nicht alle Felder ausgefüllt. Trotzdem auswerten?')) return;
+      T.values = vals; T.done = true; T.runs++; save(); showTest();
+      $('#tBtn').disabled = true;
+      if (!$('#tNew')) { var nb = h('button', { class: 'btn ghost', id: 'tNew' }, 'Noch einmal mit neuen Aufgaben'); $('#tBtn').after(nb); bindNew(); }
+    });
+    function bindNew() { var n = $('#tNew'); if (n) n.addEventListener('click', function () { if (!confirm('Neuer Test mit neuen Zahlen? Dein bestes Ergebnis bleibt gespeichert.')) return; var best = T.best, runs = T.runs; S.test = null; save(); RENDER.test(); S.test.best = best; S.test.runs = runs; save(); }); }
+    bindNew();
+    if (T.done) showTest();
+  };
+  function showTest() {
+    var T = S.test, pts = 0;
+    T.details = T.items.map(function (t, i) {
+      var res = t.inputs.map(function (inp, k) { return checkInput(inp, (T.values[i] || [])[k]); });
+      var ok = res.every(function (r) { return r.ok; }); if (ok) pts++;
+      var f = $('#ti' + i + ' .fb'); f.className = 'fb ' + (ok ? 'good' : 'bad'); f.innerHTML = ok ? '✓ Richtig' : '✗ Nicht richtig. <b>Lösung:</b> ' + t.solution;
+      $$('#ti' + i + ' input').forEach(function (e) { e.disabled = true; });
+      return { aufgabe: i + 1, skill: t.skill || t.key, richtig: ok };
+    });
+    T.pts = pts; T.best = Math.max(T.best || 0, pts); save(); mark('test');
+    var pct = Math.round(pts / T.items.length * 100);
+    fb('#tSum', '<b>' + pts + ' von ' + T.items.length + ' Aufgaben richtig (' + pct + ' %).</b> ' + verdict(pct), pct >= 80 ? 'good' : pct >= 50 ? 'hint' : 'bad');
+  }
+  function verdict(p) { return p >= 80 ? 'Sehr gut, du beherrschst das Thema.' : p >= 50 ? 'Ein guter Stand. Übe die falschen Aufgabentypen noch einmal.' : 'Arbeite die Erklärung und die Übungen noch einmal durch und nutze die Tipps.'; }
+
+  RENDER.lerncheck = function () {
+    var s = $('#sec-lerncheck'); if (s.dataset.r) return; s.dataset.r = 1;
+    s.innerHTML = '<h2 id="h-lerncheck">Mein Lerncheck</h2><p>Wie sicher bist du? Sei ehrlich, das hilft dir und deiner Lehrkraft.</p>' +
+      MOD.lerncheck.map(function (l, i) { return '<fieldset class="lc"><legend>' + l + '</legend>' + LC_SCALE.map(function (x, k) { return '<label class="chip"><input type="radio" name="lc' + i + '" value="' + k + '"' + (S.lc[i] === k ? ' checked' : '') + '><span>' + x + '</span></label>'; }).join('') + '</fieldset>'; }).join('') +
+      '<p class="fb" id="lcFb" role="status"></p>' + pager('lerncheck');
+    $$('input', s).forEach(function (r) { r.addEventListener('change', function () { S.lc[+this.name.slice(2)] = +this.value; save(); lcState(); }); });
+    lcState();
+  };
+  function lcState() { var n = MOD.lerncheck.filter(function (l, i) { return S.lc[i] != null; }).length; if (n === MOD.lerncheck.length) { mark('lerncheck'); fb('#lcFb', '✓ Lerncheck ausgefüllt.', 'good'); } else fb('#lcFb', n + ' von ' + MOD.lerncheck.length + ' Aussagen bewertet.', ''); }
+
+  /* Ergebnis und Abgabe */
+  function minutes() { return S.startedAt ? Math.max(1, Math.round((Date.now() - S.startedAt) / 60000)) : 0; }
+  function payload() {
+    var T = S.test || { pts: 0, items: [], details: [] };
+    var n = req().filter(function (k) { return S.done[k]; }).length;
+    if (!S.abgabeId) { S.abgabeId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2); save(); }
+    return {
+      schema_version: '2.0', fach: 'Mathematik', jahrgang: String(CFG.jahrgang), modul_id: MOD.id, modul_titel: MOD.title, dateiversion: CFG.version,
+      lerncode: S.lerncode, klasse: S.klasse, email: S.email, lernweg: WAYS[S.way],
+      bearbeitungsstand: Math.round(n / req().length * 100), pflichtschritte: req().filter(function (k) { return S.done[k]; }),
+      diagnose_punkte: S.diagPts || 0, diagnose_max: MOD.diagnose.length,
+      uebungen_geloest: S.slots.filter(function (x) { return x.solved; }).length, uebungen_gesamt: S.slots.length,
+      uebungen_erster_versuch: S.stats.firstTry, tipps_genutzt: S.stats.hints, loesungswege_genutzt: S.stats.solutions,
+      weiterdenken_geloest: !!(S.extra && S.extra.solved),
+      test_punkte: T.done ? T.pts : 0, test_max: T.items.length, test_prozent: T.done && T.items.length ? Math.round(T.pts / T.items.length * 100) : 0,
+      test_durchlaeufe: T.runs || 0, test_details: T.details || [],
+      lerncheck: MOD.lerncheck.map(function (l, i) { return { aussage: l, einschaetzung: S.lc[i] != null ? LC_SCALE[S.lc[i]] : '' }; }),
+      bearbeitungszeit_min: minutes(), abgabe_id: S.abgabeId, zeitstempel_client: new Date().toISOString()
+    };
+  }
+  RENDER.ergebnis = function () {
+    var s = $('#sec-ergebnis'), p = payload();
+    var missing = req().filter(function (k) { return !S.done[k]; }).map(function (k) { return SECTIONS.find(function (x) { return x[0] === k; })[1]; });
+    s.innerHTML = '<h2 id="h-ergebnis">Mein Ergebnis</h2>' +
+      '<div class="summary"><div><b>Lerncode</b>' + esc(p.lerncode) + ' · ' + esc(p.klasse) + '</div><div><b>Bearbeitet</b>' + p.bearbeitungsstand + ' %</div><div><b>Abschlusstest</b>' + p.test_punkte + ' von ' + p.test_max + ' (' + p.test_prozent + ' %)</div><div><b>Übungen</b>' + p.uebungen_geloest + ' von ' + p.uebungen_gesamt + ' gelöst</div><div><b>Tipps genutzt</b>' + p.tipps_genutzt + '</div><div><b>Zeit</b>ca. ' + p.bearbeitungszeit_min + ' Min.</div></div>' +
+      (missing.length ? '<p class="fb hint">Noch offen: ' + missing.join(', ') + '. Du kannst trotzdem senden.</p>' : '<p class="fb good">Alle Pflichtschritte erledigt. Stark!</p>') +
+      '<p class="note">' + (S.test && S.test.done ? verdict(p.test_prozent) : 'Bearbeite den Abschlusstest, damit deine Lehrkraft sieht, was du kannst.') + '</p>' +
+      '<div class="actions"><button class="btn big" id="sendBtn">Ergebnis an die Lehrkraft senden</button><button class="btn ghost" id="copyBtn">Zusammenfassung kopieren</button><button class="btn ghost" onclick="window.print()">Drucken</button></div>' +
+      '<p class="fb" id="sendFb" role="status">' + (S.sent ? '✓ Bereits gesendet. Du kannst nach Änderungen erneut senden.' : '') + '</p>' + pager('ergebnis');
+    $('#sendBtn').addEventListener('click', send);
+    $('#copyBtn').addEventListener('click', function () {
+      var t = 'SOL Mathe ' + CFG.jahrgang + ' · Modul ' + MOD.id + ' ' + MOD.title + '\nLerncode: ' + p.lerncode + ' (' + p.klasse + ')\nBearbeitet: ' + p.bearbeitungsstand + ' %\nTest: ' + p.test_punkte + '/' + p.test_max + '\nÜbungen: ' + p.uebungen_geloest + '/' + p.uebungen_gesamt + '\nTipps: ' + p.tipps_genutzt;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { fb('#sendFb', 'Zusammenfassung kopiert.', 'good'); }, function () { prompt('Zum Kopieren markieren:', t); });
+    });
+  };
+  function isLive() { return /(?:edmundbruns\.com|pages\.dev)$/.test(location.hostname); }
+  function send() {
+    if (!S.started || !normCode(S.lerncode) || !normKlasse(S.klasse) || !emailOk(S.email)) { go('start'); return fb('#startFb', 'Bitte prüfe Lerncode, Klasse und IServ-Adresse.', 'bad'); }
+    var p = payload(), btn = $('#sendBtn');
+    if (!isLive() || !CFG.endpoint || CFG.endpoint.indexOf('script.google.com') < 0) { console.log('[SOL8] Vorschau, Payload:', p); return fb('#sendFb', 'Vorschau-Modus: Hier wird nichts gesendet. Auf der veröffentlichten Seite geht dein Ergebnis an deine Lehrkraft.', 'hint'); }
+    btn.disabled = true; fb('#sendFb', 'Wird gesendet …', '');
+    window.ebSend(CFG.endpoint, p).then(function (r) {
+      btn.disabled = false;
+      if (r.ok) { S.sent = true; save(); fb('#sendFb', 'Gespeichert ✓ Dein Ergebnis ist bei deiner Lehrkraft angekommen.', 'good'); }
+      else fb('#sendFb', 'Nicht gespeichert: ' + esc(r.msg) + ' Dein Stand bleibt auf diesem Gerät. Prüfe deine Angaben und tippe dann noch einmal auf Senden.', 'bad');
+    });
+  }
+
+  /* ---------- Start ---------- */
+  (S.slots || []).forEach(function (sl) { revive(sl.task); });
+  if (S.extra) revive(S.extra.task);
+  if (S.test && S.test.items) S.test.items.forEach(revive);
+  buildShell(); progress();
+  var hash = (location.hash || '').slice(1);
+  var startSec = SECTIONS.some(function (s) { return s[0] === hash; }) ? hash : (S.started ? S.sec : 'start');
+  show(S.started ? startSec : 'start');
+  window.SOL8 = { state: function () { return S; }, payload: payload, checkInput: checkInput, gen: gen };
+})();
+
+</script>
+</body>
+</html>
