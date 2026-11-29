@@ -53,15 +53,15 @@ window.ebSend=async function(url,payload){var r,t="",j=null;
 <div class="progress-wrap"><div class="progress-inner"><div class="track" aria-label="Lernfortschritt"><div class="bar" id="progressBar"></div></div><div class="progress-text" id="progressText">0 von 8 Pflichtschritten</div></div></div>
 <div class="layout">
   <aside class="side no-print"><nav aria-label="Modulabschnitte">
-    <a href="#start">Start</a><a href="#ziele">Lernziele</a><a href="#diagnose">Startdiagnose</a><a href="#erklaerung">Erklärung</a><a href="#entdecken">Ausprobieren</a><a href="#fachwoerter">Fachwörter</a><a href="#uebungen">Üben</a><a href="#weiterdenken">Weiterdenken</a><a href="#test">Abschlusstest</a><a href="#lerncheck">Lerncheck</a><a href="#ergebnis">Ergebnis</a>
+    <a href="#start">Start</a><a href="#ziele">Einstieg</a><a href="#diagnose">Startdiagnose</a><a href="#erklaerung">Erklärung</a><a href="#entdecken">Ausprobieren</a><a href="#fachwoerter">Fachwörter</a><a href="#uebungen">Üben</a><a href="#weiterdenken">Weiterdenken</a><a href="#test">Abschlusstest</a><a href="#lerncheck">Lerncheck</a><a href="#ergebnis">Ergebnis</a>
   </nav></aside>
   <main id="learningContent">
     <section class="card" id="start" data-read>
       <h2>Bevor du beginnst</h2>
       <div class="meta"><div class="pill"><strong>Klasse</strong><br>5</div><div class="pill"><strong>Vorkenntnisse</strong><br>Ziffern 0 bis 9</div><div class="pill"><strong>Du brauchst</strong><br>Nur dieses Gerät</div></div>
       <div class="grid2">
-        <div class="field"><label for="learnerName">Name oder Lerncode</label><input id="learnerName" autocomplete="name" maxlength="80" required></div>
-        <div class="field"><label for="learnerEmail">E-Mail-Adresse</label><input id="learnerEmail" type="email" autocomplete="email" maxlength="120" required></div>
+        <div class="field"><label for="learnerName">Lerncode</label><input id="learnerName" autocomplete="off" maxlength="80" placeholder="z. B. MS" required><span class="hint">Erster Buchstabe deines Vornamens und deines Nachnamens.</span></div>
+        <div class="field"><label for="learnerEmail">IServ-E-Mail-Adresse</label><input id="learnerEmail" type="email" autocomplete="email" maxlength="120" required></div>
         <div class="field"><label for="learnerClass">Klasse</label><input id="learnerClass" placeholder="zum Beispiel 5a" maxlength="30" required><span class="hint">„5a“, „Klasse 5a“ und ähnliche Angaben sind möglich.</span></div>
         <fieldset class="field" style="border:0;padding:0"><legend class="legend">Mein Lernweg</legend><div class="choice-row">
           <div class="choice"><input type="radio" name="path" id="pathSafe" value="sicher"><label for="pathSafe">Sicher · G</label></div>
@@ -76,7 +76,7 @@ window.ebSend=async function(url,payload){var r,t="",j=null;
     </section>
 
     <section class="card" id="ziele" data-read>
-      <h2>Das lernst du hier</h2>
+      <h2>Einstieg: Das lernst du hier</h2>
       <ul><li>Du liest und schreibst große natürliche Zahlen.</li><li>Du erklärst, welchen Wert eine Ziffer an ihrer Stelle hat.</li><li>Du stellst Zahlen in einer Stellenwerttafel dar.</li><li>Du findest Zahlen auf einem Zahlenstrahl.</li><li>Du wechselst sicher zwischen verschiedenen Darstellungen.</li></ul>
       <div class="notice"><strong>Leitfrage:</strong> Wie kannst du die Zahl <strong>4 072 305</strong> so darstellen, dass andere ihren Aufbau sofort verstehen?</div>
       <h3>Warum ist das wichtig?</h3><p>Große Zahlen begegnen dir bei Einwohnerzahlen, Zuschauerzahlen, Entfernungen und Datenmengen. Wer Stellenwerte versteht, liest Zahlen richtig und verwechselt zum Beispiel 40 000 nicht mit 400 000.</p>
@@ -169,7 +169,7 @@ window.ebSend=async function(url,payload){var r,t="",j=null;
     <section class="card" id="ergebnis" data-read>
       <h2>Dein Ergebnis</h2><p class="notice"><strong>So gibst du ab:</strong> Schritt 1: auf „Ergebnis erstellen“ klicken. Danach erscheint unten dein Ergebnis und der grüne Knopf „Ergebnis an Lehrkraft senden“ (Schritt 2).</p><button class="btn" type="button" id="buildResult">Ergebnis erstellen</button>
       <div class="result-panel" id="resultPanel"><div class="grid2"><div class="score-ring" id="scoreRing"><strong id="scoreText">0 / 7</strong></div><div><div class="ampel"><span class="lamp" id="lamp"></span><span id="trafficText">Noch nicht ausgewertet</span></div><h3 id="recommendation">Empfehlung</h3><p id="supportText"></p><p><strong>Nächstes Modul:</strong> 002 Stellenwertsystem und große Zahlen</p></div></div><h3>Aufgabenanalyse</h3><ul id="analysisList"></ul><h3>Zusammenfassung für die Lehrkraft</h3><div class="payload" id="summaryBox"></div><div class="no-print"><button class="btn" type="button" id="copyBtn">Ergebnis kopieren</button><button class="btn secondary" type="button" id="saveBtn">Lokal speichern</button><button class="btn secondary" type="button" onclick="window.print()">Drucken</button></div>
-      <h3>Welche Daten werden beim Senden übertragen?</h3><p>Name oder Lerncode, Klasse, E-Mail, Lernweg, Bearbeitungsstand, Aufgabenstatus, Testantworten und Bewertungen, Lerncheck sowie die drei fachlichen Reflexionsfelder. Es werden keine versteckten Gerätedaten oder privaten Notizen übertragen.</p><details><summary><strong>Vollständigen Datenüberblick anzeigen</strong></summary><pre class="payload" id="payloadPreview"></pre></details><button class="btn good" type="button" id="sendBtn">Ergebnis an Lehrkraft senden</button><div class="feedback" id="sendFeedback" role="status" aria-live="polite" role="status"></div></div>
+      <h3>Welche Daten werden beim Senden übertragen?</h3><p>Lerncode, Klasse, E-Mail, Lernweg, Bearbeitungsstand, Aufgabenstatus, Testantworten und Bewertungen, Lerncheck sowie die drei fachlichen Reflexionsfelder. Es werden keine versteckten Gerätedaten oder privaten Notizen übertragen.</p><details><summary><strong>Vollständigen Datenüberblick anzeigen</strong></summary><pre class="payload" id="payloadPreview"></pre></details><button class="btn good" type="button" id="sendBtn">Ergebnis an Lehrkraft senden</button><div class="feedback" id="sendFeedback" role="status" aria-live="polite" role="status"></div></div>
     </section>
 
     <section class="card teacher" id="teacher" data-read>
@@ -185,7 +185,7 @@ window.ebSend=async function(url,payload){var r,t="",j=null;
 <form name="sol-mathe-5" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input name="form-name" value="sol-mathe-5"><input name="bot-field"><input name="payload"><input name="modul_id"><input name="name"><input name="klasse"><input name="email"><input name="lernweg"><input name="test_punkte"><input name="test_max"><input name="zusammenfassung">
 </form>
-<footer>SOL Mathematik 5 · Modul 001 · Keine Cookies, kein Tracking</footer>
+<footer>SOL Mathematik 5 · Modul 001 · Keine Cookies, kein Tracking · © Dr. Edmund Bruns · CC BY-NC 4.0 · <a href="../../../datenschutz/index.html">Datenschutz</a> · <a href="../../../impressum/index.html">Impressum</a></footer>
 <script>
 "use strict";
 const CONFIG={moduleId:"001",moduleTitle:"Natürliche Zahlen lesen und darstellen",version:"1.0.0",storageKey:"sol-mathe-5-001-v1",hostingMode:"direct",appsScriptUrl:"https://script.google.com/macros/s/AKfycbwRhFYyG79ePvpOctu8Y71vjym2lKAZvV0BALNm604uy-helc9adLpC-MMmHhMqe7eW/exec",nextModuleUrl:"../002/"};
@@ -198,8 +198,8 @@ function mark(key,done=true){state.completed[key]=done;updateProgress();saveLoca
 function updateProgress(){const keys=["start","diagnose","u1","u2","u3","u4","u5","u6","test","lerncheck"];const required=selectedPath()==="weiter"?keys:["start","diagnose","u1","u2","u3","u4","u5","test","lerncheck"];const done=required.filter(k=>state.completed[k]).length;const pct=Math.round(done/required.length*100);$("progressBar").style.width=pct+"%";$("progressText").textContent=`${done} von ${required.length} Pflichtschritten`}
 function selectedPath(){return valRadio("path")||"standard"}
 function applyPath(){const p=selectedPath();document.body.classList.remove("mode-sicher","mode-standard","mode-weiter");document.body.classList.add("mode-"+p);const info={sicher:"Sicher: Basisaufgaben und zusätzliche Hilfen werden hervorgehoben. Weiterdenken bleibt freiwillig.",standard:"Standard: Du bearbeitest die Pflichtaufgaben und kannst Hilfen öffnen.",weiter:"Weiterdenken: Transfer, Begründungen und das Zahlenrätsel werden hervorgehoben."};$("pathInfo").textContent=info[p];updateProgress();saveLocal()}
-function learnerValid(){const n=$("learnerName").value.trim(),e=$("learnerEmail"),c=$("learnerClass").value.trim();if(!n||!e.value.trim()||!c){setFeedback("startFeedback","Bitte trage Name oder Lerncode, E-Mail-Adresse und Klasse ein.","bad");return false}if(!e.checkValidity()){setFeedback("startFeedback","Bitte prüfe die E-Mail-Adresse.","bad");return false}if(!/5/.test(c)){setFeedback("startFeedback","Bitte gib deine 5. Klasse an, zum Beispiel 5a oder Klasse 5a.","bad");return false}return true}
-$("startBtn").addEventListener("click",()=>{if(!learnerValid())return;state.started=true;mark("start");setFeedback("startFeedback","Alles bereit. Beginne mit der Startdiagnose.","good");location.hash="diagnose"});
+function learnerValid(){const n=$("learnerName").value.trim(),e=$("learnerEmail"),c=$("learnerClass").value.trim();if(!n||!e.value.trim()||!c){setFeedback("startFeedback","Bitte trage Lerncode, IServ-E-Mail-Adresse und Klasse ein.","bad");return false}if(!e.checkValidity()){setFeedback("startFeedback","Bitte prüfe die E-Mail-Adresse.","bad");return false}if(!/5/.test(c)){setFeedback("startFeedback","Bitte gib deine 5. Klasse an, zum Beispiel 5a oder Klasse 5a.","bad");return false}return true}
+$("startBtn").addEventListener("click",()=>{if(!learnerValid())return;state.started=true;mark("start");setFeedback("startFeedback","Alles bereit. Lies zuerst den Einstieg. Danach geht es mit der Startdiagnose weiter.","good");location.hash="ziele"});
 $$('input[name="path"]').forEach(x=>x.addEventListener("change",applyPath));
 $("checkDiagnosis").addEventListener("click",()=>{let p=0;if(valRadio("d1")==="25006")p++;if(digits($("d2").value)==="70000")p++;if(valRadio("d3")==="rechts")p++;mark("diagnose");let msg=p===3?"3 von 3 richtig. Standard oder Weiterdenken passt gut.":p===2?"2 von 3 richtig. Standard passt. Nutze bei Bedarf die Hilfekarten.":"Du hast "+p+" von 3 richtig. Der Lernweg Sicher unterstützt dich mit kleineren Schritten.";setFeedback("diagnosisFeedback",msg,p>=2?"good":"hint")});
 function checkU1(){const ok=digits($("u1").value)==="608040";setFeedback("u1Feedback",ok?"Richtig. 608 | 040 wird 608 040 geschrieben.":"Noch nicht. Teile das Zahlwort: sechshundertachttausend | vierzig. Schreibe die letzte Gruppe dreistellig: 040.",ok?"good":"bad");if(ok)mark("u1");return ok}
