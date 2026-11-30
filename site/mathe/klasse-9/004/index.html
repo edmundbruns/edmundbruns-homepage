@@ -501,7 +501,7 @@ var MODULE = (function () {
     id: '004', title: 'Einsetzungsverfahren', bereich: 'Lineare Gleichungssysteme', minutes: '45 bis 60',
     vorkenntnisse: 'Klammern auflösen, lineare Gleichungen lösen, Gleichsetzungsverfahren (Modul 003)',
     lead: 'Wenn eine Gleichung schon verrät, was y ist, setzt du diesen Term einfach in die andere Gleichung ein. Aus zwei Unbekannten wird eine.',
-    einstieg: { html: '<p>Beim Schulfest verkauft die Klasse 9b Waffeln und Kakao. Eine Waffel kostet <b>1 € mehr</b> als ein Becher Kakao. Frau Ahrens kauft <b>3 Waffeln und 2 Becher Kakao</b> und bezahlt <b>8 €</b>.</p><p class="note">Was kostet eine Waffel, was kostet ein Becher Kakao?</p><p>Mit x für den Kakaopreis und y für den Waffelpreis gilt: <b>y = x + 1</b> und <b>3y + 2x = 8</b>. Die erste Gleichung sagt genau, was y ist. Dann kannst du in der zweiten Gleichung y durch <b>(x + 1)</b> <b>ersetzen</b>. Das ist das <b>Einsetzungsverfahren</b>.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/4N6D7fHEXoI', title: 'Einsetzungsverfahren', ch: 'Lehrerschmidt' }, html: '<p>Beim Schulfest verkauft die Klasse 9b Waffeln und Kakao. Eine Waffel kostet <b>1 € mehr</b> als ein Becher Kakao. Frau Ahrens kauft <b>3 Waffeln und 2 Becher Kakao</b> und bezahlt <b>8 €</b>.</p><p class="note">Was kostet eine Waffel, was kostet ein Becher Kakao?</p><p>Mit x für den Kakaopreis und y für den Waffelpreis gilt: <b>y = x + 1</b> und <b>3y + 2x = 8</b>. Die erste Gleichung sagt genau, was y ist. Dann kannst du in der zweiten Gleichung y durch <b>(x + 1)</b> <b>ersetzen</b>. Das ist das <b>Einsetzungsverfahren</b>.</p>' },
     ziele: ['Ich erkenne, wann das Einsetzungsverfahren geschickt ist.', 'Ich setze einen Term für eine Variable in die andere Gleichung ein und setze ihn dabei in Klammern.', 'Ich löse Klammern richtig auf, auch mit einem Minus davor.', 'Ich berechne beide Werte und mache die Probe.', 'Ich löse Sachaufgaben wie Altersrätsel und Einkäufe mit dem Einsetzungsverfahren.'],
     fachwoerter: [['Einsetzungsverfahren', 'Eine Gleichung wird nach einer Variablen aufgelöst. Der Term wird für diese Variable in die andere Gleichung eingesetzt.'], ['Koeffizient', 'Die Zahl vor einer Variablen, zum Beispiel die 3 in 3x.'], ['Klammer auflösen', 'Den Faktor vor der Klammer mit jedem Glied in der Klammer multiplizieren.'], ['Probe', 'Beide Werte in beide Ausgangsgleichungen einsetzen.']],
     diagnose: [
@@ -691,8 +691,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

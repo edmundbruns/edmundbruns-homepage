@@ -475,7 +475,7 @@ var MODULE = (function () {
     id: '004', title: 'Rationale Zahlen multiplizieren und dividieren', bereich: 'Rationale Zahlen', minutes: '45 bis 60',
     vorkenntnisse: 'Rationale Zahlen addieren und subtrahieren (Modul 003), Brüche und Dezimalzahlen multiplizieren',
     lead: 'Warum ist „Minus mal Minus“ gleich Plus? Du entdeckst die Vorzeichenregeln, rechnest mit ihnen und berechnest Potenzen mit negativer Basis.',
-    einstieg: { html: '<p>Für ein Handyspiel werden jeden Monat <b>4 €</b> abgebucht. Nach 3 Monaten hat sich der Kontostand also um 3 · (−4) € = <b>−12 €</b> verändert.</p><p class="note">Und wie war der Kontostand vor 3 Monaten im Vergleich zu heute? Die Zeit „zurück“ ist −3. Was ergibt dann (−3) · (−4)?</p><p>Vor 3 Monaten war der Kontostand um 12 € <b>höher</b>. Also muss (−3) · (−4) = +12 sein. In diesem Modul lernst du, warum das so ist, und welche Regeln für das Multiplizieren und Dividieren gelten.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/bCffZc1w8kM', title: 'rationale Zahlen multiplizieren - ganz einfach erklärt', ch: 'Lehrerschmidt' }, html: '<p>Für ein Handyspiel werden jeden Monat <b>4 €</b> abgebucht. Nach 3 Monaten hat sich der Kontostand also um 3 · (−4) € = <b>−12 €</b> verändert.</p><p class="note">Und wie war der Kontostand vor 3 Monaten im Vergleich zu heute? Die Zeit „zurück“ ist −3. Was ergibt dann (−3) · (−4)?</p><p>Vor 3 Monaten war der Kontostand um 12 € <b>höher</b>. Also muss (−3) · (−4) = +12 sein. In diesem Modul lernst du, warum das so ist, und welche Regeln für das Multiplizieren und Dividieren gelten.</p>' },
     ziele: ['Ich kenne die Vorzeichenregeln für die Multiplikation und Division.', 'Ich multipliziere und dividiere ganze Zahlen, Dezimalzahlen und Brüche mit Vorzeichen.', 'Ich bestimme das Vorzeichen eines Produkts mit vielen Faktoren.', 'Ich berechne Potenzen mit negativer Basis und unterscheide (−3)² und −3².', 'Ich beachte Punkt vor Strich bei Aufgaben mit Vorzeichen.'],
     fachwoerter: [['Produkt', 'Ergebnis einer Multiplikation. Die Zahlen heißen Faktoren.'], ['Quotient', 'Ergebnis einer Division.'], ['Vorzeichenregel', 'Gleiche Vorzeichen ergeben plus, verschiedene Vorzeichen ergeben minus.'], ['Potenz', 'Kurzschreibweise für gleiche Faktoren: (−2)³ = (−2) · (−2) · (−2). Die −2 heißt Basis, die 3 Hochzahl (Exponent).']],
     diagnose: [
@@ -664,8 +664,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

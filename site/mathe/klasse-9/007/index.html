@@ -426,7 +426,7 @@ var MODULE = (function () {
     id: '007', title: 'Quadratwurzeln und reelle Zahlen', bereich: 'Zahlen und Größen', minutes: '45 bis 60',
     vorkenntnisse: 'Quadrieren, Flächeninhalt von Quadraten, Brüche und Dezimalzahlen',
     lead: 'Ein Quadrat hat 2 m² Fläche. Wie lang ist seine Seite? Du lernst das Wurzelziehen kennen und entdeckst Zahlen, die sich nie als Bruch schreiben lassen.',
-    einstieg: { html: '<p>Die Klasse 9b legt im Schulgarten ein <b>quadratisches Kräuterbeet</b> an. Es soll genau <b>36 m²</b> groß sein. Wie lang muss jede Seite werden? Das ist leicht: 6 m, denn 6 · 6 = 36.</p><p class="note">Und wenn das Beet nur <b>2 m²</b> groß sein soll? Welche Zahl ergibt mit sich selbst multipliziert genau 2? Probiere: 1,4 · 1,4 = 1,96 und 1,5 · 1,5 = 2,25 …</p><p>In diesem Modul lernst du das <b>Wurzelziehen</b> als Umkehrung des Quadrierens kennen. Dabei stößt du auf ganz neue Zahlen: die <b>irrationalen Zahlen</b>.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/c3Tvoew31aU', title: 'ZAHLENMENGEN einfach erklärt', ch: 'MathemaTrick' }, html: '<p>Die Klasse 9b legt im Schulgarten ein <b>quadratisches Kräuterbeet</b> an. Es soll genau <b>36 m²</b> groß sein. Wie lang muss jede Seite werden? Das ist leicht: 6 m, denn 6 · 6 = 36.</p><p class="note">Und wenn das Beet nur <b>2 m²</b> groß sein soll? Welche Zahl ergibt mit sich selbst multipliziert genau 2? Probiere: 1,4 · 1,4 = 1,96 und 1,5 · 1,5 = 2,25 …</p><p>In diesem Modul lernst du das <b>Wurzelziehen</b> als Umkehrung des Quadrierens kennen. Dabei stößt du auf ganz neue Zahlen: die <b>irrationalen Zahlen</b>.</p>' },
     ziele: ['Ich kenne die Quadratzahlen bis 25² und ziehe daraus die Wurzel.', 'Ich schachtele Wurzeln zwischen zwei ganzen Zahlen und auf Zehntel genau ein.', 'Ich berechne Wurzeln mit dem Taschenrechner und runde sinnvoll.', 'Ich unterscheide rationale und irrationale Zahlen.', 'Ich nutze Rechenregeln für Wurzeln und berechne Seitenlängen von Quadraten.'],
     fachwoerter: [['Quadratwurzel', sq('a') + ' ist die nicht negative Zahl, die mit sich selbst multipliziert a ergibt. Beispiel: ' + sq(25) + ' = 5.'], ['Radikand', 'Die Zahl unter dem Wurzelzeichen. Sie darf nicht negativ sein.'], ['Intervallschachtelung', 'Eine Zahl wird immer enger zwischen zwei Grenzen eingeschlossen.'], ['Irrationale Zahl', 'Eine Zahl, die man nicht als Bruch schreiben kann. Ihre Nachkommastellen enden nie und wiederholen sich nicht, zum Beispiel ' + sq(2) + ' oder π.'], ['Reelle Zahlen', 'Alle rationalen und irrationalen Zahlen zusammen.']],
     diagnose: [
@@ -626,8 +626,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

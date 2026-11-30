@@ -100,6 +100,7 @@ table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{borde
 @media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
 @media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
 
+
 </style>
 <script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
 window.ebSend=async function(url,payload){var r,t="",j=null;
@@ -481,7 +482,7 @@ var MODULE = (function () {
     id: '014', title: 'Lineare Modelle im Alltag', bereich: 'Funktionaler Zusammenhang', minutes: '45 bis 60',
     vorkenntnisse: 'Lineare Funktionen, Nullstellen und Schnittpunkte (Module 011 und 012)',
     lead: 'Tarife, Kerzen, Wassertanks, Radtouren: Mit linearen Funktionen kannst du Alltagsfragen beantworten. Du lernst auch, wo ein Modell an seine Grenzen kommt.',
-    einstieg: { html: '<p>Die Klasse 8b plant einen Tagesausflug mit dem Fahrradverleih. <b>Verleih A</b> nimmt 8 € pro Rad und Tag, dazu 2 € pro Stunde. <b>Verleih B</b> nimmt nur 3,50 € pro Stunde, aber keine Grundgebühr.</p><p class="note">Welcher Verleih ist günstiger, wenn die Klasse 4 Stunden fährt? Und wenn sie 7 Stunden fährt?</p><p>Solche Fragen löst du, indem du die Situation mit einer Funktionsgleichung beschreibst. Das nennt man ein <b>mathematisches Modell</b>.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/Q733CvZN8w0', title: 'LINEARE GLEICHUNG aufstellen Textaufgabe Strom', ch: 'MathemaTrick' }, html: '<p>Die Klasse 8b plant einen Tagesausflug mit dem Fahrradverleih. <b>Verleih A</b> nimmt 8 € pro Rad und Tag, dazu 2 € pro Stunde. <b>Verleih B</b> nimmt nur 3,50 € pro Stunde, aber keine Grundgebühr.</p><p class="note">Welcher Verleih ist günstiger, wenn die Klasse 4 Stunden fährt? Und wenn sie 7 Stunden fährt?</p><p>Solche Fragen löst du, indem du die Situation mit einer Funktionsgleichung beschreibst. Das nennt man ein <b>mathematisches Modell</b>.</p>' },
     ziele: ['Ich stelle aus einem Text eine Funktionsgleichung y = mx + b auf.', 'Ich deute m und b in einer Sachsituation.', 'Ich berechne y-Werte und umgekehrt x-Werte im Sachzusammenhang.', 'Ich vergleiche zwei Angebote mit dem Schnittpunkt.', 'Ich erkenne, in welchem Bereich ein Modell sinnvoll ist.'],
     fachwoerter: [['Modell', 'Eine Gleichung, die eine Situation aus dem Alltag vereinfacht beschreibt.'], ['Startwert b', 'Der Wert bei x = 0: Grundgebühr, Anfangshöhe, Anfangsmenge.'], ['Änderungsrate m', 'Wie viel pro Einheit dazukommt (m &gt; 0) oder wegfällt (m &lt; 0): pro km, pro Minute, pro Stunde.'], ['Gültigkeitsbereich', 'Die x-Werte, für die das Modell sinnvolle Ergebnisse liefert, zum Beispiel keine negativen Höhen.']],
     diagnose: [
@@ -666,8 +667,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

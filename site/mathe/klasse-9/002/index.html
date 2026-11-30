@@ -559,7 +559,7 @@ var MODULE = (function () {
     id: '002', title: 'Gleichungssysteme grafisch lösen', bereich: 'Lineare Gleichungssysteme', minutes: '45 bis 60',
     vorkenntnisse: 'Lineare Funktionen y = mx + b zeichnen, Lösung eines Gleichungssystems (Modul 001)',
     lead: 'Jede Gleichung ist eine Gerade. Wo sich zwei Geraden schneiden, liegt die Lösung. Und manchmal schneiden sie sich gar nicht.',
-    einstieg: { html: '<p>Jonas möchte am Wochenende ein Fahrrad leihen. Verleih A verlangt <b>2 € Grundgebühr und 3 € pro Stunde</b>. Verleih B verlangt <b>8 € Grundgebühr und 1,50 € pro Stunde</b>.</p><p class="note">Bei wie vielen Stunden kosten beide Verleihe gleich viel? Welcher ist für eine kurze Tour günstiger, welcher für eine lange?</p><p>Zeichnest du die Kosten beider Angebote als Geraden, siehst du die Antwort auf einen Blick: am <b>Schnittpunkt</b>. In diesem Modul löst du Gleichungssysteme mit Graphen.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/jYyZ4hq6BQw', title: 'Grafisches Lösen - Lineare Gleichungssysteme', ch: 'Mathe - simpleclub' }, html: '<p>Jonas möchte am Wochenende ein Fahrrad leihen. Verleih A verlangt <b>2 € Grundgebühr und 3 € pro Stunde</b>. Verleih B verlangt <b>8 € Grundgebühr und 1,50 € pro Stunde</b>.</p><p class="note">Bei wie vielen Stunden kosten beide Verleihe gleich viel? Welcher ist für eine kurze Tour günstiger, welcher für eine lange?</p><p>Zeichnest du die Kosten beider Angebote als Geraden, siehst du die Antwort auf einen Blick: am <b>Schnittpunkt</b>. In diesem Modul löst du Gleichungssysteme mit Graphen.</p>' },
     ziele: ['Ich stelle eine lineare Gleichung nach y um.', 'Ich zeichne die beiden Geraden eines Gleichungssystems.', 'Ich lese die Lösung als Schnittpunkt ab und mache die Probe.', 'Ich erkenne, ob ein System keine, genau eine oder unendlich viele Lösungen hat.', 'Ich begründe die Anzahl der Lösungen mit der Steigung m und dem y-Achsenabschnitt b.'],
     fachwoerter: [['Schnittpunkt', 'Der Punkt, der auf beiden Geraden liegt. Seine Koordinaten sind die Lösung des Gleichungssystems.'], ['Parallele Geraden', 'Geraden mit gleicher Steigung, aber verschiedenem y-Achsenabschnitt. Sie schneiden sich nie: keine Lösung.'], ['Identische Geraden', 'Beide Gleichungen beschreiben dieselbe Gerade. Jeder Punkt ist gemeinsam: unendlich viele Lösungen.'], ['Leere Menge', 'Die Lösungsmenge ohne Elemente, geschrieben L = { }.']],
     diagnose: [
@@ -757,8 +757,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

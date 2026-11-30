@@ -100,6 +100,7 @@ table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{borde
 @media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
 @media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
 
+
 </style>
 <script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
 window.ebSend=async function(url,payload){var r,t="",j=null;
@@ -405,7 +406,7 @@ var MODULE = (function () {
     id: '011', title: 'Steigung und y-Achsenabschnitt', bereich: 'Funktionaler Zusammenhang', minutes: '45 bis 60',
     vorkenntnisse: 'Koordinatensystem, proportionale Zuordnungen',
     lead: 'Warum ist eine Gerade steiler als eine andere? Du lernst, was m und b in y = mx + b bedeuten, und liest sie am Graphen ab.',
-    einstieg: { html: '<p>Mila und Paul sparen für ein Fahrrad. Mila hat schon <b>20 €</b> und legt jede Woche <b>5 €</b> dazu. Paul fängt bei <b>0 €</b> an, spart aber <b>8 €</b> pro Woche.</p><p class="note">Zeichnet man den Sparstand über die Wochen, entstehen zwei Geraden. Welche ist steiler? Wo beginnen sie auf der y-Achse?</p><p>Genau diese zwei Eigenschaften einer Geraden lernst du jetzt kennen: die <b>Steigung m</b> und den <b>y-Achsenabschnitt b</b>.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/TD5OxSLRnm4', title: 'Lineare Funktion mittels Steigung und y-Achsenabschnitt aufstellen', ch: 'Mathe by Daniel Jung' }, html: '<p>Mila und Paul sparen für ein Fahrrad. Mila hat schon <b>20 €</b> und legt jede Woche <b>5 €</b> dazu. Paul fängt bei <b>0 €</b> an, spart aber <b>8 €</b> pro Woche.</p><p class="note">Zeichnet man den Sparstand über die Wochen, entstehen zwei Geraden. Welche ist steiler? Wo beginnen sie auf der y-Achse?</p><p>Genau diese zwei Eigenschaften einer Geraden lernst du jetzt kennen: die <b>Steigung m</b> und den <b>y-Achsenabschnitt b</b>.</p>' },
     ziele: ['Ich weiß, was m und b in der Gleichung y = mx + b bedeuten.', 'Ich lese den y-Achsenabschnitt am Graphen ab.', 'Ich bestimme die Steigung mit einem Steigungsdreieck, auch bei Brüchen.', 'Ich stelle die Funktionsgleichung aus Graph, Tabelle oder zwei Punkten auf.', 'Ich nutze lineare Funktionen im Alltag, zum Beispiel bei Tarifen.'],
     fachwoerter: [['Lineare Funktion', 'Eine Funktion mit der Gleichung y = mx + b. Ihr Graph ist eine Gerade.'], ['Steigung m', 'Gibt an, um wie viel y steigt (oder fällt), wenn x um 1 größer wird.'], ['y-Achsenabschnitt b', 'Die Stelle, an der die Gerade die y-Achse schneidet: der Punkt (0 | b).'], ['Steigungsdreieck', 'Ein rechtwinkliges Dreieck an der Geraden: so weit nach rechts, so weit nach oben oder unten.']],
     diagnose: [
@@ -591,8 +592,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

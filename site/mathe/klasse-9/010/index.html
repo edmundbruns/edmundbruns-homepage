@@ -513,7 +513,7 @@ var MODULE = (function () {
     id: '010', title: 'Die Normalparabel', bereich: 'Quadratische Funktionen', minutes: '45 bis 60',
     vorkenntnisse: 'Quadrieren, auch von negativen Zahlen; Koordinatensystem; Wertetabellen',
     lead: 'Ein Basketball fliegt nicht auf einer Geraden, sondern auf einem Bogen. Du lernst die einfachste Bogenform kennen: die Normalparabel y = x².',
-    einstieg: { html: '<p>Lena wirft einen Basketball zum Korb. Der Ball steigt erst steil, dann immer flacher, erreicht einen höchsten Punkt und fällt wieder. Auch der Wasserstrahl eines Springbrunnens und die Bögen mancher Brücken haben diese Form.</p><p class="note">Leitfrage: Welche Gleichung beschreibt so einen Bogen? Warum ist er auf beiden Seiten gleich geformt?</p><p>Diese Bogenform heißt <b>Parabel</b>. Du beginnst mit der wichtigsten Parabel überhaupt: der <b>Normalparabel</b> mit der Gleichung y = x².</p>' + pgraph([{ a: 1, d: 0, e: 0, vertex: 'S(0 | 0)', label: 'y = x²' }], { x: [-4, 4], y: [-1, 9], label: 'Normalparabel' }) },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/B4FaFq65l30', title: 'Normalparabel y = x^2  - quadratische Funktionen - Grundlagen', ch: 'Lehrerschmidt' }, html: '<p>Lena wirft einen Basketball zum Korb. Der Ball steigt erst steil, dann immer flacher, erreicht einen höchsten Punkt und fällt wieder. Auch der Wasserstrahl eines Springbrunnens und die Bögen mancher Brücken haben diese Form.</p><p class="note">Leitfrage: Welche Gleichung beschreibt so einen Bogen? Warum ist er auf beiden Seiten gleich geformt?</p><p>Diese Bogenform heißt <b>Parabel</b>. Du beginnst mit der wichtigsten Parabel überhaupt: der <b>Normalparabel</b> mit der Gleichung y = x².</p>' + pgraph([{ a: 1, d: 0, e: 0, vertex: 'S(0 | 0)', label: 'y = x²' }], { x: [-4, 4], y: [-1, 9], label: 'Normalparabel' }) },
     ziele: ['Ich erstelle eine Wertetabelle zu y = x², auch mit negativen x-Werten.', 'Ich zeichne die Normalparabel und kenne ihren Scheitelpunkt S(0 | 0).', 'Ich nutze die Symmetrie zur y-Achse.', 'Ich prüfe, ob ein Punkt auf der Normalparabel liegt.', 'Ich finde zu einem y-Wert beide passenden x-Werte.'],
     fachwoerter: [['Normalparabel', 'Der Graph der Funktion y = x² (auch f(x) = x²).'], ['Scheitelpunkt S', 'Der tiefste (oder höchste) Punkt einer Parabel. Bei der Normalparabel S(0 | 0).'], ['Symmetrieachse', 'Die senkrechte Gerade durch den Scheitelpunkt. Bei der Normalparabel ist es die y-Achse.'], ['Quadratwurzel', '√9 = 3, denn 3² = 9. Die Wurzel ist nie negativ.'], ['Wertebereich', 'Alle y-Werte, die vorkommen. Bei y = x² sind das alle Zahlen ab 0.']],
     diagnose: [
@@ -702,8 +702,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

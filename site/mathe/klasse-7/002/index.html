@@ -484,7 +484,7 @@ var MODULE = (function () {
     id: '002', title: 'Rationale Zahlen vergleichen und ordnen', bereich: 'Rationale Zahlen', minutes: '45 bis 60',
     vorkenntnisse: 'Zahlengerade, Gegenzahl und Betrag (Modul 001), Dezimalzahlen und Brüche vergleichen',
     lead: 'Ist −8 °C kälter als −3 °C? Und welche Zahl ist kleiner, −0,7 oder −0,75? Du lernst, rationale Zahlen sicher zu vergleichen und zu ordnen.',
-    einstieg: { html: '<p>Am Wintermorgen vergleichen vier Freunde die Temperaturen bei sich zu Hause: Ben hat <b>−3 °C</b>, Aylin <b>−8 °C</b>, Jonas <b>1 °C</b> und Mia <b>−0,5 °C</b>.</p><p class="note">Ben sagt: „Bei Aylin ist es am wärmsten, denn 8 ist die größte Zahl.“ Hat Ben recht? Wer hat es am kältesten?</p><p>In diesem Modul lernst du, wie du positive und negative Zahlen mit Hilfe der Zahlengeraden vergleichst und der Größe nach ordnest.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/Qg6oHm_VVdI', title: 'Brüche und Dezimalzahlen vergleichen', ch: 'MathemaTrick' }, html: '<p>Am Wintermorgen vergleichen vier Freunde die Temperaturen bei sich zu Hause: Ben hat <b>−3 °C</b>, Aylin <b>−8 °C</b>, Jonas <b>1 °C</b> und Mia <b>−0,5 °C</b>.</p><p class="note">Ben sagt: „Bei Aylin ist es am wärmsten, denn 8 ist die größte Zahl.“ Hat Ben recht? Wer hat es am kältesten?</p><p>In diesem Modul lernst du, wie du positive und negative Zahlen mit Hilfe der Zahlengeraden vergleichst und der Größe nach ordnest.</p>' },
     ziele: ['Ich kann zwei rationale Zahlen mit &lt; und &gt; vergleichen.', 'Ich weiß, warum −8 kleiner ist als −3, obwohl 8 größer ist als 3.', 'Ich kann negative Dezimalzahlen und Brüche vergleichen.', 'Ich kann mehrere rationale Zahlen der Größe nach ordnen.', 'Ich kann Zahl und Betrag sicher unterscheiden.'],
     fachwoerter: [['kleiner als (&lt;)', 'Die Zahl liegt auf der Zahlengeraden weiter links. Beispiel: −5 &lt; −2.'], ['größer als (&gt;)', 'Die Zahl liegt auf der Zahlengeraden weiter rechts. Beispiel: 1 &gt; −4.'], ['Betrag', 'Der Abstand einer Zahl von 0. Er sagt nichts darüber, ob die Zahl links oder rechts von 0 liegt.'], ['ordnen', 'Zahlen der Größe nach aufschreiben, zum Beispiel von klein nach groß: −3 &lt; −1 &lt; 2.']],
     diagnose: [
@@ -673,8 +673,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

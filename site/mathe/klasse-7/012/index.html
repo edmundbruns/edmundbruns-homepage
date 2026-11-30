@@ -423,7 +423,7 @@ var MODULE = (function () {
     id: '012', title: 'Zuordnungen erkennen', bereich: 'Zuordnungen', minutes: '45 bis 60',
     vorkenntnisse: 'Tabellen lesen, Koordinaten ablesen, Grundrechenarten',
     lead: 'Je länger die Kerze brennt, desto kürzer wird sie. Du lernst, solche Zusammenhänge in Tabellen, Graphen und Texten zu erkennen und zu beschreiben.',
-    einstieg: { html: '<p>Lina misst jeden Morgen die Temperatur auf dem Balkon. Ihr Bruder notiert die Höhe seiner Sonnenblume. Im Supermarkt hängt eine Preistabelle für Brötchen.</p><p class="note">Was haben diese drei Dinge gemeinsam? In allen Fällen gehört zu einer Größe genau ein Wert einer anderen Größe.</p><p>Solche Zusammenhänge heißen <b>Zuordnungen</b>. In diesem Modul liest du Zuordnungen aus Tabellen und Graphen ab und beschreibst sie mit Worten.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/MT3hVo_BfT0', title: 'Proportionale Zuordnung', ch: 'Lehrerschmidt' }, html: '<p>Lina misst jeden Morgen die Temperatur auf dem Balkon. Ihr Bruder notiert die Höhe seiner Sonnenblume. Im Supermarkt hängt eine Preistabelle für Brötchen.</p><p class="note">Was haben diese drei Dinge gemeinsam? In allen Fällen gehört zu einer Größe genau ein Wert einer anderen Größe.</p><p>Solche Zusammenhänge heißen <b>Zuordnungen</b>. In diesem Modul liest du Zuordnungen aus Tabellen und Graphen ab und beschreibst sie mit Worten.</p>' },
     ziele: ['Ich erkenne in einer Situation, welche Größe welcher Größe zugeordnet wird.', 'Ich lese Werte aus Tabellen und Graphen ab.', 'Ich beschreibe Zuordnungen mit „je mehr …, desto …“.', 'Ich ordne einer Situation den passenden Graphen zu.', 'Ich setze gleichmäßige Tabellen fort und deute Graphen mit Pausen.'],
     fachwoerter: [['Zuordnung', 'Einer Größe (Ausgangsgröße) wird eine andere Größe (zugeordnete Größe) zugeordnet, zum Beispiel Uhrzeit → Temperatur.'], ['Wertepaar', 'Zwei zusammengehörige Werte, zum Beispiel (12 Uhr | 18 °C).'], ['Wertetabelle', 'Eine Tabelle mit Wertepaaren. Oben die Ausgangsgröße, unten die zugeordnete Größe.'], ['Graph', 'Die Darstellung der Wertepaare als Punkte oder Linie in einem Koordinatensystem.']],
     diagnose: [
@@ -618,8 +618,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

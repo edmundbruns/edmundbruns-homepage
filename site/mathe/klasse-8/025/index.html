@@ -100,6 +100,7 @@ table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{borde
 @media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
 @media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
 
+
 </style>
 <script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
 window.ebSend=async function(url,payload){var r,t="",j=null;
@@ -544,7 +545,7 @@ var MODULE = (function () {
     id: '025', title: 'Prismen: Netz und Oberfläche', bereich: 'Raum und Form', minutes: '45 bis 60',
     vorkenntnisse: 'Flächeninhalt von Rechteck, Dreieck und Trapez, Würfel und Quader',
     lead: 'Wie viel Pappe steckt in einer Schokoladenverpackung? Du lernst Prismen und ihre Netze kennen und berechnest Mantel und Oberfläche.',
-    einstieg: { html: '<p>Eine dreieckige Schokoladenverpackung, ein Zelt, ein Holzbalken, ein Bleistift mit sechs Kanten: Alle diese Körper haben etwas gemeinsam. Oben und unten (oder vorne und hinten) sitzt dieselbe Fläche, dazwischen nur Rechtecke.</p><p class="note">Schneide eine leere Verpackung an den Kanten auf und klappe sie flach auseinander. Welche Flächen entdeckst du? Wie viel Pappe wurde verbraucht?</p><p>Solche Körper heißen <b>Prismen</b>. Die aufgeklappte Form ist ihr <b>Netz</b>. Mit dem Netz berechnest du die <b>Oberfläche</b>.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/lDA9rW32nko', title: 'Prisma - Oberfläche & Volumen berechnen (Dreiecksprisma)', ch: 'Lehrerschmidt' }, html: '<p>Eine dreieckige Schokoladenverpackung, ein Zelt, ein Holzbalken, ein Bleistift mit sechs Kanten: Alle diese Körper haben etwas gemeinsam. Oben und unten (oder vorne und hinten) sitzt dieselbe Fläche, dazwischen nur Rechtecke.</p><p class="note">Schneide eine leere Verpackung an den Kanten auf und klappe sie flach auseinander. Welche Flächen entdeckst du? Wie viel Pappe wurde verbraucht?</p><p>Solche Körper heißen <b>Prismen</b>. Die aufgeklappte Form ist ihr <b>Netz</b>. Mit dem Netz berechnest du die <b>Oberfläche</b>.</p>' },
     ziele: ['Ich erkenne Prismen und benenne Grundfläche, Deckfläche, Mantel und Körperhöhe.', 'Ich zähle Flächen, Kanten und Ecken eines Prismas.', 'Ich entscheide, ob ein Netz zu einem Prisma oder Würfel gehört.', 'Ich berechne die Mantelfläche mit M = u · h und die Oberfläche mit O = 2 · G + M.', 'Ich löse Sachaufgaben zu Zelten und Verpackungen.'],
     fachwoerter: [['Prisma', 'Ein Körper mit zwei gleichen, parallelen Vielecken als Grund- und Deckfläche. Die Seitenflächen sind Rechtecke.'], ['Grundfläche G', 'Eine der beiden gleichen Vielecksflächen. Sie gibt dem Prisma den Namen, zum Beispiel Dreiecksprisma.'], ['Mantel M', 'Alle Rechtecke zwischen Grund- und Deckfläche zusammen.'], ['Körperhöhe h', 'Der Abstand zwischen Grund- und Deckfläche. Liegt das Prisma, ist es seine Länge.'], ['Netz', 'Der aufgeklappte Körper: alle Flächen hängen zusammen und liegen flach in der Ebene.']],
     diagnose: [
@@ -736,8 +737,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

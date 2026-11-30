@@ -100,6 +100,7 @@ table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{borde
 @media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
 @media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
 
+
 </style>
 <script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
 window.ebSend=async function(url,payload){var r,t="",j=null;
@@ -615,7 +616,7 @@ var MODULE = (function () {
     id: '018', title: 'Mittelsenkrechte und Umkreis', bereich: 'Raum und Form', minutes: '45 bis 60',
     vorkenntnisse: 'Kreis und Radius, Koordinatensystem, Dreiecksarten',
     lead: 'Wo muss ein Brunnen stehen, damit er von drei Häusern gleich weit entfernt ist? Mit der Mittelsenkrechten findest du solche Punkte und konstruierst den Umkreis eines Dreiecks.',
-    einstieg: { html: '<p>Drei Bauernhöfe liegen weit verstreut im Fehn. Sie wollen sich einen neuen Brunnen teilen. Damit niemand benachteiligt ist, soll der Brunnen von allen drei Höfen <b>gleich weit</b> entfernt sein.</p><p class="note">Wo muss der Brunnen hin? Gibt es so einen Punkt immer? Kann er auch außerhalb des Dreiecks liegen, das die Höfe bilden?</p><p>In diesem Modul lernst du die <b>Mittelsenkrechte</b> kennen. Sie enthält alle Punkte, die von zwei Punkten gleich weit entfernt sind. Mit ihr findest du den Brunnenplatz, den <b>Umkreismittelpunkt</b>.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/SBY6uKKaj_8', title: 'Umkreis (Außenkreis) beim Dreieck - Mittelsenkrechte', ch: 'Lehrerschmidt' }, html: '<p>Drei Bauernhöfe liegen weit verstreut im Fehn. Sie wollen sich einen neuen Brunnen teilen. Damit niemand benachteiligt ist, soll der Brunnen von allen drei Höfen <b>gleich weit</b> entfernt sein.</p><p class="note">Wo muss der Brunnen hin? Gibt es so einen Punkt immer? Kann er auch außerhalb des Dreiecks liegen, das die Höfe bilden?</p><p>In diesem Modul lernst du die <b>Mittelsenkrechte</b> kennen. Sie enthält alle Punkte, die von zwei Punkten gleich weit entfernt sind. Mit ihr findest du den Brunnenplatz, den <b>Umkreismittelpunkt</b>.</p>' },
     ziele: ['Ich weiß, dass alle Punkte der Mittelsenkrechten von A und B gleich weit entfernt sind.', 'Ich konstruiere die Mittelsenkrechte einer Strecke mit dem Zirkel.', 'Ich konstruiere den Umkreismittelpunkt und den Umkreis eines Dreiecks.', 'Ich weiß, wo der Umkreismittelpunkt bei spitz-, recht- und stumpfwinkligen Dreiecken liegt.', 'Ich löse Sachaufgaben mit dem Umkreismittelpunkt, auch im Koordinatensystem.'],
     fachwoerter: [['Mittelsenkrechte', 'Die Gerade, die durch die Mitte einer Strecke geht und senkrecht auf ihr steht.'], ['Ortslinie', 'Eine Linie, auf der alle Punkte mit einer bestimmten Eigenschaft liegen, zum Beispiel „gleich weit von A und B“.'], ['Umkreis', 'Der Kreis, der durch alle drei Ecken eines Dreiecks geht.'], ['Umkreismittelpunkt U', 'Der Schnittpunkt der drei Mittelsenkrechten. Er ist von allen Ecken gleich weit entfernt.']],
     diagnose: [
@@ -805,8 +806,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

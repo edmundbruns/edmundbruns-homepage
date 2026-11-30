@@ -100,6 +100,7 @@ table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{borde
 @media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
 @media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
 
+
 </style>
 <script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
 window.ebSend=async function(url,payload){var r,t="",j=null;
@@ -545,7 +546,7 @@ var MODULE = (function () {
     id: '027', title: 'Relative Häufigkeit und Kreisdiagramme', bereich: 'Daten und Zufall', minutes: '45 bis 60',
     vorkenntnisse: 'Brüche kürzen, Prozente berechnen, Winkel bis 360°',
     lead: 'In der 8b fahren mehr Kinder Rad als in der 8a. Ist die 8b deshalb „fahrradverrückter“? Du lernst, Umfragen fair zu vergleichen und als Kreisdiagramm darzustellen.',
-    einstieg: { html: '<p>Die Schülervertretung will wissen, wie die Klassen zur Schule kommen. In der <b>8a</b> fahren <b>12</b> Kinder mit dem Fahrrad, in der <b>8b</b> sind es <b>14</b>. Die 8b freut sich schon: „Wir sind die Fahrradklasse!“</p><p class="note">Ist das gerecht? Die 8a hat 24 Schülerinnen und Schüler, die 8b hat 28. Was fällt dir auf, wenn du die Anteile vergleichst?</p><p>In beiden Klassen fährt genau <b>die Hälfte</b> mit dem Rad. Die Anzahl allein sagt also wenig. In diesem Modul lernst du, mit <b>relativen Häufigkeiten</b> zu vergleichen und Ergebnisse in <b>Kreis- und Streifendiagrammen</b> darzustellen.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/PBRoDcPymec', title: 'absolute Häufigkeit & relative Häufigkeit', ch: 'Lehrerschmidt' }, html: '<p>Die Schülervertretung will wissen, wie die Klassen zur Schule kommen. In der <b>8a</b> fahren <b>12</b> Kinder mit dem Fahrrad, in der <b>8b</b> sind es <b>14</b>. Die 8b freut sich schon: „Wir sind die Fahrradklasse!“</p><p class="note">Ist das gerecht? Die 8a hat 24 Schülerinnen und Schüler, die 8b hat 28. Was fällt dir auf, wenn du die Anteile vergleichst?</p><p>In beiden Klassen fährt genau <b>die Hälfte</b> mit dem Rad. Die Anzahl allein sagt also wenig. In diesem Modul lernst du, mit <b>relativen Häufigkeiten</b> zu vergleichen und Ergebnisse in <b>Kreis- und Streifendiagrammen</b> darzustellen.</p>' },
     ziele: ['Ich unterscheide absolute und relative Häufigkeit.', 'Ich gebe relative Häufigkeiten als Bruch, Dezimalzahl und in Prozent an.', 'Ich berechne die Winkel für ein Kreisdiagramm und zeichne Streifendiagramme.', 'Ich lese Werte aus Kreis- und Streifendiagrammen ab.', 'Ich beurteile Darstellungen und erkenne irreführende Diagramme.'],
     fachwoerter: [['Absolute Häufigkeit', 'Wie oft eine Antwort vorkommt, also die Anzahl. Beispiel: 12 Kinder.'], ['Relative Häufigkeit', 'Der Anteil an allen: absolute Häufigkeit geteilt durch die Gesamtzahl. Beispiel: 12 von 24 = ' + frac(1, 2) + ' = 50 %.'], ['Kreisdiagramm', 'Ein Kreis wird in Ausschnitte geteilt. Jeder Ausschnitt zeigt einen Anteil am Ganzen.'], ['Mittelpunktswinkel', 'Der Winkel eines Kreisausschnitts am Mittelpunkt. Der ganze Kreis hat 360°.'], ['Streifendiagramm', 'Ein Streifen wird in Abschnitte geteilt. Die Länge jedes Abschnitts zeigt den Anteil.']],
     diagnose: [
@@ -737,8 +738,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

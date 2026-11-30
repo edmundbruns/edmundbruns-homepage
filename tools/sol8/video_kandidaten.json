@@ -1,0 +1,3113 @@
+{
+"7-001": {
+"jg": "7",
+"id": "001",
+"title": "Rationale Zahlen verstehen",
+"bereich": "Rationale Zahlen",
+"hasVideo": false,
+"cands": [
+{
+"id": "Jpm5cNIIZLA",
+"t": "Rationale Zahl - Was ist das? | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:43",
+"views": 953365,
+"score": 6.79
+},
+{
+"id": "8e4tovD_Hb0",
+"t": "Rationale Zahlen addieren - ganz einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:55",
+"views": 1064483,
+"score": 6.81
+},
+{
+"id": "bCffZc1w8kM",
+"t": "rationale Zahlen multiplizieren - ganz einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:20",
+"views": 719020,
+"score": 6.76
+}
+]
+},
+"7-002": {
+"jg": "7",
+"id": "002",
+"title": "Rationale Zahlen vergleichen und ordnen",
+"bereich": "Rationale Zahlen",
+"hasVideo": false,
+"cands": [
+{
+"id": "Qg6oHm_VVdI",
+"t": "Brüche und Dezimalzahlen vergleichen – Rationale Zahlen der Größe nach ordnen",
+"ch": "MathemaTrick",
+"len": "7:17",
+"views": 90133,
+"score": 6.98,
+"sek": 437
+},
+{
+"id": "8e4tovD_Hb0",
+"t": "Rationale Zahlen addieren - ganz einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:55",
+"views": 1064483,
+"score": 6.66,
+"sek": 535
+},
+{
+"id": "bCffZc1w8kM",
+"t": "rationale Zahlen multiplizieren - ganz einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:20",
+"views": 719020,
+"score": 6.59,
+"sek": 560
+}
+]
+},
+"7-003": {
+"jg": "7",
+"id": "003",
+"title": "Rationale Zahlen addieren und subtrahieren",
+"bereich": "Rationale Zahlen",
+"hasVideo": false,
+"cands": [
+{
+"id": "8e4tovD_Hb0",
+"t": "Rationale Zahlen addieren - ganz einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:55",
+"views": 1064483,
+"score": 7.29,
+"sek": 535
+},
+{
+"id": "6OAbTKruL84",
+"t": "Rationale Zahlen subtrahieren - ganz einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:59",
+"views": 634372,
+"score": 7.2,
+"sek": 479
+},
+{
+"id": "1TUvO_RNDWY",
+"t": "rationale Zahlen addieren - eine ganz einfache Einführung | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:02",
+"views": 142656,
+"score": 6.94,
+"sek": 362
+}
+]
+},
+"7-004": {
+"jg": "7",
+"id": "004",
+"title": "Rationale Zahlen multiplizieren und dividieren",
+"bereich": "Rationale Zahlen",
+"hasVideo": false,
+"cands": [
+{
+"id": "bCffZc1w8kM",
+"t": "rationale Zahlen multiplizieren - ganz einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:20",
+"views": 719020,
+"score": 7.22,
+"sek": 560
+},
+{
+"id": "9t6niouU4BQ",
+"t": "rationale Zahlen dividieren - ganz einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:32",
+"views": 465317,
+"score": 7.14,
+"sek": 572
+},
+{
+"id": "9d1_zhpUaS0",
+"t": "Negative Zahlen multiplizieren und dividieren",
+"ch": "MathemaTrick",
+"len": "5:37",
+"views": 44039,
+"score": 6.23,
+"sek": 337
+}
+]
+},
+"7-005": {
+"jg": "7",
+"id": "005",
+"title": "Rechengesetze und Rechenvorteile",
+"bereich": "Rechengesetze",
+"hasVideo": false,
+"cands": [
+{
+"id": "CjXVp1IOXrI",
+"t": "Rechengesetze: Kommutativgesetz - Assoziativgesetz - Distributivgesetz | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:31",
+"views": 513152,
+"score": 7.78,
+"sek": 571
+},
+{
+"id": "HFdZrZKxKl0",
+"t": "Rechengesetze: Kommutativgesetz, Assoziativgesetz & Distributivgesetz | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "3:52",
+"views": 454774,
+"score": 7.76,
+"sek": 232
+},
+{
+"id": "rP8MAN2IlBM",
+"t": "Assoziativgesetz - Rechengesetze | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:53",
+"views": 194884,
+"score": 7.62,
+"sek": 173
+}
+]
+},
+"7-006": {
+"jg": "7",
+"id": "006",
+"title": "Terme verstehen",
+"bereich": "Terme",
+"hasVideo": false,
+"cands": [
+{
+"id": "pOMQNP5S8IE",
+"t": "Terme berechnen | Terme und Gleichungen | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:13",
+"views": 2423334,
+"score": 8.92
+},
+{
+"id": "_vN7NXvQbKE",
+"t": "Terme vereinfachen und zusammenfassen - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:35",
+"views": 2326459,
+"score": 8.91
+},
+{
+"id": "u9rkG1MPlvQ",
+"t": "Termen mit Klammern auflösen (Plus und Minus) einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:44",
+"views": 1370763,
+"score": 8.84
+}
+]
+},
+"7-007": {
+"jg": "7",
+"id": "007",
+"title": "Terme aufstellen",
+"bereich": "Terme",
+"hasVideo": false,
+"cands": [
+{
+"id": "-BjRGoGpK9k",
+"t": "Textaufgaben TERME – Term mit Variablen aufstellen aus Text",
+"ch": "MathemaTrick",
+"len": "8:58",
+"views": 61018,
+"score": 6.91,
+"sek": 538
+},
+{
+"id": "_vN7NXvQbKE",
+"t": "Terme vereinfachen und zusammenfassen - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:35",
+"views": 2326459,
+"score": 6.8,
+"sek": 275
+},
+{
+"id": "pOMQNP5S8IE",
+"t": "Terme berechnen | Terme und Gleichungen | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:13",
+"views": 2423334,
+"score": 6.8,
+"sek": 553
+}
+]
+},
+"7-008": {
+"jg": "7",
+"id": "008",
+"title": "Terme vereinfachen",
+"bereich": "Terme",
+"hasVideo": false,
+"cands": [
+{
+"id": "_vN7NXvQbKE",
+"t": "Terme vereinfachen und zusammenfassen - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:35",
+"views": 2326459,
+"score": 8.05,
+"sek": 275
+},
+{
+"id": "ki8HNoo-q0Y",
+"t": "Terme und Gleichungen vereinfachen | Terme und Gleichungen | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:00",
+"views": 616475,
+"score": 7.82,
+"sek": 300
+},
+{
+"id": "lnIhp2lV3yU",
+"t": "Terme vereinfachen - ganz einfache Beispiele für den Einstieg ins Thema | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:49",
+"views": 26238,
+"score": 7.27,
+"sek": 409
+}
+]
+},
+"7-009": {
+"jg": "7",
+"id": "009",
+"title": "Gleichungen verstehen",
+"bereich": "Gleichungen",
+"hasVideo": false,
+"cands": [
+{
+"id": "K8CNFqlxeM0",
+"t": "Einfache Gleichungen umstellen / lösen",
+"ch": "Mathe - simpleclub",
+"len": "6:30",
+"views": 1212587,
+"score": 7.93,
+"sek": 390
+},
+{
+"id": "isudBsbEAhQ",
+"t": "x ausrechnen |  einfache Gleichungen lösen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:28",
+"views": 372527,
+"score": 7.73,
+"sek": 508
+},
+{
+"id": "m4BcNMIZj0w",
+"t": "Lineare GLEICHUNGEN lösen einfach erklärt – Gleichung nach x auflösen",
+"ch": "MathemaTrick",
+"len": "10:33",
+"views": 808602,
+"score": 6.36,
+"sek": 633
+}
+]
+},
+"7-010": {
+"jg": "7",
+"id": "010",
+"title": "Gleichungen lösen",
+"bereich": "Gleichungen",
+"hasVideo": false,
+"cands": [
+{
+"id": "G5XxS2OFsJU",
+"t": "Äquivalenzumformung, äquivalentes Umformen | Terme und Gleichungen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:17",
+"views": 2350294,
+"score": 8.91
+},
+{
+"id": "isudBsbEAhQ",
+"t": "x ausrechnen |  einfache Gleichungen lösen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:28",
+"views": 372531,
+"score": 8.67
+},
+{
+"id": "khJ3uO7dv5w",
+"t": "Kannst du die Gleichung lösen? – x auf beiden Seiten",
+"ch": "MathemaTrick",
+"len": "3:18",
+"views": 874567,
+"score": 8.28
+}
+]
+},
+"7-011": {
+"jg": "7",
+"id": "011",
+"title": "Sachaufgaben mit Gleichungen",
+"bereich": "Gleichungen",
+"hasVideo": false,
+"cands": [
+{
+"id": "isudBsbEAhQ",
+"t": "x ausrechnen |  einfache Gleichungen lösen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:28",
+"views": 372527,
+"score": 6.48,
+"sek": 508
+},
+{
+"id": "LTPbEF-PvXU",
+"t": "TEXTAUFGABE Alter berechnen – Gleichung aufstellen aus Text",
+"ch": "MathemaTrick",
+"len": "7:04",
+"views": 284006,
+"score": 5.93,
+"sek": 424
+},
+{
+"id": "RXlLi4Uq5ho",
+"t": "GLEICHUNGSSYSTEM aufstellen Textaufgabe – Gleichungssysteme lösen",
+"ch": "MathemaTrick",
+"len": "9:11",
+"views": 190241,
+"score": 5.86,
+"sek": 551
+}
+]
+},
+"7-012": {
+"jg": "7",
+"id": "012",
+"title": "Zuordnungen erkennen",
+"bereich": "Zuordnungen",
+"hasVideo": false,
+"cands": [
+{
+"id": "MT3hVo_BfT0",
+"t": "Proportionale Zuordnung | Mathematik | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "8:37",
+"views": 2136602,
+"score": 6.78,
+"sek": 517
+},
+{
+"id": "9xVKmBVUGGw",
+"t": "anti-proportionale Zuordnung | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "3:57",
+"views": 1345877,
+"score": 6.7,
+"sek": 237
+},
+{
+"id": "y-PT_Dr3qIA",
+"t": "Proportionale Zuordnung | Was ist proportional? | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:34",
+"views": 170161,
+"score": 6.34,
+"sek": 394
+}
+]
+},
+"7-013": {
+"jg": "7",
+"id": "013",
+"title": "Proportionale Zuordnungen",
+"bereich": "Zuordnungen",
+"hasVideo": false,
+"cands": [
+{
+"id": "MT3hVo_BfT0",
+"t": "Proportionale Zuordnung | Mathematik | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "8:37",
+"views": 2136905,
+"score": 8.03,
+"sek": 517
+},
+{
+"id": "9xVKmBVUGGw",
+"t": "anti-proportionale Zuordnung | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "3:57",
+"views": 1346064,
+"score": 7.95,
+"sek": 237
+},
+{
+"id": "ISGhREON0T4",
+"t": "umgekehrt-proportionale Zuordnung | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:02",
+"views": 301566,
+"score": 7.69,
+"sek": 302
+}
+]
+},
+"7-014": {
+"jg": "7",
+"id": "014",
+"title": "Dreisatz",
+"bereich": "Zuordnungen",
+"hasVideo": false,
+"cands": [
+{
+"id": "ELKsWSoQUjo",
+"t": "Dreisatz - einfach erklärt (Prozentwert berechnen) | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:01",
+"views": 1742723,
+"score": 8.0,
+"sek": 541
+},
+{
+"id": "xooEyNT3OQc",
+"t": "Dreisatz - Prozentsatz berechnen | Prozentrechnung | Mathematik | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "6:12",
+"views": 1073847,
+"score": 7.91,
+"sek": 372
+},
+{
+"id": "IXCWLXdv6YQ",
+"t": "Einfacher Dreisatz | Rechnungswesen | kaufmännisches Rechnen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "3:05",
+"views": 806715,
+"score": 7.86,
+"sek": 185
+}
+]
+},
+"7-015": {
+"jg": "7",
+"id": "015",
+"title": "Antiproportionale Zuordnungen",
+"bereich": "Zuordnungen",
+"hasVideo": false,
+"cands": [
+{
+"id": "0NgjjrT51yI",
+"t": "Proportionale Zuordnung TABELLE ergänzen – antiproportionale Zuordnung",
+"ch": "MathemaTrick",
+"len": "9:01",
+"views": 247292,
+"score": 7.16,
+"sek": 541
+},
+{
+"id": "MT3hVo_BfT0",
+"t": "Proportionale Zuordnung | Mathematik | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "8:37",
+"views": 2136905,
+"score": 6.78,
+"sek": 517
+},
+{
+"id": "9xVKmBVUGGw",
+"t": "anti-proportionale Zuordnung | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "3:57",
+"views": 1346064,
+"score": 6.7,
+"sek": 237
+}
+]
+},
+"7-016": {
+"jg": "7",
+"id": "016",
+"title": "Prozentrechnung verstehen",
+"bereich": "Prozent",
+"hasVideo": false,
+"cands": [
+{
+"id": "yE9hPPvPQ6E",
+"t": "\"schnelle\" Prozentrechnung - einfach erklärt *Trick* | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:59",
+"views": 2774996,
+"score": 8.93
+},
+{
+"id": "amSw62SFKDI",
+"t": "Prozentrechnung  - Das Formeldreieck: So merkst du dir die Formeln besser! | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:54",
+"views": 1394851,
+"score": 8.84
+},
+{
+"id": "gDu27zgB8I8",
+"t": "Prozentrechnen (Prozentsatz, Grundwert)",
+"ch": "Mathe - simpleclub",
+"len": "2:47",
+"views": 969070,
+"score": 8.8
+}
+]
+},
+"7-017": {
+"jg": "7",
+"id": "017",
+"title": "Prozentwert berechnen",
+"bereich": "Prozent",
+"hasVideo": false,
+"cands": [
+{
+"id": "W4yiY-gjuJU",
+"t": "Prozentwert berechnen einfach erklärt - Prozentrechnung",
+"ch": "Mathe - simpleclub",
+"len": "5:20",
+"views": 802972,
+"score": 8.77
+},
+{
+"id": "ELKsWSoQUjo",
+"t": "Dreisatz - einfach erklärt (Prozentwert berechnen) | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:01",
+"views": 1742723,
+"score": 8.87
+},
+{
+"id": "w4c6fNktgx0",
+"t": "Dreisatz - Prozentwert berechnen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:46",
+"views": 192148,
+"score": 8.59
+}
+]
+},
+"7-018": {
+"jg": "7",
+"id": "018",
+"title": "Grundwert berechnen",
+"bereich": "Prozent",
+"hasVideo": false,
+"cands": [
+{
+"id": "RUqXGIUVbRs",
+"t": "Grundwert berechnen einfach erklärt – Prozentrechnung 2",
+"ch": "Mathe - simpleclub",
+"len": "4:45",
+"views": 334442,
+"score": 7.71,
+"sek": 285
+},
+{
+"id": "fDW-Oa7WkqU",
+"t": "vermehrter Grundwert | Prozentrechnung - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:47",
+"views": 217932,
+"score": 7.64,
+"sek": 287
+},
+{
+"id": "-I-h_ewk7G8",
+"t": "Dreisatz - Grundwert berechnen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:44",
+"views": 195408,
+"score": 7.62,
+"sek": 344
+}
+]
+},
+"7-019": {
+"jg": "7",
+"id": "019",
+"title": "Prozentsatz berechnen",
+"bereich": "Prozent",
+"hasVideo": false,
+"cands": [
+{
+"id": "fhwrBm_tqFg",
+"t": "Prozentsatz berechnen einfach erklärt - Prozentrechnung 3",
+"ch": "Mathe - simpleclub",
+"len": "4:04",
+"views": 319303,
+"score": 8.65
+},
+{
+"id": "xooEyNT3OQc",
+"t": "Dreisatz - Prozentsatz berechnen | Prozentrechnung | Mathematik | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "6:12",
+"views": 1073847,
+"score": 8.81
+},
+{
+"id": "gDu27zgB8I8",
+"t": "Prozentrechnen (Prozentsatz, Grundwert)",
+"ch": "Mathe - simpleclub",
+"len": "2:47",
+"views": 969070,
+"score": 8.8
+}
+]
+},
+"7-020": {
+"jg": "7",
+"id": "020",
+"title": "Flächen von Dreiecken und Vierecken",
+"bereich": "Flächen",
+"hasVideo": false,
+"cands": [
+{
+"id": "VKkRc8O8_R8",
+"t": "Dreieck - Flächeninhalt berechnen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:54",
+"views": 1902608,
+"score": 7.18,
+"sek": 594
+},
+{
+"id": "C4m9MwZbZuM",
+"t": "Dreieck - Flächeninhalt und Umfang berechnen | Mathematik | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "4:39",
+"views": 1021111,
+"score": 7.07,
+"sek": 279
+},
+{
+"id": "UZSU-leMOKc",
+"t": "Dreieck - Flächeninhalt berechnen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:01",
+"views": 221088,
+"score": 6.8,
+"sek": 241
+}
+]
+},
+"7-021": {
+"jg": "7",
+"id": "021",
+"title": "Winkel und Dreiecke",
+"bereich": "Geometrie",
+"hasVideo": false,
+"cands": [
+{
+"id": "5YLm6hRpAno",
+"t": "Winkelpaare: Nebenwinkel, Scheitelwinkel, Stufenwinkel, Wechselwinkel | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:11",
+"views": 1062512,
+"score": 8.81
+},
+{
+"id": "x6UF-gvmznM",
+"t": "Nebenwinkel, Gegenwinkel, Wechselwinkel und Stufenwinkel - Winkelarten",
+"ch": "Mathe - simpleclub",
+"len": "7:40",
+"views": 144684,
+"score": 8.55
+},
+{
+"id": "cUUHe92VdB4",
+"t": "Berechne ALLE Winkel! – Winkel in Figuren finden",
+"ch": "MathemaTrick",
+"len": "8:31",
+"views": 20519,
+"score": 7.79
+}
+]
+},
+"7-022": {
+"jg": "7",
+"id": "022",
+"title": "Flächeninhalt und Umfang",
+"bereich": "Flächen",
+"hasVideo": false,
+"cands": [
+{
+"id": "aWWf6E9-jmQ",
+"t": "Rechteck - Flächeninhalt und Umfang berechnen | Mathematik - ganz einfach erklärt! | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:22",
+"views": 2214997,
+"score": 8.04,
+"sek": 322
+},
+{
+"id": "eASZX0ocAc8",
+"t": "Kreis - Flächeninhalt und Umfang berechnen | Mathematik - einfach erklärt! | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:50",
+"views": 1125873,
+"score": 7.92,
+"sek": 350
+},
+{
+"id": "wrNIhANQIUE",
+"t": "Quadrat - Umfang und Flächeninhalt berechnen | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:26",
+"views": 986029,
+"score": 7.9,
+"sek": 266
+}
+]
+},
+"7-023": {
+"jg": "7",
+"id": "023",
+"title": "Rabatt, Preiserhöhung und Preissenkung",
+"bereich": "Prozent",
+"hasVideo": false,
+"cands": [
+{
+"id": "7qPr-ik4wp8",
+"t": "Rabatt, Nachlass, Preissenkung berechnen | Prozentrechnung  - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "13:07",
+"views": 342266,
+"score": 5.88,
+"sek": 787
+},
+{
+"id": "LdLcm8jFMv8",
+"t": "prozentuale Preissenkung berechnen (langer und kurzer Weg) | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:49",
+"views": 42586,
+"score": 5.69,
+"sek": 469
+},
+{
+"id": "viNjW78xB4I",
+"t": "Prozentrechnung RABATT einfach erklärt – Preisnachlass in Prozent abziehen",
+"ch": "MathemaTrick",
+"len": "9:33",
+"views": 277029,
+"score": 5.51,
+"sek": 573
+}
+]
+},
+"7-024": {
+"jg": "7",
+"id": "024",
+"title": "Koordinatensystem und Graphen",
+"bereich": "Funktionen",
+"hasVideo": false,
+"cands": [
+{
+"id": "2N9Xtdj2clI",
+"t": "Koordinatensystem - Punkte eintragen - ganz einfach erklärt",
+"ch": "Lehrerschmidt",
+"len": "2:49",
+"views": 9012,
+"score": 8.19
+},
+{
+"id": "LcImU4dohqs",
+"t": "Koordinatensystem -  Punkt (x|y) eintragen | Mathematik - ganz einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "10:40",
+"views": 596115,
+"score": 7.73
+},
+{
+"id": "fxyZhe8bVyI",
+"t": "Koordinatensystem mit negativem Bereich | P (x|y) eintragen - ganz einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "11:41",
+"views": 273963,
+"score": 7.63
+}
+]
+},
+"7-025": {
+"jg": "7",
+"id": "025",
+"title": "Lineare Zusammenhänge",
+"bereich": "Funktionen",
+"hasVideo": false,
+"cands": [
+{
+"id": "TKK-25nz-cE",
+"t": "Lineare Funktion zeichnen (y=mx+b) | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:42",
+"views": 4254711,
+"score": 6.9,
+"sek": 582
+},
+{
+"id": "i361KL1OumQ",
+"t": "Gleichsetzungsverfahren - Lineare Gleichungssysteme lösen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:32",
+"views": 3978209,
+"score": 6.89,
+"sek": 332
+},
+{
+"id": "fGi3XPMnSVA",
+"t": "lineare Funktion - Steigung - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:55",
+"views": 721689,
+"score": 6.59,
+"sek": 535
+}
+]
+},
+"7-026": {
+"jg": "7",
+"id": "026",
+"title": "Körper, Oberfläche und Volumen",
+"bereich": "Körper",
+"hasVideo": false,
+"cands": [
+{
+"id": "lDA9rW32nko",
+"t": "Prisma - Oberfläche & Volumen berechnen (Dreiecksprisma) | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "8:30",
+"views": 1852187,
+"score": 7.17,
+"sek": 510
+},
+{
+"id": "iRHl4m61bXA",
+"t": "Kegelturm berechnen - Volumen und Oberfläche | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:58",
+"views": 153861,
+"score": 6.74,
+"sek": 358
+},
+{
+"id": "WBJNXPCbzlU",
+"t": "PRISMA Volumen und Oberfläche berechnen – Dreiecksprisma",
+"ch": "MathemaTrick",
+"len": "7:42",
+"views": 178501,
+"score": 6.27,
+"sek": 462
+}
+]
+},
+"7-027": {
+"jg": "7",
+"id": "027",
+"title": "Daten erheben und auswerten",
+"bereich": "Daten",
+"hasVideo": false,
+"cands": [
+{
+"id": "notqFpwVAts",
+"t": "Urliste, Strichliste und Häufigkeitstabelle | Daten und Zufall | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:10",
+"views": 175530,
+"score": 5.93,
+"sek": 310
+},
+{
+"id": "PBRoDcPymec",
+"t": "absolute Häufigkeit & relative Häufigkeit | Wahrscheinlichkeit - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:05",
+"views": 1625652,
+"score": 5.48,
+"sek": 425
+},
+{
+"id": "6Nn4JlWXW0g",
+"t": "Median - einfach erklärt | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:26",
+"views": 339511,
+"score": 5.21,
+"sek": 146
+}
+]
+},
+"7-028": {
+"jg": "7",
+"id": "028",
+"title": "Diagramme lesen und erstellen",
+"bereich": "Daten",
+"hasVideo": false,
+"cands": [
+{
+"id": "N3w-hBbgLqY",
+"t": "Säulendiagramm erstellen | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:49",
+"views": 287187,
+"score": 6.85,
+"sek": 409
+},
+{
+"id": "uUug5TUikVk",
+"t": "Balkendiagramm erstellen | Mathematik - einfach erklärt | Leherschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:06",
+"views": 51896,
+"score": 6.55,
+"sek": 426
+},
+{
+"id": "ecdLniw5DM8",
+"t": "Kreisdiagramm erstellen - Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "10:59",
+"views": 531285,
+"score": 5.96,
+"sek": 659
+}
+]
+},
+"7-029": {
+"jg": "7",
+"id": "029",
+"title": "Zufall und Wahrscheinlichkeit",
+"bereich": "Zufall",
+"hasVideo": false,
+"cands": [
+{
+"id": "rkLmLaFHodo",
+"t": "einstufiger Zufallsversuch | Wahrscheinlichkeitsrechnung - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:36",
+"views": 1094009,
+"score": 7.48
+},
+{
+"id": "-z3BBJjJPOE",
+"t": "zweistufiger Zufallsversuch | Wahrscheinlichkeitsrechnung - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:22",
+"views": 404742,
+"score": 7.35
+},
+{
+"id": "5c6ogBHIZAE",
+"t": "Laplace Wahrscheinlichkeit",
+"ch": "Mathe - simpleclub",
+"len": "2:10",
+"views": 76684,
+"score": 7.13
+}
+]
+},
+"8-001": {
+"jg": "8",
+"id": "001",
+"title": "Brüche multiplizieren",
+"bereich": "Zahlen und Operationen",
+"hasVideo": false,
+"cands": [
+{
+"id": "LA3VrJBGyNE",
+"t": "Brüche multiplizieren (mit Kürzen) - \"schlaue\" Methode - spart Zeit | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:43",
+"views": 1521626,
+"score": 7.97,
+"sek": 403
+},
+{
+"id": "OuncwqLqdSU",
+"t": "Brüche multiplizieren - Bruchrechnung - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:31",
+"views": 647206,
+"score": 7.82,
+"sek": 391
+},
+{
+"id": "rzB96-Vgnzc",
+"t": "Brüche multiplizieren | Bruchrechnung - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:13",
+"views": 290546,
+"score": 7.69,
+"sek": 253
+}
+]
+},
+"8-002": {
+"jg": "8",
+"id": "002",
+"title": "Brüche dividieren",
+"bereich": "Zahlen und Operationen",
+"hasVideo": false,
+"cands": [
+{
+"id": "Z_voa7rnihA",
+"t": "Brüche dividieren | Bruchrechnung - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:39",
+"views": 1754334,
+"score": 8.0,
+"sek": 279
+},
+{
+"id": "DdEqjlmgzSo",
+"t": "Bruchrechnen REGELN – Brüche addieren, subtrahieren, multiplizieren, dividieren",
+"ch": "MathemaTrick",
+"len": "6:04",
+"views": 1117105,
+"score": 7.42,
+"sek": 364
+},
+{
+"id": "JXynITTghVU",
+"t": "BRÜCHE DIVIDIEREN und Brüche KÜRZEN einfach erklärt – Rationale Zahlen teilen",
+"ch": "MathemaTrick",
+"len": "9:39",
+"views": 304762,
+"score": 7.19,
+"sek": 579
+}
+]
+},
+"8-003": {
+"jg": "8",
+"id": "003",
+"title": "Klammerterme: ausmultiplizieren und ausklammern",
+"bereich": "Terme und Gleichungen",
+"hasVideo": false,
+"cands": [
+{
+"id": "Rvi8YX8rx9Q",
+"t": "Klammern ausmultiplizieren und Ausklammern",
+"ch": "Mathe - simpleclub",
+"len": "3:01",
+"views": 448573,
+"score": 7.76,
+"sek": 181
+},
+{
+"id": "KczFiykfIMk",
+"t": "Ausklammern und Ausmultiplizieren mit Variablen",
+"ch": "Mathe - simpleclub",
+"len": "3:29",
+"views": 340932,
+"score": 7.71,
+"sek": 209
+},
+{
+"id": "emkfgtY8B8s",
+"t": "Ausklammern | Terme und Gleichungen | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:27",
+"views": 742256,
+"score": 7.01,
+"sek": 267
+}
+]
+},
+"8-004": {
+"jg": "8",
+"id": "004",
+"title": "Summen multiplizieren",
+"bereich": "Terme und Gleichungen",
+"hasVideo": false,
+"cands": [
+{
+"id": "GGo7qilf340",
+"t": "zwei Klammern miteinander multiplizieren | Terme und Gleichungen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:59",
+"views": 45144,
+"score": 8.4
+},
+{
+"id": "71mDRNnZ3KQ",
+"t": "Distributivgesetz | Klammergesetz | Klammern auflösen bei Termen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:03",
+"views": 431714,
+"score": 8.69
+},
+{
+"id": "IUhZ8DxTsaE",
+"t": "2 KLAMMERN ausmultiplizieren – Klammer mal Klammer auflösen mit x, Terme vereinfachen",
+"ch": "MathemaTrick",
+"len": "8:53",
+"views": 206796,
+"score": 8.09
+}
+]
+},
+"8-005": {
+"jg": "8",
+"id": "005",
+"title": "Binomische Formeln",
+"bereich": "Terme und Gleichungen",
+"hasVideo": false,
+"cands": [
+{
+"id": "2N4h3DNCZW0",
+"t": "1. binomische Formel - einfach erklärt mit Beispielen | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:05",
+"views": 1757867,
+"score": 8.0,
+"sek": 365
+},
+{
+"id": "HbfGc8Y_VFM",
+"t": "Die binomischen Formeln - eine kurze Erklärung | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:53",
+"views": 691641,
+"score": 7.84,
+"sek": 413
+},
+{
+"id": "TyCoGFb8bws",
+"t": "2. binomische Formel - einfach erklärt mit Beispielen | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:42",
+"views": 591421,
+"score": 7.81,
+"sek": 282
+}
+]
+},
+"8-006": {
+"jg": "8",
+"id": "006",
+"title": "Gleichungen mit Klammern lösen",
+"bereich": "Terme und Gleichungen",
+"hasVideo": false,
+"cands": [
+{
+"id": "u9rkG1MPlvQ",
+"t": "Termen mit Klammern auflösen (Plus und Minus) einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:44",
+"views": 1370758,
+"score": 7.12,
+"sek": 284
+},
+{
+"id": "LC7W3EWMAzw",
+"t": "Lineare GLEICHUNGEN mit BRÜCHEN lösen – Klammern, x auf beiden Seiten, einfach erklärt",
+"ch": "MathemaTrick",
+"len": "9:37",
+"views": 180150,
+"score": 7.1,
+"sek": 577
+},
+{
+"id": "X5E2bqby8f0",
+"t": "Ausmultiplizieren | Klammern auflösen -  Termen und Gleichungen - Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "10:26",
+"views": 2049637,
+"score": 7.02,
+"sek": 626
+}
+]
+},
+"8-007": {
+"jg": "8",
+"id": "007",
+"title": "Sachaufgaben mit Gleichungen",
+"bereich": "Terme und Gleichungen",
+"hasVideo": false,
+"cands": [
+{
+"id": "LTPbEF-PvXU",
+"t": "TEXTAUFGABE Alter berechnen – Gleichung aufstellen aus Text",
+"ch": "MathemaTrick",
+"len": "7:04",
+"views": 284006,
+"score": 5.93,
+"sek": 424
+},
+{
+"id": "RXlLi4Uq5ho",
+"t": "GLEICHUNGSSYSTEM aufstellen Textaufgabe – Gleichungssysteme lösen",
+"ch": "MathemaTrick",
+"len": "9:11",
+"views": 190241,
+"score": 5.86,
+"sek": 551
+},
+{
+"id": "0qeNOXhn3qk",
+"t": "Textaufgaben, Gleichung, Beispiel, Mathevokabeln erkannt-Gefahr gebannt | Mathe by Daniel Jung",
+"ch": "Mathe by Daniel Jung",
+"len": "4:30",
+"views": 444473,
+"score": 5.71,
+"sek": 270
+}
+]
+},
+"8-008": {
+"jg": "8",
+"id": "008",
+"title": "Zinsrechnung: Jahreszinsen",
+"bereich": "Prozent und Zinsen",
+"hasVideo": false,
+"cands": [
+{
+"id": "Cjav7NNDIWU",
+"t": "Zinsrechnung | Einführung | Zinsrechnung einfach erklärt mit der KIP-Formel | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:04",
+"views": 240439,
+"score": 8.61
+},
+{
+"id": "M2MS-0PWIdg",
+"t": "Zinseszins berechnen mit Formel | Zinsrechnung | Zinsjahre berechnen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:04",
+"views": 470837,
+"score": 8.7
+},
+{
+"id": "0_CrFc3UdIg",
+"t": "Zinsrechnung - Zinseszins berechnen (Berechnung Jahr für Jahr) | Mathematik - einfach erklärt",
+"ch": "Lehrerschmidt",
+"len": "5:21",
+"views": 160182,
+"score": 8.56
+}
+]
+},
+"8-009": {
+"jg": "8",
+"id": "009",
+"title": "Zinsen für Monate und Tage",
+"bereich": "Prozent und Zinsen",
+"hasVideo": false,
+"cands": [
+{
+"id": "t-QEMQcoVsM",
+"t": "Umstellen der Formel für Tages-, Monatszinsen | Mathe by Daniel Jung",
+"ch": "Mathe by Daniel Jung",
+"len": "2:26",
+"views": 139477,
+"score": 6.13,
+"sek": 146
+},
+{
+"id": "4AtAWxS0Vb8",
+"t": "Zinsen bestimmen, Tages-, Monatszinsen | Mathe by Daniel Jung",
+"ch": "Mathe by Daniel Jung",
+"len": "2:06",
+"views": 297674,
+"score": 5.64,
+"sek": 126
+},
+{
+"id": "agf1W8letlY",
+"t": "Zinsrechnung mit Tagen | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:53",
+"views": 60762,
+"score": 5.54,
+"sek": 173
+}
+]
+},
+"8-010": {
+"jg": "8",
+"id": "010",
+"title": "Lineare Funktionen erkennen",
+"bereich": "Funktionaler Zusammenhang",
+"hasVideo": false,
+"cands": [
+{
+"id": "TKK-25nz-cE",
+"t": "Lineare Funktion zeichnen (y=mx+b) | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:42",
+"views": 4254719,
+"score": 7.32,
+"sek": 582
+},
+{
+"id": "bJkloJrITZg",
+"t": "Lineare Funktionen / Geraden aufstellen",
+"ch": "Mathe - simpleclub",
+"len": "3:57",
+"views": 1244625,
+"score": 7.1,
+"sek": 237
+},
+{
+"id": "jf4DrqcXdKQ",
+"t": "lineare Funktion - Funktionsgleichung aus zwei Punkten bestimmen",
+"ch": "Lehrerschmidt",
+"len": "6:14",
+"views": 976537,
+"score": 7.06,
+"sek": 374
+}
+]
+},
+"8-011": {
+"jg": "8",
+"id": "011",
+"title": "Steigung und y-Achsenabschnitt",
+"bereich": "Funktionaler Zusammenhang",
+"hasVideo": false,
+"cands": [
+{
+"id": "TD5OxSLRnm4",
+"t": "Lineare Funktion mittels Steigung und y-Achsenabschnitt aufstellen | Mathe by Daniel Jung",
+"ch": "Mathe by Daniel Jung",
+"len": "5:30",
+"views": 890797,
+"score": 7.08,
+"sek": 330
+},
+{
+"id": "ZPkajkiR4WM",
+"t": "Lineare Funktionen, Beispiele, Gleichung, Skizze, Steigung, y-Achsenabschnitt | Mathe by Daniel Jung",
+"ch": "Mathe by Daniel Jung",
+"len": "3:36",
+"views": 104226,
+"score": 6.71,
+"sek": 216
+},
+{
+"id": "fGi3XPMnSVA",
+"t": "lineare Funktion - Steigung - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:55",
+"views": 721689,
+"score": 6.59,
+"sek": 535
+}
+]
+},
+"8-012": {
+"jg": "8",
+"id": "012",
+"title": "Nullstellen und Schnittpunkte",
+"bereich": "Funktionaler Zusammenhang",
+"hasVideo": false,
+"cands": [
+{
+"id": "GQdMXu3mILA",
+"t": "NULLSTELLEN lineare Funktionen berechnen – Schnittpunkt x-Achse",
+"ch": "MathemaTrick",
+"len": "5:47",
+"views": 152192,
+"score": 7.07,
+"sek": 347
+},
+{
+"id": "BB43Eja4Pew",
+"t": "Nullstellen bestimmen",
+"ch": "Mathe - simpleclub",
+"len": "6:31",
+"views": 2808306,
+"score": 6.83,
+"sek": 391
+},
+{
+"id": "gbAx4WzT0pI",
+"t": "lineare Funktion - Nullstelle berechnen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:48",
+"views": 1805641,
+"score": 6.75,
+"sek": 468
+}
+]
+},
+"8-013": {
+"jg": "8",
+"id": "013",
+"title": "Geraden zeichnen",
+"bereich": "Funktionaler Zusammenhang",
+"hasVideo": false,
+"cands": [
+{
+"id": "TKK-25nz-cE",
+"t": "Lineare Funktion zeichnen (y=mx+b) | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:42",
+"views": 4254719,
+"score": 6.9,
+"sek": 582
+},
+{
+"id": "HFMpd5EjahE",
+"t": "lineare Funktionen - Gibt es einen Schnittpunkt? zeichnerisch lösen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:09",
+"views": 467803,
+"score": 6.52,
+"sek": 369
+},
+{
+"id": "AOQzgW7OjdE",
+"t": "Strecke, Gerade, Strahl | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "1:58",
+"views": 238420,
+"score": 6.4,
+"sek": 118
+}
+]
+},
+"8-014": {
+"jg": "8",
+"id": "014",
+"title": "Lineare Modelle im Alltag",
+"bereich": "Funktionaler Zusammenhang",
+"hasVideo": false,
+"cands": [
+{
+"id": "Q733CvZN8w0",
+"t": "LINEARE GLEICHUNG aufstellen Textaufgabe Strom – TARIF VERGLEICHEN – einfach erklärt",
+"ch": "MathemaTrick",
+"len": "9:44",
+"views": 78757,
+"score": 6.64
+},
+{
+"id": "qN4Cs9rp-Hs",
+"t": "Lineare Funktionen, Anwendungsaufgabe | Mathe by Daniel Jung",
+"ch": "Mathe by Daniel Jung",
+"len": "3:10",
+"views": 241317,
+"score": 6.48
+},
+{
+"id": "wQdwWfO9mDc",
+"t": "Lineare Funktionen Textaufgabe Anwendung: Ulrich und der Handytarif (Teil 1)",
+"ch": "Mathehilfe24: Mathe einfach gut erklärt",
+"len": "4:23",
+"views": 91213,
+"score": 5.49
+}
+]
+},
+"8-015": {
+"jg": "8",
+"id": "015",
+"title": "Dreiecksarten",
+"bereich": "Raum und Form",
+"hasVideo": false,
+"cands": [
+{
+"id": "TaOvMNWvZbA",
+"t": "Dreieck - rechtwinklig - gleichseitig - gleichschenklig | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:54",
+"views": 484265,
+"score": 8.71
+},
+{
+"id": "QiCtSIUDjGI",
+"t": "SSS - SWS - WSW - SSW -Komplettvideo- Dreiecke konstruieren | Geometrie | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:57",
+"views": 2276940,
+"score": 8.91
+},
+{
+"id": "p9RqadRcyf0",
+"t": "Dreieck rechtwinklig - gleichseitig - gleichschenklig | Geometrie | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:46",
+"views": 280917,
+"score": 8.63
+}
+]
+},
+"8-016": {
+"jg": "8",
+"id": "016",
+"title": "Winkelsumme im Dreieck und Viereck",
+"bereich": "Raum und Form",
+"hasVideo": false,
+"cands": [
+{
+"id": "YwUIBBE7Fvk",
+"t": "Winkelsumme im Dreieck - einfach erklärt",
+"ch": "Mr. G education",
+"len": "5:28",
+"views": 136022,
+"score": 5.54
+},
+{
+"id": "5YLm6hRpAno",
+"t": "Winkelpaare: Nebenwinkel, Scheitelwinkel, Stufenwinkel, Wechselwinkel | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:11",
+"views": 1062512,
+"score": 6.81
+},
+{
+"id": "gqqEM12VbWk",
+"t": "Winkelsumme im Dreieck | Winkelsätze #5 | α + β + γ = 180° | Anschaulich erklärt",
+"ch": "LehrerBros - Mathe leicht gemacht",
+"len": "3:27",
+"views": 33955,
+"score": 5.36
+}
+]
+},
+"8-017": {
+"jg": "8",
+"id": "017",
+"title": "Dreiecke konstruieren",
+"bereich": "Raum und Form",
+"hasVideo": false,
+"cands": [
+{
+"id": "QiCtSIUDjGI",
+"t": "SSS - SWS - WSW - SSW -Komplettvideo- Dreiecke konstruieren | Geometrie | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:57",
+"views": 2276933,
+"score": 8.04,
+"sek": 537
+},
+{
+"id": "e7NK7-bEBDI",
+"t": "Dreiecke konstruieren - Teil 1 - Geometrie",
+"ch": "Mathe - simpleclub",
+"len": "4:16",
+"views": 376118,
+"score": 7.73,
+"sek": 256
+},
+{
+"id": "jRbsnkbJc6k",
+"t": "Mittelsenkrechte beim Dreieck konstruieren (zeichnen) | Geometrie | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:11",
+"views": 363512,
+"score": 7.72,
+"sek": 251
+}
+]
+},
+"8-018": {
+"jg": "8",
+"id": "018",
+"title": "Mittelsenkrechte und Umkreis",
+"bereich": "Raum und Form",
+"hasVideo": false,
+"cands": [
+{
+"id": "SBY6uKKaj_8",
+"t": "Umkreis (Außenkreis) beim Dreieck - Mittelsenkrechte | Geometrie | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:11",
+"views": 663262,
+"score": 7.83,
+"sek": 251
+},
+{
+"id": "bkxzZUOCB_4",
+"t": "Inkreis / Umkreis konstruieren (mit Mittelsenkrechte & Winkelhalbierende)",
+"ch": "Mathe - simpleclub",
+"len": "3:40",
+"views": 331661,
+"score": 7.71,
+"sek": 220
+},
+{
+"id": "q51eZtt4QQM",
+"t": "Umkreis konstruieren (Mittelsenkrechte) | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:02",
+"views": 175417,
+"score": 7.6,
+"sek": 302
+}
+]
+},
+"8-019": {
+"jg": "8",
+"id": "019",
+"title": "Winkelhalbierende und Inkreis",
+"bereich": "Raum und Form",
+"hasVideo": false,
+"cands": [
+{
+"id": "bkxzZUOCB_4",
+"t": "Inkreis / Umkreis konstruieren (mit Mittelsenkrechte & Winkelhalbierende)",
+"ch": "Mathe - simpleclub",
+"len": "3:40",
+"views": 331661,
+"score": 7.71,
+"sek": 220
+},
+{
+"id": "efc_pgIi4Rs",
+"t": "Inkreis konstruieren - (Winkelhalbierende) | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "3:36",
+"views": 157753,
+"score": 7.58,
+"sek": 216
+},
+{
+"id": "ehOp8xS8_ys",
+"t": "Inkreis im Dreieck, Winkelhalbierende, Schnittpunkt | Mathe by Daniel Jung",
+"ch": "Mathe by Daniel Jung",
+"len": "2:05",
+"views": 92070,
+"score": 6.69,
+"sek": 125
+}
+]
+},
+"8-020": {
+"jg": "8",
+"id": "020",
+"title": "Satz des Thales",
+"bereich": "Raum und Form",
+"hasVideo": false,
+"cands": [
+{
+"id": "dsAiVuii80M",
+"t": "Satz des Thales | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:05",
+"views": 603589,
+"score": 7.81,
+"sek": 245
+},
+{
+"id": "Rl3UFgOEL0E",
+"t": "Satz des THALES einfach erklärt – Thaleskreis Aufgaben",
+"ch": "MathemaTrick",
+"len": "5:14",
+"views": 139242,
+"score": 7.06,
+"sek": 314
+},
+{
+"id": "J4c9WcAyOSs",
+"t": "Der Satz des Thales: Ein Beweis",
+"ch": "Der Schmidtpunkt",
+"len": "3:22",
+"views": 189349,
+"score": 4.61,
+"sek": 202
+}
+]
+},
+"8-021": {
+"jg": "8",
+"id": "021",
+"title": "Punktspiegelung und Drehung",
+"bereich": "Raum und Form",
+"hasVideo": false,
+"cands": [
+{
+"id": "REtG1CV9ujc",
+"t": "Punktspiegelung mit Zirkel und Geodreieck - Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:59",
+"views": 474309,
+"score": 6.52,
+"sek": 479
+},
+{
+"id": "rNX9xx5UA78",
+"t": "Punktsymmetrie - einfach erklärt mit Beispielen | Geometrie | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "1:53",
+"views": 484795,
+"score": 6.52,
+"sek": 113
+},
+{
+"id": "S0x6ZZhX1lo",
+"t": "Punktsymmetrie - Zentralsymmetrie | Mathematik - einfach erklärt! | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "1:50",
+"views": 136689,
+"score": 6.3,
+"sek": 110
+}
+]
+},
+"8-022": {
+"jg": "8",
+"id": "022",
+"title": "Haus der Vierecke",
+"bereich": "Raum und Form",
+"hasVideo": false,
+"cands": [
+{
+"id": "PDa6UaZOHmY",
+"t": "Vierecke - eine Übersicht | Geometrie - ganz einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:46",
+"views": 286716,
+"score": 6.43,
+"sek": 166
+},
+{
+"id": "egWcj-CGN2k",
+"t": "Quadrat, Rechteck, Raute, Parallelogramm und Co. - Vierecke erklärt",
+"ch": "Mathe - simpleclub",
+"len": "5:33",
+"views": 207379,
+"score": 6.38,
+"sek": 333
+},
+{
+"id": "Wl_TbIOAK44",
+"t": "Vierecke - eine Übersicht: Quadrat, Rechteck, Raute, Trapez, Drachen und Parallelogramm",
+"ch": "Lehrerschmidt",
+"len": "3:28",
+"views": 11253,
+"score": 5.87,
+"sek": 208
+}
+]
+},
+"8-023": {
+"jg": "8",
+"id": "023",
+"title": "Parallelogramm, Dreieck und Trapez",
+"bereich": "Größen und Messen",
+"hasVideo": false,
+"cands": [
+{
+"id": "VKkRc8O8_R8",
+"t": "Dreieck - Flächeninhalt berechnen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:54",
+"views": 1902608,
+"score": 6.35,
+"sek": 594
+},
+{
+"id": "C4m9MwZbZuM",
+"t": "Dreieck - Flächeninhalt und Umfang berechnen | Mathematik | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "4:39",
+"views": 1021111,
+"score": 6.24,
+"sek": 279
+},
+{
+"id": "StCQAOmTCLw",
+"t": "Trapez - Flächeninhalt und Umfang berechnen | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "9:40",
+"views": 941025,
+"score": 6.22,
+"sek": 580
+}
+]
+},
+"8-024": {
+"jg": "8",
+"id": "024",
+"title": "Zusammengesetzte Figuren",
+"bereich": "Größen und Messen",
+"hasVideo": false,
+"cands": [
+{
+"id": "d_nj9BN1MME",
+"t": "Flächenberechnung - zusammengesetzte Flächen | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:13",
+"views": 1002935,
+"score": 6.65,
+"sek": 373
+},
+{
+"id": "_l6Z69L6sM8",
+"t": "zusammengesetzte Flächen berechnen - Beispiel 1 - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:36",
+"views": 68469,
+"score": 6.18,
+"sek": 456
+},
+{
+"id": "LPgGIxFhSKk",
+"t": "zusammengesetzte Flächen berechnen - Das Grundprinzip | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:29",
+"views": 56764,
+"score": 6.15,
+"sek": 329
+}
+]
+},
+"8-025": {
+"jg": "8",
+"id": "025",
+"title": "Prismen: Netz und Oberfläche",
+"bereich": "Raum und Form",
+"hasVideo": false,
+"cands": [
+{
+"id": "lDA9rW32nko",
+"t": "Prisma - Oberfläche & Volumen berechnen (Dreiecksprisma) | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "8:30",
+"views": 1852187,
+"score": 6.34,
+"sek": 510
+},
+{
+"id": "jut5Ws-5Ddk",
+"t": "Prisma - Oberfläche berechnen | Körper | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:08",
+"views": 272008,
+"score": 6.01,
+"sek": 248
+},
+{
+"id": "5oIGcsi-wIE",
+"t": "Quader - Körpernetz erstellen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:55",
+"views": 188661,
+"score": 5.94,
+"sek": 175
+}
+]
+},
+"8-026": {
+"jg": "8",
+"id": "026",
+"title": "Prismen: Volumen",
+"bereich": "Größen und Messen",
+"hasVideo": false,
+"cands": [
+{
+"id": "lDA9rW32nko",
+"t": "Prisma - Oberfläche & Volumen berechnen (Dreiecksprisma) | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "8:30",
+"views": 1852187,
+"score": 6.76,
+"sek": 510
+},
+{
+"id": "JmTtpD7Q8jo",
+"t": "Zylinder - Volumen berechnen | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:50",
+"views": 731867,
+"score": 6.6,
+"sek": 170
+},
+{
+"id": "yCORC007Ytc",
+"t": "Quader - Volumen berechnen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:51",
+"views": 494508,
+"score": 6.53,
+"sek": 291
+}
+]
+},
+"8-027": {
+"jg": "8",
+"id": "027",
+"title": "Relative Häufigkeit und Kreisdiagramme",
+"bereich": "Daten und Zufall",
+"hasVideo": false,
+"cands": [
+{
+"id": "PBRoDcPymec",
+"t": "absolute Häufigkeit & relative Häufigkeit | Wahrscheinlichkeit - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:05",
+"views": 1625652,
+"score": 7.15,
+"sek": 425
+},
+{
+"id": "Iymj2-58Ilk",
+"t": "Absolute vs. relative Häufigkeit - Statistik",
+"ch": "Mathe - simpleclub",
+"len": "4:51",
+"views": 486113,
+"score": 6.94,
+"sek": 291
+},
+{
+"id": "6_KvPHv3WYU",
+"t": "absolute Häufigkeit & relative Häufigkeit - einfach erklärt von Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:28",
+"views": 244911,
+"score": 6.82,
+"sek": 448
+}
+]
+},
+"8-028": {
+"jg": "8",
+"id": "028",
+"title": "Baumdiagramme",
+"bereich": "Daten und Zufall",
+"hasVideo": false,
+"cands": [
+{
+"id": "mBknBnww5fA",
+"t": "Baumdiagramm | mehrstufiger Zufallsversuch | Wahrscheinlichkeit | Stochastik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:23",
+"views": 1188327,
+"score": 7.93,
+"sek": 143
+},
+{
+"id": "O4DhUFJKGX0",
+"t": "Baumdiagramme - einfach erklärt",
+"ch": "Mathe - simpleclub",
+"len": "4:01",
+"views": 58248,
+"score": 7.41,
+"sek": 241
+},
+{
+"id": "oO_nkQ13Lok",
+"t": "Wahrscheinlichkeitsrechnung, Baumdiagramm, Start, Anzahl Äste | Stochastik | Mathe by Daniel Jung",
+"ch": "Mathe by Daniel Jung",
+"len": "3:01",
+"views": 946539,
+"score": 7.09,
+"sek": 181
+}
+]
+},
+"8-029": {
+"jg": "8",
+"id": "029",
+"title": "Produktregel",
+"bereich": "Daten und Zufall",
+"hasVideo": false,
+"cands": [
+{
+"id": "WIe-Pa2XYA8",
+"t": "Kombinatorik, Produktregel zum Abzählen der Möglichkeiten | Mathe by Daniel Jung",
+"ch": "Mathe by Daniel Jung",
+"len": "2:14",
+"views": 228099,
+"score": 6.21
+},
+{
+"id": "ANhW8m9OZjs",
+"t": "Kombinatorik (Abzählverfahren) und Wahrscheinlichkeit, Zusammenhang | Mathe by Daniel Jung",
+"ch": "Mathe by Daniel Jung",
+"len": "2:49",
+"views": 228291,
+"score": 6.21
+},
+{
+"id": "a5ufNYfsX7s",
+"t": "Kombinatorik, Abzählverfahren in der Stochastik | Mathe by Daniel Jung",
+"ch": "Mathe by Daniel Jung",
+"len": "4:48",
+"views": 684276,
+"score": 5.55
+}
+]
+},
+"9-001": {
+"jg": "9",
+"id": "001",
+"title": "Lineare Gleichungssysteme verstehen",
+"bereich": "Lineare Gleichungssysteme",
+"hasVideo": false,
+"cands": [
+{
+"id": "i361KL1OumQ",
+"t": "Gleichsetzungsverfahren - Lineare Gleichungssysteme lösen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:32",
+"views": 3978209,
+"score": 8.14,
+"sek": 332
+},
+{
+"id": "4N6D7fHEXoI",
+"t": "Einsetzungsverfahren | lineare Gleichungssysteme | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "9:19",
+"views": 2017840,
+"score": 8.02,
+"sek": 559
+},
+{
+"id": "JcFhj9tpc-M",
+"t": "Additionsverfahren - Lineare Gleichungssysteme mit x und y lösen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:50",
+"views": 1283125,
+"score": 7.94,
+"sek": 410
+}
+]
+},
+"9-002": {
+"jg": "9",
+"id": "002",
+"title": "Gleichungssysteme grafisch lösen",
+"bereich": "Lineare Gleichungssysteme",
+"hasVideo": false,
+"cands": [
+{
+"id": "jYyZ4hq6BQw",
+"t": "Grafisches Lösen - Lineare Gleichungssysteme",
+"ch": "Mathe - simpleclub",
+"len": "5:45",
+"views": 40204,
+"score": 7.34,
+"sek": 345
+},
+{
+"id": "i361KL1OumQ",
+"t": "Gleichsetzungsverfahren - Lineare Gleichungssysteme lösen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:32",
+"views": 3978209,
+"score": 7.31,
+"sek": 332
+},
+{
+"id": "g2fov1JsDSk",
+"t": "GLEICHUNGSSYSTEME grafisch lösen – LGS zeichnerisch",
+"ch": "MathemaTrick",
+"len": "13:00",
+"views": 235548,
+"score": 6.15,
+"sek": 780
+}
+]
+},
+"9-003": {
+"jg": "9",
+"id": "003",
+"title": "Gleichsetzungsverfahren",
+"bereich": "Lineare Gleichungssysteme",
+"hasVideo": false,
+"cands": [
+{
+"id": "i361KL1OumQ",
+"t": "Gleichsetzungsverfahren - Lineare Gleichungssysteme lösen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:32",
+"views": 3978209,
+"score": 8.14,
+"sek": 332
+},
+{
+"id": "4N6D7fHEXoI",
+"t": "Einsetzungsverfahren | lineare Gleichungssysteme | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "9:19",
+"views": 2017840,
+"score": 8.02,
+"sek": 559
+},
+{
+"id": "OVA_Vlnus6I",
+"t": "Lineare Gleichungssysteme lösen",
+"ch": "Mathe - simpleclub",
+"len": "7:10",
+"views": 225442,
+"score": 7.64,
+"sek": 430
+}
+]
+},
+"9-004": {
+"jg": "9",
+"id": "004",
+"title": "Einsetzungsverfahren",
+"bereich": "Lineare Gleichungssysteme",
+"hasVideo": false,
+"cands": [
+{
+"id": "4N6D7fHEXoI",
+"t": "Einsetzungsverfahren | lineare Gleichungssysteme | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "9:19",
+"views": 2017840,
+"score": 8.02,
+"sek": 559
+},
+{
+"id": "m9SPKwJFRCE",
+"t": "GLEICHUNGSSYSTEME lösen mit 2 Unbekannten – Einsetzungsverfahren",
+"ch": "MathemaTrick",
+"len": "8:28",
+"views": 329067,
+"score": 7.21,
+"sek": 508
+},
+{
+"id": "bCjT3wDXf50",
+"t": "Einsetzungsverfahren, langsame Version, Teil 1, Gleichungssystem lösen | Mathe by Daniel Jung",
+"ch": "Mathe by Daniel Jung",
+"len": "4:48",
+"views": 677574,
+"score": 7.03,
+"sek": 288
+}
+]
+},
+"9-005": {
+"jg": "9",
+"id": "005",
+"title": "Additionsverfahren",
+"bereich": "Lineare Gleichungssysteme",
+"hasVideo": false,
+"cands": [
+{
+"id": "JcFhj9tpc-M",
+"t": "Additionsverfahren - Lineare Gleichungssysteme mit x und y lösen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:50",
+"views": 1283125,
+"score": 7.94,
+"sek": 410
+},
+{
+"id": "VIPSfRsOFk4",
+"t": "Additionsverfahren - Lineare Gleichungssysteme mit 2 Variablen lösen",
+"ch": "Mathe - simpleclub",
+"len": "5:04",
+"views": 681710,
+"score": 7.83,
+"sek": 304
+},
+{
+"id": "z_ulHG6bv_k",
+"t": "ADDITIONSVERFAHREN mit 3 Variablen – Gleichungssysteme lösen mit 3 Unbekannten, Gleichungen",
+"ch": "MathemaTrick",
+"len": "9:34",
+"views": 393682,
+"score": 7.24,
+"sek": 574
+}
+]
+},
+"9-006": {
+"jg": "9",
+"id": "006",
+"title": "Sachaufgaben mit Gleichungssystemen",
+"bereich": "Lineare Gleichungssysteme",
+"hasVideo": false,
+"cands": [
+{
+"id": "4N6D7fHEXoI",
+"t": "Einsetzungsverfahren | lineare Gleichungssysteme | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "9:19",
+"views": 2017840,
+"score": 6.77,
+"sek": 559
+},
+{
+"id": "JcFhj9tpc-M",
+"t": "Additionsverfahren - Lineare Gleichungssysteme mit x und y lösen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:50",
+"views": 1283125,
+"score": 6.69,
+"sek": 410
+},
+{
+"id": "a8kqxpeTUsI",
+"t": "Lineare Gleichungssysteme mit 2 Variablen",
+"ch": "Mathe - simpleclub",
+"len": "6:34",
+"views": 204957,
+"score": 6.37,
+"sek": 394
+}
+]
+},
+"9-007": {
+"jg": "9",
+"id": "007",
+"title": "Quadratwurzeln und reelle Zahlen",
+"bereich": "Zahlen und Größen",
+"hasVideo": false,
+"cands": [
+{
+"id": "c3Tvoew31aU",
+"t": "ZAHLENMENGEN einfach erklärt – Natürliche Zahlen, Ganze Zahlen, Rationale Zahlen, Reelle Zahlen",
+"ch": "MathemaTrick",
+"len": "9:39",
+"views": 395369,
+"score": 6.41,
+"sek": 579
+},
+{
+"id": "MkcArrEhUQI",
+"t": "Quadratwurzel ziehen | Wurzel ziehen - ganz einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:28",
+"views": 622771,
+"score": 6.15,
+"sek": 508
+},
+{
+"id": "gBei5FlwhhI",
+"t": "Wurzel ziehen schriftlich ohne Taschenrechner | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "3:51",
+"views": 1204401,
+"score": 5.43,
+"sek": 231
+}
+]
+},
+"9-008": {
+"jg": "9",
+"id": "008",
+"title": "Zehnerpotenzen",
+"bereich": "Zahlen und Größen",
+"hasVideo": false,
+"cands": [
+{
+"id": "4lHr8-mNtv8",
+"t": "Zehnerpotenzen - Potenzschreibweise - ganz große und ganz kleine Zahlen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:04",
+"views": 26526,
+"score": 7.27,
+"sek": 484
+},
+{
+"id": "Pu4xoogF8WE",
+"t": "Wissenschaftliche Schreibweise Zehnerpotenzen – Mathe, Physik, einfach erklärt",
+"ch": "MathemaTrick",
+"len": "6:21",
+"views": 254172,
+"score": 7.16,
+"sek": 381
+},
+{
+"id": "Dl69L3nDjyg",
+"t": "Zehnerpotenzen - sehr große und sehr kleine Zahlen - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "12:46",
+"views": 508015,
+"score": 6.78,
+"sek": 766
+}
+]
+},
+"9-009": {
+"jg": "9",
+"id": "009",
+"title": "Vorsilben und Größen",
+"bereich": "Zahlen und Größen",
+"hasVideo": false,
+"cands": [
+{
+"id": "77b1Dh_PbVM",
+"t": "Namensvorsätze von Einheiten: Dezi, Zenti, Milli, Mikro, Nano, Pico, Kilo, Mega, Giga, Tera",
+"ch": "Lehrerschmidt",
+"len": "3:33",
+"views": 116892,
+"score": 5.03,
+"sek": 213
+},
+{
+"id": "TPGj9Df_XH4",
+"t": "Wortbausteine erkennen ✅ Vorsilben | Grammatik",
+"ch": "lernfoerderung",
+"len": "2:43",
+"views": 38732,
+"score": 3.09,
+"sek": 163
+},
+{
+"id": "UAHEbxz4Ydw",
+"t": "Längenmaße umrechnen| einfach erklärt| Rechnen mit Größen",
+"ch": "Bieso- Mathe-Physik",
+"len": "3:41",
+"views": 30894,
+"score": 3.05,
+"sek": 221
+}
+]
+},
+"9-010": {
+"jg": "9",
+"id": "010",
+"title": "Die Normalparabel",
+"bereich": "Quadratische Funktionen",
+"hasVideo": false,
+"cands": [
+{
+"id": "B4FaFq65l30",
+"t": "Normalparabel y = x^2  - quadratische Funktionen - Grundlagen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:58",
+"views": 727685,
+"score": 7.84,
+"sek": 598
+},
+{
+"id": "rDEAtMUWiV4",
+"t": "Normalparabel y=x² mit Wertetabelle | Parabel | quadratische Funktion | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:52",
+"views": 486790,
+"score": 7.77,
+"sek": 592
+},
+{
+"id": "a7wlE6D2Pf4",
+"t": "Normalparabel auf der x-Achse verschieben - einfach erklärt von Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:22",
+"views": 276743,
+"score": 7.68,
+"sek": 442
+}
+]
+},
+"9-011": {
+"jg": "9",
+"id": "011",
+"title": "Parabeln verschieben",
+"bereich": "Quadratische Funktionen",
+"hasVideo": false,
+"cands": [
+{
+"id": "_WQjzrN9cLk",
+"t": "Quadratische Funktionen / Parabeln verschieben",
+"ch": "Mathe - simpleclub",
+"len": "4:50",
+"views": 1909268,
+"score": 8.01,
+"sek": 290
+},
+{
+"id": "sYfZbyrGXMY",
+"t": "Parabeln - quadratische Funktionen - Verschiebungen - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:39",
+"views": 1669849,
+"score": 7.99,
+"sek": 579
+},
+{
+"id": "a7wlE6D2Pf4",
+"t": "Normalparabel auf der x-Achse verschieben - einfach erklärt von Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:22",
+"views": 276743,
+"score": 7.68,
+"sek": 442
+}
+]
+},
+"9-012": {
+"jg": "9",
+"id": "012",
+"title": "Parabeln strecken und spiegeln",
+"bereich": "Quadratische Funktionen",
+"hasVideo": false,
+"cands": [
+{
+"id": "XBLrXimmTUM",
+"t": "quadratische Funktion (Parabel) - gestreckt (y=2x²) und gestaucht (y=1/2x²) Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:53",
+"views": 460788,
+"score": 6.93,
+"sek": 593
+},
+{
+"id": "sYfZbyrGXMY",
+"t": "Parabeln - quadratische Funktionen - Verschiebungen - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:39",
+"views": 1669849,
+"score": 6.32,
+"sek": 579
+},
+{
+"id": "HbcBQ_qNt_c",
+"t": "Parabel - quadratische Funktion | Streckung und Stauchung - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "12:25",
+"views": 861113,
+"score": 6.04,
+"sek": 745
+}
+]
+},
+"9-013": {
+"jg": "9",
+"id": "013",
+"title": "Scheitelpunktform und allgemeine Form",
+"bereich": "Quadratische Funktionen",
+"hasVideo": false,
+"cands": [
+{
+"id": "0DXjdwpJ3S0",
+"t": "quadratische Ergänzung  - von der Normalform zur Scheitelpunktform | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "11:52",
+"views": 1495891,
+"score": 6.14,
+"sek": 712
+},
+{
+"id": "IBDJxFxgPOk",
+"t": "quadratische Funktion - von der Funktionsgleichung zur Scheitelpunktform",
+"ch": "Lehrerschmidt",
+"len": "13:29",
+"views": 1143248,
+"score": 6.09,
+"sek": 809
+},
+{
+"id": "ZS3ktdMePpQ",
+"t": "von der Normalform zur Scheitelpunktform | quadratische Funktionen - Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "11:50",
+"views": 506025,
+"score": 5.95,
+"sek": 710
+}
+]
+},
+"9-014": {
+"jg": "9",
+"id": "014",
+"title": "Einfache quadratische Gleichungen",
+"bereich": "Quadratische Funktionen",
+"hasVideo": false,
+"cands": [
+{
+"id": "B_PtpvhnNg0",
+"t": "Pq-Formel - Quadratische Gleichungen lösen (Nullstellen) | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:40",
+"views": 1400578,
+"score": 8.84
+},
+{
+"id": "IM7qCdUyFh4",
+"t": "Pq-Formel – Quadratische Gleichungen lösen",
+"ch": "Mathe - simpleclub",
+"len": "2:57",
+"views": 1345517,
+"score": 8.84
+},
+{
+"id": "GqOmSgaiJBs",
+"t": "P-Q-Formel - quadratische Gleichungen lösen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "13:35",
+"views": 568313,
+"score": 7.73
+}
+]
+},
+"9-015": {
+"jg": "9",
+"id": "015",
+"title": "Die p-q-Formel",
+"bereich": "Quadratische Funktionen",
+"hasVideo": false,
+"cands": [
+{
+"id": "B_PtpvhnNg0",
+"t": "Pq-Formel - Quadratische Gleichungen lösen (Nullstellen) | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:40",
+"views": 1400578,
+"score": 7.96,
+"sek": 460
+},
+{
+"id": "IM7qCdUyFh4",
+"t": "Pq-Formel – Quadratische Gleichungen lösen",
+"ch": "Mathe - simpleclub",
+"len": "2:57",
+"views": 1345517,
+"score": 7.95,
+"sek": 177
+},
+{
+"id": "VMuKmeZCkVQ",
+"t": "p-q-Formel (einfach erklärt!!!) | gemischt-quadratische Gleichungen | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:57",
+"views": 834064,
+"score": 7.87,
+"sek": 477
+}
+]
+},
+"9-016": {
+"jg": "9",
+"id": "016",
+"title": "Anzahl der Lösungen",
+"bereich": "Quadratische Funktionen",
+"hasVideo": false,
+"cands": [
+{
+"id": "jl2g0Y7sqrQ",
+"t": "QUADRATISCHE GLEICHUNG LÖSEN | DISKRIMINANTE | ANZAHL DER LÖSUNGEN | einfach erklärt | MATHEFiT",
+"ch": "MATHEFiT",
+"len": "6:01",
+"views": 8665,
+"score": 5.18
+},
+{
+"id": "B_PtpvhnNg0",
+"t": "Pq-Formel - Quadratische Gleichungen lösen (Nullstellen) | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:40",
+"views": 1400578,
+"score": 6.18
+},
+{
+"id": "PD-wQ3nTh1E",
+"t": "Diskriminante bei PQ-Formel, ABC-Formel, Mitternachtsformel | Mathe by Daniel Jung",
+"ch": "Mathe by Daniel Jung",
+"len": "2:41",
+"views": 212322,
+"score": 5.13
+}
+]
+},
+"9-017": {
+"jg": "9",
+"id": "017",
+"title": "Quadratische Funktionen im Alltag",
+"bereich": "Quadratische Funktionen",
+"hasVideo": false,
+"cands": [
+{
+"id": "9C1pw4sxjMI",
+"t": "quadratische Funktion  - Höhe (y-Wert) einer Brücke berechnen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "3:57",
+"views": 358371,
+"score": 5.67
+},
+{
+"id": "BLYtakRqJAk",
+"t": "quadratische Funktion - Spannweite (x-Wert) einer Brücke berechnen | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:34",
+"views": 97597,
+"score": 5.5
+},
+{
+"id": "NamyqsYZhhM",
+"t": "PARABELN in der Anwendung – Wurfparabel, Ball, Wurf",
+"ch": "MathemaTrick",
+"len": "13:29",
+"views": 184404,
+"score": 5.08
+}
+]
+},
+"9-018": {
+"jg": "9",
+"id": "018",
+"title": "Zentrische Streckung",
+"bereich": "Ähnlichkeit und Pythagoras",
+"hasVideo": false,
+"cands": [
+{
+"id": "lGEncSMnEP4",
+"t": "Zentrische Streckung erklärt",
+"ch": "Mathe - simpleclub",
+"len": "4:35",
+"views": 386929,
+"score": 7.74,
+"sek": 275
+},
+{
+"id": "PgGI351H_C4",
+"t": "Zentrische Streckung, Beispiele, Ähnlichkeitsabbildungen, Verhältnisse | Mathe by Daniel Jung",
+"ch": "Mathe by Daniel Jung",
+"len": "4:43",
+"views": 208335,
+"score": 6.83,
+"sek": 283
+},
+{
+"id": "BerHdPRy-ts",
+"t": "STRAHLENSATZ über Kreuz – Strahlensätze x-Figur",
+"ch": "MathemaTrick",
+"len": "6:25",
+"views": 207884,
+"score": 4.63,
+"sek": 385
+}
+]
+},
+"9-019": {
+"jg": "9",
+"id": "019",
+"title": "Ähnliche Figuren",
+"bereich": "Ähnlichkeit und Pythagoras",
+"hasVideo": false,
+"cands": [
+{
+"id": "Sm8DnMbQD00",
+"t": "Ähnlichkeit von Dreiecken | Lehrerschmidt - einfach erklärt!",
+"ch": "Lehrerschmidt",
+"len": "4:47",
+"views": 525061,
+"score": 6.54,
+"sek": 287
+},
+{
+"id": "ChvUqvoh8xc",
+"t": "Ähnlichkeit - Trigonometrie | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:54",
+"views": 64701,
+"score": 6.17,
+"sek": 174
+},
+{
+"id": "vc1ZUZ47SRM",
+"t": "Mathe RÄTSEL Geometrie – Ähnliche Figuren erkennen",
+"ch": "MathemaTrick",
+"len": "11:39",
+"views": 87867,
+"score": 5.98,
+"sek": 699
+}
+]
+},
+"9-020": {
+"jg": "9",
+"id": "020",
+"title": "Strahlensätze",
+"bereich": "Ähnlichkeit und Pythagoras",
+"hasVideo": false,
+"cands": [
+{
+"id": "eM_18AahHpo",
+"t": "1. Strahlensatz - ausführliche Erklärung | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "9:26",
+"views": 1289515,
+"score": 7.94,
+"sek": 566
+},
+{
+"id": "0iK5c0PW3zQ",
+"t": "2. Strahlensatz - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:28",
+"views": 720260,
+"score": 7.84,
+"sek": 328
+},
+{
+"id": "xcsKEsB0cqE",
+"t": "1. Strahlensatz - erster Strahlensatz | Streckenverhältnis | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "4:42",
+"views": 255448,
+"score": 7.66,
+"sek": 282
+}
+]
+},
+"9-021": {
+"jg": "9",
+"id": "021",
+"title": "Der Satz des Pythagoras",
+"bereich": "Ähnlichkeit und Pythagoras",
+"hasVideo": false,
+"cands": [
+{
+"id": "FECtVbC-mgk",
+"t": "Satz des Pythagoras | a² + b² = c² | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:47",
+"views": 1554018,
+"score": 7.98,
+"sek": 407
+},
+{
+"id": "lZpDWoQwf6E",
+"t": "Satz des Pythagoras",
+"ch": "Mathe - simpleclub",
+"len": "2:37",
+"views": 907785,
+"score": 7.88,
+"sek": 157
+},
+{
+"id": "66LCWQlzM_g",
+"t": "Satz des Pythagoras - Kathete berechnen - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:22",
+"views": 809730,
+"score": 7.86,
+"sek": 442
+}
+]
+},
+"9-022": {
+"jg": "9",
+"id": "022",
+"title": "Pythagoras in Figuren und Körpern",
+"bereich": "Ähnlichkeit und Pythagoras",
+"hasVideo": false,
+"cands": [
+{
+"id": "FECtVbC-mgk",
+"t": "Satz des Pythagoras | a² + b² = c² | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:47",
+"views": 1554018,
+"score": 6.31,
+"sek": 407
+},
+{
+"id": "JMIXADRfLEE",
+"t": "Raumdiagonale im Quader berechnen - Satz des Pythagoras | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "8:25",
+"views": 341218,
+"score": 6.05,
+"sek": 505
+},
+{
+"id": "aNzY8CaUqWM",
+"t": "Pythagoras bei Körpern, Satz des Pythagoras | Mathe by Daniel Jung",
+"ch": "Mathe by Daniel Jung",
+"len": "5:45",
+"views": 159526,
+"score": 5.95,
+"sek": 345
+}
+]
+},
+"9-023": {
+"jg": "9",
+"id": "023",
+"title": "Pythagoras im Alltag",
+"bereich": "Ähnlichkeit und Pythagoras",
+"hasVideo": false,
+"cands": [
+{
+"id": "FECtVbC-mgk",
+"t": "Satz des Pythagoras | a² + b² = c² | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:47",
+"views": 1554018,
+"score": 6.73,
+"sek": 407
+},
+{
+"id": "lZpDWoQwf6E",
+"t": "Satz des Pythagoras",
+"ch": "Mathe - simpleclub",
+"len": "2:37",
+"views": 907778,
+"score": 6.63,
+"sek": 157
+},
+{
+"id": "i3BfeegFl_0",
+"t": "Der Satz des Pythagoras I musstewissen Mathe",
+"ch": "musstewissen Mathe",
+"len": "8:15",
+"views": 424416,
+"score": 3.5,
+"sek": 495
+}
+]
+},
+"9-024": {
+"jg": "9",
+"id": "024",
+"title": "Kreisumfang und die Zahl π",
+"bereich": "Kreis und Zylinder",
+"hasVideo": false,
+"cands": [
+{
+"id": "eASZX0ocAc8",
+"t": "Kreis - Flächeninhalt und Umfang berechnen | Mathematik - einfach erklärt! | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:50",
+"views": 1125873,
+"score": 5.42,
+"sek": 350
+},
+{
+"id": "2PeIxDH3NCU",
+"t": "Geschichte von Pi",
+"ch": "Mathe - simpleclub",
+"len": "3:39",
+"views": 378168,
+"score": 5.23,
+"sek": 219
+},
+{
+"id": "mjLRBsUa0mI",
+"t": "Kreis - Umfang berechnen - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "7:35",
+"views": 297583,
+"score": 5.19,
+"sek": 455
+}
+]
+},
+"9-025": {
+"jg": "9",
+"id": "025",
+"title": "Kreisfläche",
+"bereich": "Kreis und Zylinder",
+"hasVideo": false,
+"cands": [
+{
+"id": "viyy0vDLJvw",
+"t": "Kreisfläche - Herleitung der Formel (einfach) | Mathematik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "3:22",
+"views": 66600,
+"score": 7.43,
+"sek": 202
+},
+{
+"id": "eASZX0ocAc8",
+"t": "Kreis - Flächeninhalt und Umfang berechnen | Mathematik - einfach erklärt! | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:50",
+"views": 1125873,
+"score": 5.42,
+"sek": 350
+},
+{
+"id": "8PqMj4L0BsE",
+"t": "Kreis - Flächeninhalt berechnen | Mathematik - einfach erklärt! | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "3:51",
+"views": 413469,
+"score": 5.25,
+"sek": 231
+}
+]
+},
+"9-026": {
+"jg": "9",
+"id": "026",
+"title": "Kreisring und Kreisausschnitt",
+"bereich": "Kreis und Zylinder",
+"hasVideo": false,
+"cands": [
+{
+"id": "r_-Pg45q6Xc",
+"t": "Kreis - Kreisausschnitt und Kreisbogen berechnen | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:44",
+"views": 327276,
+"score": 6.46,
+"sek": 164
+},
+{
+"id": "qyAKxCAKNxo",
+"t": "Kreisausschnitt berechnen (Sektor) - einfach erklärt von Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:35",
+"views": 268155,
+"score": 6.42,
+"sek": 335
+},
+{
+"id": "f4P0vTc7XpA",
+"t": "Kreisring berechnen - Flächeninhalt berechnen | Mathematik - einfach erklärt! | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "3:38",
+"views": 210264,
+"score": 6.38,
+"sek": 218
+}
+]
+},
+"9-027": {
+"jg": "9",
+"id": "027",
+"title": "Zylinder: Oberfläche und Volumen",
+"bereich": "Kreis und Zylinder",
+"hasVideo": false,
+"cands": [
+{
+"id": "JmTtpD7Q8jo",
+"t": "Zylinder - Volumen berechnen | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:50",
+"views": 731867,
+"score": 7.01,
+"sek": 170
+},
+{
+"id": "O-VmGO6I61w",
+"t": "Zylinder - Oberfläche berechnen - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "5:00",
+"views": 480452,
+"score": 6.94,
+"sek": 300
+},
+{
+"id": "KP9eVa98X8g",
+"t": "Zylinder - Volumen berechnen - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:10",
+"views": 168781,
+"score": 6.76,
+"sek": 370
+}
+]
+},
+"9-028": {
+"jg": "9",
+"id": "028",
+"title": "Daten und Grafiken in Medien beurteilen",
+"bereich": "Daten und Zufall",
+"hasVideo": false,
+"cands": [
+{
+"id": "ZnSWQfhYyDc",
+"t": "Lügen mit Statistik: Manipulative Diagramme und Grafiken (Teil 2)",
+"ch": "SEOTADEO",
+"len": "7:30",
+"views": 11450,
+"score": 4.42
+},
+{
+"id": "N3w-hBbgLqY",
+"t": "Säulendiagramm erstellen | Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "6:49",
+"views": 287187,
+"score": 5.44
+},
+{
+"id": "ecdLniw5DM8",
+"t": "Kreisdiagramm erstellen - Mathematik - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "10:59",
+"views": 531285,
+"score": 4.52
+}
+]
+},
+"9-029": {
+"jg": "9",
+"id": "029",
+"title": "Zählen mit dem Baumdiagramm",
+"bereich": "Daten und Zufall",
+"hasVideo": false,
+"cands": [
+{
+"id": "mBknBnww5fA",
+"t": "Baumdiagramm | mehrstufiger Zufallsversuch | Wahrscheinlichkeit | Stochastik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:23",
+"views": 1188327,
+"score": 6.26,
+"sek": 143
+},
+{
+"id": "qiGdX-7zQyI",
+"t": "Bedingte Wahrscheinlichkeit - Baumdiagramm, Pfadregeln",
+"ch": "Mathe - simpleclub",
+"len": "6:21",
+"views": 127065,
+"score": 5.87,
+"sek": 381
+},
+{
+"id": "O4DhUFJKGX0",
+"t": "Baumdiagramme - einfach erklärt",
+"ch": "Mathe - simpleclub",
+"len": "4:01",
+"views": 58248,
+"score": 5.74,
+"sek": 241
+}
+]
+},
+"9-030": {
+"jg": "9",
+"id": "030",
+"title": "Mehrstufige Zufallsexperimente",
+"bereich": "Daten und Zufall",
+"hasVideo": false,
+"cands": [
+{
+"id": "mBknBnww5fA",
+"t": "Baumdiagramm | mehrstufiger Zufallsversuch | Wahrscheinlichkeit | Stochastik | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:23",
+"views": 1188327,
+"score": 7.93,
+"sek": 143
+},
+{
+"id": "rkLmLaFHodo",
+"t": "einstufiger Zufallsversuch | Wahrscheinlichkeitsrechnung - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:36",
+"views": 1094009,
+"score": 6.67,
+"sek": 156
+},
+{
+"id": "-z3BBJjJPOE",
+"t": "zweistufiger Zufallsversuch | Wahrscheinlichkeitsrechnung - einfach erklärt | Lehrerschmidt",
+"ch": "Lehrerschmidt",
+"len": "2:22",
+"views": 404742,
+"score": 6.49,
+"sek": 142
+}
+]
+}
+}

@@ -509,7 +509,7 @@ var MODULE = (function () {
     id: '005', title: 'Additionsverfahren', bereich: 'Lineare Gleichungssysteme', minutes: '45 bis 60',
     vorkenntnisse: 'Gleichungen umformen, Gleichsetzungs- und Einsetzungsverfahren (Module 003 und 004)',
     lead: 'Zwei Gleichungen addieren und eine Variable verschwindet. Das Additionsverfahren ist oft der schnellste Weg zur Lösung.',
-    einstieg: { html: '<p>Im Kino bezahlt Familie Kaya für <b>3 Erwachsene und 2 Kinder 41 €</b>. Familie Brandt bezahlt für <b>2 Erwachsene und 2 Kinder 32 €</b>.</p><p class="note">Was kostet eine Erwachsenenkarte, was eine Kinderkarte?</p><p>Vergleiche die beiden Einkäufe: Familie Kaya hat genau <b>einen Erwachsenen mehr</b> und bezahlt <b>9 € mehr</b>. Also kostet eine Erwachsenenkarte 9 €. Du hast gerade, ohne es zu merken, zwei Gleichungen voneinander <b>subtrahiert</b>. Das ist die Idee des <b>Additionsverfahrens</b>.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/JcFhj9tpc-M', title: 'Additionsverfahren - Lineare Gleichungssysteme mit x und y lösen', ch: 'Lehrerschmidt' }, html: '<p>Im Kino bezahlt Familie Kaya für <b>3 Erwachsene und 2 Kinder 41 €</b>. Familie Brandt bezahlt für <b>2 Erwachsene und 2 Kinder 32 €</b>.</p><p class="note">Was kostet eine Erwachsenenkarte, was eine Kinderkarte?</p><p>Vergleiche die beiden Einkäufe: Familie Kaya hat genau <b>einen Erwachsenen mehr</b> und bezahlt <b>9 € mehr</b>. Also kostet eine Erwachsenenkarte 9 €. Du hast gerade, ohne es zu merken, zwei Gleichungen voneinander <b>subtrahiert</b>. Das ist die Idee des <b>Additionsverfahrens</b>.</p>' },
     ziele: ['Ich addiere oder subtrahiere zwei Gleichungen so, dass eine Variable wegfällt.', 'Ich finde den passenden Faktor, mit dem ich eine Gleichung multipliziere.', 'Ich multipliziere bei Bedarf beide Gleichungen.', 'Ich berechne beide Variablen und mache die Probe.', 'Ich wähle für ein Gleichungssystem ein geschicktes Lösungsverfahren.'],
     fachwoerter: [['Additionsverfahren', 'Man addiert (oder subtrahiert) die Gleichungen so, dass eine Variable wegfällt.'], ['Koeffizient', 'Die Zahl vor einer Variablen, zum Beispiel −2 in −2y.'], ['Gegenzahlen', 'Zahlen mit gleichem Betrag und verschiedenem Vorzeichen, zum Beispiel 3 und −3. Ihre Summe ist 0.'], ['Äquivalenzumformung', 'Eine Umformung, die die Lösungen nicht verändert, zum Beispiel beide Seiten mit derselben Zahl (nicht 0) multiplizieren.']],
     diagnose: [
@@ -705,8 +705,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

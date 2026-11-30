@@ -471,7 +471,7 @@ var MODULE = (function () {
     id: '028', title: 'Daten und Grafiken in Medien beurteilen', bereich: 'Daten und Zufall', minutes: '45 bis 60',
     vorkenntnisse: 'Säulen- und Kreisdiagramme, Prozentrechnung, Umfragen auswerten',
     lead: 'Diagramme in Zeitungen und Werbung sollen überzeugen. Du lernst, typische Tricks zu durchschauen und selbst nachzurechnen.',
-    einstieg: { html: '<p>In einem Werbeprospekt steht: „<b>Unsere Mitgliederzahl explodiert!</b>“ Dazu dieses Diagramm:</p>' + bars([48, 52], ['2024', '2025'], 46, 53, 1, '') + '<p class="note">Die Säule für 2025 ist fast dreimal so hoch. Ist der Verein wirklich so stark gewachsen? Rechne nach: Von 48 auf 52 Mitglieder sind es nur etwa 8 % mehr.</p><p>Grafiken können täuschen, auch wenn alle Zahlen stimmen. In diesem Modul lernst du die häufigsten Tricks kennen: abgeschnittene Achsen, verzerrte Bilder, 3D-Effekte, einseitige Umfragen, Prozent und Prozentpunkte sowie Zusammenhänge, die keine Ursache sind.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/ZnSWQfhYyDc', title: 'Lügen mit Statistik: Manipulative Diagramme und Grafiken (Teil 2)', ch: 'SEOTADEO' }, html: '<p>In einem Werbeprospekt steht: „<b>Unsere Mitgliederzahl explodiert!</b>“ Dazu dieses Diagramm:</p>' + bars([48, 52], ['2024', '2025'], 46, 53, 1, '') + '<p class="note">Die Säule für 2025 ist fast dreimal so hoch. Ist der Verein wirklich so stark gewachsen? Rechne nach: Von 48 auf 52 Mitglieder sind es nur etwa 8 % mehr.</p><p>Grafiken können täuschen, auch wenn alle Zahlen stimmen. In diesem Modul lernst du die häufigsten Tricks kennen: abgeschnittene Achsen, verzerrte Bilder, 3D-Effekte, einseitige Umfragen, Prozent und Prozentpunkte sowie Zusammenhänge, die keine Ursache sind.</p>' },
     ziele: ['Ich erkenne abgeschnittene Achsen und berechne die tatsächliche Veränderung in Prozent.', 'Ich erkläre, warum vergrößerte Bilder und 3D-Diagramme täuschen.', 'Ich beurteile, ob eine Stichprobe repräsentativ ist.', 'Ich unterscheide absolute und relative Angaben sowie Prozent und Prozentpunkte.', 'Ich weiß, dass ein Zusammenhang (Korrelation) noch keine Ursache beweist.'],
     fachwoerter: [['Abgeschnittene Achse', 'Die Hochachse beginnt nicht bei 0. Unterschiede wirken dadurch größer.'], ['Repräsentative Stichprobe', 'Eine Auswahl, die die ganze Gruppe gut widerspiegelt: groß genug und zufällig gewählt.'], ['Prozentpunkte', 'Differenz zweier Prozentsätze: von 10 % auf 15 % sind es 5 Prozentpunkte, aber 50 % mehr.'], ['Relativ und absolut', 'Absolut: tatsächliche Anzahl. Relativ: bezogen auf eine Grundgröße, zum Beispiel pro 1 000 Einwohner.'], ['Korrelation', 'Zwei Größen verändern sich gemeinsam. Das beweist nicht, dass die eine die andere verursacht.']],
     diagnose: [
@@ -662,8 +662,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

@@ -495,7 +495,7 @@ var MODULE = (function () {
     id: '024', title: 'Kreisumfang und die Zahl π', bereich: 'Kreis und Zylinder', minutes: '45 bis 60',
     vorkenntnisse: 'Kreise zeichnen, Umfang von Vielecken, Runden, Gleichungen umstellen',
     lead: 'Warum ist der Umfang jedes Kreises gut dreimal so lang wie sein Durchmesser? Du entdeckst die Kreiszahl π und berechnest damit Umfänge, Durchmesser und Radumdrehungen.',
-    einstieg: { html: '<p>Mira hat einen neuen Fahrradcomputer. Beim Einrichten fragt er nach dem <b>Radumfang</b> in Zentimetern. Ein Maßband hat Mira nicht, aber ein Lineal. Damit kann sie den <b>Durchmesser</b> des Rades messen: 66 cm.</p><p class="note">Wie kommt Mira vom Durchmesser zum Umfang? Ist der Umfang doppelt so lang, dreimal so lang oder noch länger?</p><p>Probiere es aus: Lege einen Faden um eine Dose und miss ihn. Miss dann den Durchmesser der Dose. In diesem Modul findest du heraus, dass zwischen Umfang und Durchmesser <b>immer</b> derselbe Faktor steckt: die Kreiszahl π.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/eASZX0ocAc8', title: 'Kreis - Flächeninhalt und Umfang berechnen', ch: 'Lehrerschmidt' }, html: '<p>Mira hat einen neuen Fahrradcomputer. Beim Einrichten fragt er nach dem <b>Radumfang</b> in Zentimetern. Ein Maßband hat Mira nicht, aber ein Lineal. Damit kann sie den <b>Durchmesser</b> des Rades messen: 66 cm.</p><p class="note">Wie kommt Mira vom Durchmesser zum Umfang? Ist der Umfang doppelt so lang, dreimal so lang oder noch länger?</p><p>Probiere es aus: Lege einen Faden um eine Dose und miss ihn. Miss dann den Durchmesser der Dose. In diesem Modul findest du heraus, dass zwischen Umfang und Durchmesser <b>immer</b> derselbe Faktor steckt: die Kreiszahl π.</p>' },
     ziele: ['Ich benenne Mittelpunkt, Radius, Durchmesser und Sehne eines Kreises.', 'Ich erkläre, dass u : d bei jedem Kreis dieselbe Zahl π ≈ 3,14 ergibt.', 'Ich berechne den Umfang mit u = π · d oder u = 2 · π · r.', 'Ich berechne Durchmesser und Radius aus dem Umfang.', 'Ich löse Sachaufgaben mit Radumdrehungen und Strecken.'],
     fachwoerter: [['Radius r', 'Strecke vom Mittelpunkt M bis zur Kreislinie.'], ['Durchmesser d', 'Strecke durch M von Kreislinie zu Kreislinie. Es gilt d = 2 · r.'], ['Sehne', 'Strecke, die zwei Punkte der Kreislinie verbindet. Der Durchmesser ist die längste Sehne.'], ['Umfang u', 'Länge der Kreislinie.'], ['Kreiszahl π', 'Das Verhältnis u : d. Sie ist bei jedem Kreis gleich: π = 3,14159… (gelesen „pi“).']],
     diagnose: [
@@ -685,8 +685,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

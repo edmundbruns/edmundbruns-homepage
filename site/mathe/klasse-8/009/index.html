@@ -100,6 +100,7 @@ table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{borde
 @media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
 @media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
 
+
 </style>
 <script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
 window.ebSend=async function(url,payload){var r,t="",j=null;
@@ -444,7 +445,7 @@ var MODULE = (function () {
     id: '009', title: 'Zinsen für Monate und Tage', bereich: 'Prozent und Zinsen', minutes: '45 bis 60',
     vorkenntnisse: 'Jahreszinsen berechnen (Modul 008), Brüche von Größen',
     lead: 'Was ist, wenn Geld nur ein paar Monate oder Tage auf dem Konto liegt? Du lernst, Zinsen für kürzere Zeiträume zu berechnen, und siehst, wo die Formel an ihre Grenzen kommt.',
-    einstieg: { html: '<p>Jonas hat sein Konto im Oktober überzogen. Für <b>20 Tage</b> stand er mit <b>400 €</b> im Minus. Die Bank verlangt dafür <b>12 % Dispozinsen</b>.</p><p class="note">„12 Prozent von 400 € sind 48 €. So viel muss ich zahlen?“, fragt Jonas erschrocken. Hat er recht?</p><p>Nein. Die 12 % gelten für ein <b>ganzes Jahr</b>. Jonas war aber nur 20 Tage im Minus. In diesem Modul lernst du, wie man Zinsen für Monate und Tage berechnet.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/t-QEMQcoVsM', title: 'Umstellen der Formel für Tages-, Monatszinsen', ch: 'Mathe by Daniel Jung' }, html: '<p>Jonas hat sein Konto im Oktober überzogen. Für <b>20 Tage</b> stand er mit <b>400 €</b> im Minus. Die Bank verlangt dafür <b>12 % Dispozinsen</b>.</p><p class="note">„12 Prozent von 400 € sind 48 €. So viel muss ich zahlen?“, fragt Jonas erschrocken. Hat er recht?</p><p>Nein. Die 12 % gelten für ein <b>ganzes Jahr</b>. Jonas war aber nur 20 Tage im Minus. In diesem Modul lernst du, wie man Zinsen für Monate und Tage berechnet.</p>' },
     ziele: ['Ich berechne Zinsen für einige Monate mit Z = K · p : 100 · m : 12.', 'Ich zähle Zinstage nach der kaufmännischen Methode (30 Tage pro Monat, 360 Tage pro Jahr).', 'Ich berechne Tageszinsen, zum Beispiel Dispozinsen.', 'Ich vergleiche Angebote mit unterschiedlichen Zinsen und Gebühren.', 'Ich erkläre, warum die Formel nur für Zeiträume bis zu einem Jahr gilt.'],
     fachwoerter: [['Monatszinsen', 'Zinsen für einen Teil des Jahres: Z = K · p : 100 · m : 12 (m = Anzahl der Monate).'], ['Tageszinsen', 'Zinsen für t Tage: Z = K · p : 100 · t : 360.'], ['Kaufmännische Methode', 'Rechenregel für Zinstage: Jeder Monat hat 30 Tage, das Jahr hat 360 Tage.'], ['Dispozinsen', 'Hohe Zinsen, die die Bank verlangt, wenn das Girokonto im Minus ist (Dispositionskredit).'], ['Zinseszins', 'Zinsen, die auf schon gutgeschriebene Zinsen gezahlt werden. Das passiert ab dem zweiten Jahr.']],
     diagnose: [
@@ -639,8 +640,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

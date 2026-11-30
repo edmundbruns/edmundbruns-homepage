@@ -518,7 +518,7 @@ var MODULE = (function () {
     id: '016', title: 'Anzahl der Lösungen', bereich: 'Quadratische Funktionen', minutes: '45 bis 60',
     vorkenntnisse: 'p-q-Formel (Modul 015), Normalparabel und Scheitelpunktform',
     lead: 'Manche quadratischen Gleichungen haben zwei Lösungen, manche eine, manche gar keine. Du lernst, das vorher zu erkennen, rechnerisch und am Graphen.',
-    einstieg: { html: '<p>Mia, Ben und Lara lösen jeweils eine quadratische Gleichung mit der p-q-Formel.</p><ul><li>Mia: x² − 6x + 5 = 0 ergibt x = 3 ± ' + sq('4') + '.</li><li>Ben: x² − 6x + 9 = 0 ergibt x = 3 ± ' + sq('0') + '.</li><li>Lara: x² − 6x + 13 = 0 ergibt x = 3 ± ' + sq('−4') + '.</li></ul><p class="note">Mia findet zwei Lösungen, Ben nur eine. Lara kommt nicht weiter. Woran liegt das? Und was hat das mit den Parabeln y = x² − 6x + q zu tun?</p><p>Entscheidend ist die Zahl unter der Wurzel, die <b>Diskriminante</b>. Am Graphen siehst du dasselbe: Die Parabel schneidet die x-Achse zweimal, berührt sie oder verfehlt sie.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/jl2g0Y7sqrQ', title: 'QUADRATISCHE GLEICHUNG LÖSEN', ch: 'MATHEFiT' }, html: '<p>Mia, Ben und Lara lösen jeweils eine quadratische Gleichung mit der p-q-Formel.</p><ul><li>Mia: x² − 6x + 5 = 0 ergibt x = 3 ± ' + sq('4') + '.</li><li>Ben: x² − 6x + 9 = 0 ergibt x = 3 ± ' + sq('0') + '.</li><li>Lara: x² − 6x + 13 = 0 ergibt x = 3 ± ' + sq('−4') + '.</li></ul><p class="note">Mia findet zwei Lösungen, Ben nur eine. Lara kommt nicht weiter. Woran liegt das? Und was hat das mit den Parabeln y = x² − 6x + q zu tun?</p><p>Entscheidend ist die Zahl unter der Wurzel, die <b>Diskriminante</b>. Am Graphen siehst du dasselbe: Die Parabel schneidet die x-Achse zweimal, berührt sie oder verfehlt sie.</p>' },
     ziele: ['Ich berechne die Diskriminante D = (' + half('p') + ')² − q.', 'Ich entscheide mit D, ob eine quadratische Gleichung zwei, eine oder keine Lösung hat.', 'Ich erkenne die Anzahl der Lösungen am Graphen als Schnittpunkte mit der x-Achse.', 'Ich lese an der Scheitelpunktform ab, wie viele Nullstellen eine Parabel hat.', 'Ich bestimme einen Parameter so, dass es genau eine Lösung gibt.'],
     fachwoerter: [['Diskriminante D', 'Der Term unter der Wurzel in der p-q-Formel: D = (' + half('p') + ')² − q.'], ['Nullstelle', 'Eine Stelle x, an der die Parabel die x-Achse schneidet oder berührt. Dort ist y = 0.'], ['Berühren', 'Die Parabel trifft die x-Achse nur in ihrem Scheitelpunkt. Dann gibt es genau eine Lösung.'], ['Parameter', 'Eine Zahl in einer Gleichung, die man verändern kann, zum Beispiel q in x² + 4x + q = 0.']],
     diagnose: [
@@ -707,8 +707,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

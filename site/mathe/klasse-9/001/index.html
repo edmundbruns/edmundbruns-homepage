@@ -504,7 +504,7 @@ var MODULE = (function () {
     id: '001', title: 'Lineare Gleichungssysteme verstehen', bereich: 'Lineare Gleichungssysteme', minutes: '45 bis 60',
     vorkenntnisse: 'Terme mit Variablen, lineare Gleichungen lösen, Punkte im Koordinatensystem',
     lead: 'Zwei Bedingungen, zwei Unbekannte: Du findest heraus, welches Zahlenpaar beide Gleichungen gleichzeitig erfüllt.',
-    einstieg: { html: '<p>Lina hilft in den Ferien auf dem Hof ihrer Tante. Dort leben <b>Hühner und Kaninchen</b> in einem großen Gehege. Lina zählt <b>10 Köpfe</b> und <b>28 Beine</b>.</p><p class="note">Wie viele Hühner und wie viele Kaninchen sind im Gehege? Ein Huhn hat 2 Beine, ein Kaninchen hat 4 Beine.</p><p>Es gibt viele Möglichkeiten für 10 Köpfe, zum Beispiel 5 Hühner und 5 Kaninchen. Aber passen dann auch die Beine? In diesem Modul lernst du, solche Rätsel mit <b>zwei Gleichungen</b> zu beschreiben und zu lösen.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/i361KL1OumQ', title: 'Gleichsetzungsverfahren - Lineare Gleichungssysteme lösen', ch: 'Lehrerschmidt' }, html: '<p>Lina hilft in den Ferien auf dem Hof ihrer Tante. Dort leben <b>Hühner und Kaninchen</b> in einem großen Gehege. Lina zählt <b>10 Köpfe</b> und <b>28 Beine</b>.</p><p class="note">Wie viele Hühner und wie viele Kaninchen sind im Gehege? Ein Huhn hat 2 Beine, ein Kaninchen hat 4 Beine.</p><p>Es gibt viele Möglichkeiten für 10 Köpfe, zum Beispiel 5 Hühner und 5 Kaninchen. Aber passen dann auch die Beine? In diesem Modul lernst du, solche Rätsel mit <b>zwei Gleichungen</b> zu beschreiben und zu lösen.</p>' },
     ziele: ['Ich weiß, was ein lineares Gleichungssystem mit zwei Variablen ist.', 'Ich prüfe durch Einsetzen, ob ein Zahlenpaar eine Lösung ist.', 'Ich finde Lösungen durch geschicktes Probieren und mit einer Wertetabelle.', 'Ich stelle zu einer Sachsituation ein Gleichungssystem auf.', 'Ich deute die Lösung im Sachzusammenhang und mache die Probe.'],
     fachwoerter: [['Lineare Gleichung mit zwei Variablen', 'Zum Beispiel x + y = 10. Sie hat unendlich viele Lösungspaare, etwa (6 | 4) oder (3 | 7).'], ['Lineares Gleichungssystem (LGS)', 'Zwei lineare Gleichungen mit denselben zwei Variablen, die gleichzeitig gelten sollen. Man nummeriert sie mit I und II.'], ['Lösung eines LGS', 'Ein Zahlenpaar (x | y), das beide Gleichungen erfüllt. Man schreibt L = {(6 | 4)}.'], ['Probe', 'Du setzt das Zahlenpaar in beide Gleichungen ein und prüfst, ob jeweils beide Seiten gleich sind.']],
     diagnose: [
@@ -697,8 +697,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

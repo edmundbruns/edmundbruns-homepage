@@ -553,7 +553,7 @@ var MODULE = (function () {
     id: '023', title: 'Pythagoras im Alltag', bereich: 'Ähnlichkeit und Pythagoras', minutes: '45 bis 60',
     vorkenntnisse: 'Satz des Pythagoras, Kathete und Hypotenuse berechnen, Einheiten umrechnen, Runden',
     lead: 'Wie hoch reicht eine Leiter? Wie groß ist ein 55-Zoll-Fernseher? Wie viel spart die Abkürzung über die Wiese? Du nutzt den Satz des Pythagoras in echten Situationen.',
-    einstieg: { html: '<p>Beim Fensterputzen lehnt Herr Kaya eine 4 m lange Leiter an die Hauswand. Steht der Fuß zu nah an der Wand, kippt die Leiter nach hinten. Steht er zu weit weg, rutscht sie weg. Als Faustregel gilt: Der Abstand zur Wand soll etwa ein Viertel der Leiterlänge sein.</p><p class="note">Wie hoch reicht die Leiter dann? Reicht sie bis zum Fenster im ersten Stock in 3,8 m Höhe?</p><p>In diesem Modul übersetzt du Alltagssituationen in rechtwinklige Dreiecke: Leitern, Bildschirme, Rampen, Wege, Drachen und Fahrten. Dabei gilt immer: Skizze machen, rechten Winkel finden, Hypotenuse bestimmen, rechnen, sinnvoll runden.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/FECtVbC-mgk', title: 'Satz des Pythagoras', ch: 'Lehrerschmidt' }, html: '<p>Beim Fensterputzen lehnt Herr Kaya eine 4 m lange Leiter an die Hauswand. Steht der Fuß zu nah an der Wand, kippt die Leiter nach hinten. Steht er zu weit weg, rutscht sie weg. Als Faustregel gilt: Der Abstand zur Wand soll etwa ein Viertel der Leiterlänge sein.</p><p class="note">Wie hoch reicht die Leiter dann? Reicht sie bis zum Fenster im ersten Stock in 3,8 m Höhe?</p><p>In diesem Modul übersetzt du Alltagssituationen in rechtwinklige Dreiecke: Leitern, Bildschirme, Rampen, Wege, Drachen und Fahrten. Dabei gilt immer: Skizze machen, rechten Winkel finden, Hypotenuse bestimmen, rechnen, sinnvoll runden.</p>' },
     ziele: ['Ich erkenne in Sachsituationen rechtwinklige Dreiecke und fertige eine Skizze an.', 'Ich entscheide, ob die Hypotenuse oder eine Kathete gesucht ist.', 'Ich rechne Einheiten vorher passend um (zum Beispiel m in cm oder Zoll in cm).', 'Ich runde Ergebnisse sinnvoll.', 'Ich beantworte die Frage mit einem Antwortsatz und prüfe, ob das Ergebnis realistisch ist.'],
     fachwoerter: [['Sachsituation', 'Eine Aufgabe aus dem Alltag, die du in Mathematik übersetzt.'], ['Skizze', 'Eine einfache Zeichnung mit den gegebenen und gesuchten Größen. Sie muss nicht maßstabsgetreu sein.'], ['Zoll', 'Längenmaß für Bildschirmdiagonalen: 1 Zoll = 2,54 cm (Zeichen: ″).'], ['Luftlinie', 'Die kürzeste, gerade Entfernung zwischen zwei Orten.'], ['Steigung in Prozent', 'Höhenunterschied : waagerechte Länge · 100 %.']],
     diagnose: [
@@ -738,8 +738,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

@@ -100,6 +100,7 @@ table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{borde
 @media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
 @media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
 
+
 </style>
 <script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
 window.ebSend=async function(url,payload){var r,t="",j=null;
@@ -410,7 +411,7 @@ var MODULE = (function () {
     id: '016', title: 'Winkelsumme im Dreieck und Viereck', bereich: 'Raum und Form', minutes: '45 bis 60',
     vorkenntnisse: 'Winkel messen, Nebenwinkel, Dreiecke benennen',
     lead: 'Warum ergeben die drei Winkel eines Dreiecks immer 180°? Du begründest den Winkelsummensatz und berechnest fehlende Winkel.',
-    einstieg: { html: '<p>Schneide ein beliebiges Dreieck aus Papier aus. Markiere die drei Ecken mit Farbe. Reiße dann die drei Ecken ab und lege sie mit den Spitzen aneinander.</p><p class="note">Was passiert? Probiere es mit einem zweiten, ganz anders geformten Dreieck. Passiert dasselbe?</p><p>Die drei Ecken bilden zusammen immer eine gerade Linie, also einen <b>gestreckten Winkel von 180°</b>. In diesem Modul erfährst du, warum das so ist, und wie du damit fehlende Winkel berechnest.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/YwUIBBE7Fvk', title: 'Winkelsumme im Dreieck - einfach erklärt', ch: 'Mr. G education' }, html: '<p>Schneide ein beliebiges Dreieck aus Papier aus. Markiere die drei Ecken mit Farbe. Reiße dann die drei Ecken ab und lege sie mit den Spitzen aneinander.</p><p class="note">Was passiert? Probiere es mit einem zweiten, ganz anders geformten Dreieck. Passiert dasselbe?</p><p>Die drei Ecken bilden zusammen immer eine gerade Linie, also einen <b>gestreckten Winkel von 180°</b>. In diesem Modul erfährst du, warum das so ist, und wie du damit fehlende Winkel berechnest.</p>' },
     ziele: ['Ich kenne den Winkelsummensatz für Dreiecke und kann ihn begründen.', 'Ich berechne fehlende Winkel in Dreiecken, auch in rechtwinkligen und gleichschenkligen.', 'Ich weiß, warum die Winkelsumme im Viereck 360° beträgt.', 'Ich bestimme Dreiecksarten nach ihren Winkeln.', 'Ich löse Winkelaufgaben mit einer Gleichung.'],
     fachwoerter: [['Innenwinkel', 'Die Winkel innerhalb einer Figur an ihren Ecken. Im Dreieck heißen sie meist α, β und γ.'], ['Gestreckter Winkel', 'Ein Winkel von genau 180°. Seine Schenkel bilden eine Gerade.'], ['Wechselwinkel', 'Winkel an zwei parallelen Geraden, die sich „über Kreuz“ gegenüberliegen. Sie sind gleich groß.'], ['Basiswinkel', 'Die beiden gleich großen Winkel an der Grundseite eines gleichschenkligen Dreiecks.']],
     diagnose: [
@@ -598,8 +599,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

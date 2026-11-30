@@ -456,7 +456,7 @@ var MODULE = (function () {
     id: '015', title: 'Antiproportionale Zuordnungen', bereich: 'Zuordnungen', minutes: '45 bis 60',
     vorkenntnisse: 'Proportionale Zuordnungen und Dreisatz',
     lead: 'Je mehr Helfer, desto schneller ist die Arbeit erledigt. Du lernst Zuordnungen kennen, bei denen zum Doppelten die Hälfte gehört, und unterscheidest sie sicher von proportionalen.',
-    einstieg: { html: '<p>Die Klasse 7a mietet für einen Ausflug einen Bus. Der Bus kostet <b>360 €</b>, egal wie viele mitfahren. Die Kosten werden gerecht verteilt.</p><p class="note">Was zahlt jede Person, wenn 20 mitfahren? Und wenn 30 mitfahren? Wird es teurer oder billiger, wenn mehr Leute mitkommen?</p><p>Hier gehört zur doppelten Personenzahl der halbe Preis. So eine Zuordnung heißt <b>antiproportional</b>.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/0NgjjrT51yI', title: 'Proportionale Zuordnung TABELLE ergänzen', ch: 'MathemaTrick' }, html: '<p>Die Klasse 7a mietet für einen Ausflug einen Bus. Der Bus kostet <b>360 €</b>, egal wie viele mitfahren. Die Kosten werden gerecht verteilt.</p><p class="note">Was zahlt jede Person, wenn 20 mitfahren? Und wenn 30 mitfahren? Wird es teurer oder billiger, wenn mehr Leute mitkommen?</p><p>Hier gehört zur doppelten Personenzahl der halbe Preis. So eine Zuordnung heißt <b>antiproportional</b>.</p>' },
     ziele: ['Ich erkenne antiproportionale Zuordnungen: Zum Doppelten gehört die Hälfte.', 'Ich prüfe mit der Produktgleichheit, ob eine Tabelle antiproportional ist.', 'Ich erkenne den Graphen einer antiproportionalen Zuordnung als Hyperbel.', 'Ich löse Aufgaben mit dem antiproportionalen Dreisatz.', 'Ich unterscheide proportionale, antiproportionale und andere Zuordnungen.'],
     fachwoerter: [['Antiproportionale Zuordnung', 'Zum Doppelten (Dreifachen) der Ausgangsgröße gehört die Hälfte (ein Drittel) der zugeordneten Größe. Man sagt auch: umgekehrt proportional.'], ['Produktgleichheit', 'Bei einer antiproportionalen Zuordnung ist x · y für alle Wertepaare gleich.'], ['Hyperbel', 'Der Graph einer antiproportionalen Zuordnung. Eine Kurve, die immer flacher wird und die Achsen nicht berührt.'], ['Antiproportionaler Dreisatz', 'Erst auf 1 schließen (malnehmen), dann auf die gesuchte Größe (teilen).']],
     diagnose: [
@@ -645,8 +645,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

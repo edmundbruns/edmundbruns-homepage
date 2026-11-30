@@ -593,7 +593,7 @@ var MODULE = (function () {
     id: '018', title: 'Zentrische Streckung', bereich: 'Ähnlichkeit und Pythagoras', minutes: '45 bis 60',
     vorkenntnisse: 'Koordinatensystem, Flächeninhalt von Rechteck und Dreieck, Dezimalzahlen multiplizieren',
     lead: 'Ein Beamer macht aus einem kleinen Bild ein riesiges, ohne die Form zu verändern. Du lernst die zentrische Streckung kennen und entdeckst, warum die Fläche viel schneller wächst als die Seiten.',
-    einstieg: { html: '<p>Halte im dunklen Zimmer eine Hand vor eine Taschenlampe. An der Wand erscheint ein großer Schatten deiner Hand. Gehst du mit der Hand näher an die Lampe, wird der Schatten noch größer. Die Form bleibt aber immer gleich.</p><p class="note">Der Schatten ist doppelt so hoch wie deine Hand. Ist dann auch seine Fläche doppelt so groß? Schätze zuerst.</p><p>In diesem Modul lernst du, wie man solche Vergrößerungen und Verkleinerungen genau beschreibt: mit einem <b>Streckzentrum Z</b> und einem <b>Streckfaktor k</b>. Am Ende kannst du die Frage sicher beantworten.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/lGEncSMnEP4', title: 'Zentrische Streckung erklärt', ch: 'Mathe - simpleclub' }, html: '<p>Halte im dunklen Zimmer eine Hand vor eine Taschenlampe. An der Wand erscheint ein großer Schatten deiner Hand. Gehst du mit der Hand näher an die Lampe, wird der Schatten noch größer. Die Form bleibt aber immer gleich.</p><p class="note">Der Schatten ist doppelt so hoch wie deine Hand. Ist dann auch seine Fläche doppelt so groß? Schätze zuerst.</p><p>In diesem Modul lernst du, wie man solche Vergrößerungen und Verkleinerungen genau beschreibt: mit einem <b>Streckzentrum Z</b> und einem <b>Streckfaktor k</b>. Am Ende kannst du die Frage sicher beantworten.</p>' },
     ziele: ['Ich strecke Punkte und Figuren zentrisch mit einem Zentrum Z und einem Faktor k.', 'Ich berechne Bildpunkte im Koordinatensystem.', 'Ich bestimme den Streckfaktor aus Original und Bild.', 'Ich berechne Längen im Bild mit k und Flächen mit k².', 'Ich unterscheide Vergrößerung (k > 1) und Verkleinerung (0 < k < 1).'],
     fachwoerter: [['Streckzentrum Z', 'Der feste Punkt, von dem aus gestreckt wird. Er bleibt an seinem Platz.'], ['Streckfaktor k', 'Gibt an, wie viel Mal so weit der Bildpunkt von Z entfernt ist wie der Originalpunkt.'], ['Bildpunkt P′', 'Der Punkt, auf den P abgebildet wird. Er liegt auf dem Strahl von Z durch P.'], ['Vergrößerung / Verkleinerung', 'k > 1: Das Bild ist größer. 0 < k < 1: Das Bild ist kleiner.'], ['ähnlich', 'Zwei Figuren mit gleicher Form, aber eventuell verschiedener Größe.']],
     diagnose: [
@@ -780,8 +780,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

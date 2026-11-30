@@ -449,7 +449,7 @@ var MODULE = (function () {
     id: '013', title: 'Proportionale Zuordnungen', bereich: 'Zuordnungen', minutes: '45 bis 60',
     vorkenntnisse: 'Zuordnungen in Tabellen und Graphen, Multiplizieren und Dividieren mit Dezimalzahlen',
     lead: 'Doppelt so viele Brötchen kosten doppelt so viel. Du lernst, woran du proportionale Zuordnungen erkennst: an der Tabelle, am Quotienten und am Graphen.',
-    einstieg: { html: '<p>Auf dem Wochenmarkt kostet <b>1 kg Äpfel 2 €</b>. Emma kauft 3 kg, ihr Bruder kauft 6 kg. Am Nachbarstand gibt es einen Korb für <b>5 € Pfand</b> und dazu <b>1,50 € pro kg</b>.</p><p class="note">Bei welchem Stand bezahlst du für die doppelte Menge genau den doppelten Preis? Rechne für 2 kg und 4 kg nach.</p><p>Zuordnungen, bei denen zum Doppelten immer das Doppelte gehört, haben einen eigenen Namen. Du lernst sie jetzt genau kennen.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/MT3hVo_BfT0', title: 'Proportionale Zuordnung', ch: 'Lehrerschmidt' }, html: '<p>Auf dem Wochenmarkt kostet <b>1 kg Äpfel 2 €</b>. Emma kauft 3 kg, ihr Bruder kauft 6 kg. Am Nachbarstand gibt es einen Korb für <b>5 € Pfand</b> und dazu <b>1,50 € pro kg</b>.</p><p class="note">Bei welchem Stand bezahlst du für die doppelte Menge genau den doppelten Preis? Rechne für 2 kg und 4 kg nach.</p><p>Zuordnungen, bei denen zum Doppelten immer das Doppelte gehört, haben einen eigenen Namen. Du lernst sie jetzt genau kennen.</p>' },
     ziele: ['Ich erkenne proportionale Zuordnungen: Zum Doppelten gehört das Doppelte.', 'Ich prüfe mit der Quotientengleichheit, ob eine Tabelle proportional ist.', 'Ich berechne den Proportionalitätsfaktor und ergänze fehlende Werte.', 'Ich erkenne den Graphen einer proportionalen Zuordnung als Ursprungsgerade.', 'Ich unterscheide proportionale Situationen von anderen Zuordnungen.'],
     fachwoerter: [['Proportionale Zuordnung', 'Zum Doppelten (Dreifachen, zur Hälfte) der Ausgangsgröße gehört das Doppelte (Dreifache, die Hälfte) der zugeordneten Größe.'], ['Quotient', 'Das Ergebnis einer Division, hier y : x.'], ['Proportionalitätsfaktor', 'Der immer gleiche Quotient y : x. Er gibt an, was zu x = 1 gehört.'], ['Ursprungsgerade', 'Eine Gerade, die durch den Ursprung (0 | 0) geht.']],
     diagnose: [
@@ -639,8 +639,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {
