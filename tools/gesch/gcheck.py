@@ -4,7 +4,7 @@ import sys, re, json
 from playwright.sync_api import sync_playwright
 jg, mid, port = sys.argv[1], sys.argv[2], sys.argv[3]
 URL = f'http://localhost:{port}/geschichte/klasse-{jg}/{mid}/'
-SHOT = '../../shots_g/'
+SHOT = '/tmp/shots_g/'
 import os; os.makedirs(SHOT, exist_ok=True)
 other = '6' if jg != '6' else '7'
 probleme = []
