@@ -100,6 +100,7 @@ table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{borde
 @media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
 @media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
 
+
 </style>
 <script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
 window.ebSend=async function(url,payload){var r,t="",j=null;
@@ -487,7 +488,7 @@ var MODULE = (function () {
     id: '023', title: 'Parallelogramm, Dreieck und Trapez', bereich: 'Größen und Messen', minutes: '45 bis 60',
     vorkenntnisse: 'Flächeninhalt von Rechteck und Quadrat, Flächeneinheiten, senkrecht',
     lead: 'Wie groß ist eine Fläche, die schief ist? Du leitest Formeln für Parallelogramm, Dreieck und Trapez her, indem du Figuren zerschneidest und neu zusammensetzt.',
-    einstieg: { html: '<p>Familie Becker möchte ihren Carport mit Pflastersteinen auslegen. Die Fläche ist aber kein Rechteck, sondern ein <b>Parallelogramm</b>. Daneben liegt ein Beet in Form eines <b>Trapezes</b>, und das Sonnensegel über der Terrasse ist ein <b>Dreieck</b>.</p><p class="note">Wie viele Quadratmeter sind das jeweils? Kann man die schiefen Figuren vielleicht so zerschneiden, dass ein Rechteck entsteht?</p><p>Genau das probierst du in diesem Modul. So findest du für jede dieser Figuren eine einfache Formel.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/VKkRc8O8_R8', title: 'Dreieck - Flächeninhalt berechnen', ch: 'Lehrerschmidt' }, html: '<p>Familie Becker möchte ihren Carport mit Pflastersteinen auslegen. Die Fläche ist aber kein Rechteck, sondern ein <b>Parallelogramm</b>. Daneben liegt ein Beet in Form eines <b>Trapezes</b>, und das Sonnensegel über der Terrasse ist ein <b>Dreieck</b>.</p><p class="note">Wie viele Quadratmeter sind das jeweils? Kann man die schiefen Figuren vielleicht so zerschneiden, dass ein Rechteck entsteht?</p><p>Genau das probierst du in diesem Modul. So findest du für jede dieser Figuren eine einfache Formel.</p>' },
     ziele: ['Ich leite die Flächenformeln für Parallelogramm, Dreieck und Trapez durch Zerlegen und Ergänzen her.', 'Ich erkenne die Höhe einer Figur und verwechsle sie nicht mit einer schrägen Seite.', 'Ich berechne Flächeninhalte mit A = g · h, A = g · h : 2 und A = (a + c) : 2 · h.', 'Ich berechne eine fehlende Höhe oder Seite, wenn der Flächeninhalt bekannt ist.', 'Ich rechne mit Flächeneinheiten wie cm² und m² und löse Sachaufgaben.'],
     fachwoerter: [['Grundseite g', 'Die Seite, auf der die Figur „steht“. Zu ihr gehört eine Höhe.'], ['Höhe h', 'Der senkrechte Abstand zwischen der Grundseite und der gegenüberliegenden Ecke oder Seite. Sie steht im rechten Winkel auf der Grundseite.'], ['Schräge Seite', 'Eine Seite, die nicht senkrecht steht. Sie ist länger als die Höhe und gehört nicht in die Flächenformel.'], ['Zerlegen und Ergänzen', 'Eine Figur zerschneiden oder verdoppeln, sodass eine bekannte Figur entsteht. Der Flächeninhalt bleibt dabei erhalten oder wird genau verdoppelt.']],
     diagnose: [
@@ -690,8 +691,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

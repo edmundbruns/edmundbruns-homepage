@@ -529,7 +529,7 @@ var MODULE = (function () {
     id: '013', title: 'Scheitelpunktform und allgemeine Form', bereich: 'Quadratische Funktionen', minutes: '45 bis 60',
     vorkenntnisse: 'Binomische Formeln, Scheitelpunktform y = (x − d)² + e',
     lead: 'Dieselbe Parabel kann man auf zwei Arten aufschreiben. Du lernst, wie man zwischen der Scheitelpunktform und der allgemeinen Form hin und her wechselt.',
-    einstieg: { html: '<p>Tom und Aylin sollen die Parabel mit dem Scheitelpunkt S(3 | −1) beschreiben. Tom schreibt <b>y = (x − 3)² − 1</b>. Aylin schreibt <b>y = x² − 6x + 8</b>. Beide behaupten, sie haben recht.</p><p class="note">Leitfrage: Können zwei so verschiedene Gleichungen dieselbe Parabel beschreiben? Und wie findet man bei Aylins Gleichung den Scheitelpunkt?</p><p>Probiere es aus: Für x = 5 erhält Tom (5 − 3)² − 1 = 3 und Aylin 25 − 30 + 8 = 3. Für x = 0 erhalten beide 8. Es lohnt sich, beide Formen zu kennen.</p>' + pgraph([{ a: 1, d: 3, e: -1, vertex: 'S(3 | −1)' }], { x: [-1, 7], y: [-2, 9], marks: [{ x: 0, y: 8, text: '(0 | 8)', color: C_CMP }, { x: 5, y: 3, text: '(5 | 3)', color: C_CMP }] }) },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/0DXjdwpJ3S0', title: 'quadratische Ergänzung  - von der Normalform zur Scheitelpunktform', ch: 'Lehrerschmidt' }, html: '<p>Tom und Aylin sollen die Parabel mit dem Scheitelpunkt S(3 | −1) beschreiben. Tom schreibt <b>y = (x − 3)² − 1</b>. Aylin schreibt <b>y = x² − 6x + 8</b>. Beide behaupten, sie haben recht.</p><p class="note">Leitfrage: Können zwei so verschiedene Gleichungen dieselbe Parabel beschreiben? Und wie findet man bei Aylins Gleichung den Scheitelpunkt?</p><p>Probiere es aus: Für x = 5 erhält Tom (5 − 3)² − 1 = 3 und Aylin 25 − 30 + 8 = 3. Für x = 0 erhalten beide 8. Es lohnt sich, beide Formen zu kennen.</p>' + pgraph([{ a: 1, d: 3, e: -1, vertex: 'S(3 | −1)' }], { x: [-1, 7], y: [-2, 9], marks: [{ x: 0, y: 8, text: '(0 | 8)', color: C_CMP }, { x: 5, y: 3, text: '(5 | 3)', color: C_CMP }] }) },
     ziele: ['Ich multipliziere die Scheitelpunktform mit der binomischen Formel aus.', 'Ich finde die quadratische Ergänzung zu x² + px.', 'Ich forme die allgemeine Form y = x² + px + q in die Scheitelpunktform um.', 'Ich bestimme den Scheitelpunkt einer Parabel in allgemeiner Form.', 'Ich erkenne, ob zwei Gleichungen dieselbe Parabel beschreiben.'],
     fachwoerter: [['Scheitelpunktform', 'y = (x − d)² + e. Der Scheitelpunkt S(d | e) ist direkt ablesbar.'], ['allgemeine Form', 'y = x² + px + q (auch f(x) = x² + px + q). Hier sieht man sofort den Schnittpunkt mit der y-Achse (0 | q).'], ['quadratische Ergänzung', 'Die Zahl (p : 2)², die man zu x² + px addiert, damit eine binomische Formel entsteht. Sie wird gleich wieder abgezogen.'], ['binomische Formeln', '(a + b)² = a² + 2ab + b² und (a − b)² = a² − 2ab + b².']],
     diagnose: [
@@ -717,8 +717,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

@@ -433,7 +433,7 @@ var MODULE = (function () {
     id: '010', title: 'Gleichungen lösen', bereich: 'Gleichungen', minutes: '45 bis 60',
     vorkenntnisse: 'Gleichungen verstehen, Probe (Modul 009), Terme vereinfachen (Modul 008)',
     lead: 'Probieren dauert bei schwierigen Gleichungen zu lange. Du lernst Umformungen kennen, mit denen du jede einfache Gleichung sicher löst.',
-    einstieg: { html: '<p>Emma soll die Gleichung <b>7x − 12 = 3x + 20</b> lösen. Sie probiert x = 5, x = 10, x = 6 … und findet die Lösung nicht.</p><p class="note">Gibt es einen Weg, der ohne langes Probieren sicher zum Ziel führt?</p><p>Ja! Du denkst an die Waage: Wenn du auf beiden Seiten dasselbe tust, bleibt sie im Gleichgewicht. Mit solchen <b>Umformungen</b> bringst du x Schritt für Schritt allein auf eine Seite.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/G5XxS2OFsJU', title: 'Äquivalenzumformung, äquivalentes Umformen', ch: 'Lehrerschmidt' }, html: '<p>Emma soll die Gleichung <b>7x − 12 = 3x + 20</b> lösen. Sie probiert x = 5, x = 10, x = 6 … und findet die Lösung nicht.</p><p class="note">Gibt es einen Weg, der ohne langes Probieren sicher zum Ziel führt?</p><p>Ja! Du denkst an die Waage: Wenn du auf beiden Seiten dasselbe tust, bleibt sie im Gleichgewicht. Mit solchen <b>Umformungen</b> bringst du x Schritt für Schritt allein auf eine Seite.</p>' },
     ziele: ['Ich löse Gleichungen mit einem Rechenschritt durch die Gegenoperation.', 'Ich forme Gleichungen auf beiden Seiten gleich um.', 'Ich löse Gleichungen mit x auf beiden Seiten.', 'Ich löse einfache Gleichungen mit Klammern.', 'Ich kontrolliere meine Lösung mit der Probe.'],
     fachwoerter: [['Äquivalenzumformung', 'Eine Umformung, bei der du auf beiden Seiten der Gleichung dasselbe rechnest. Die Lösung bleibt dabei gleich.'], ['Gegenoperation', 'Die Rechnung, die eine andere rückgängig macht: − statt +, : statt ·.'], ['Lösung', 'Die Zahl, die beim Einsetzen beide Seiten gleich macht.'], ['Probe', 'Du setzt die Lösung in die Ausgangsgleichung ein und vergleichst beide Seiten.']],
     diagnose: [
@@ -633,8 +633,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

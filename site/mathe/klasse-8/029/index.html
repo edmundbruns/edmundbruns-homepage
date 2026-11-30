@@ -100,6 +100,7 @@ table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{borde
 @media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
 @media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
 
+
 </style>
 <script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
 window.ebSend=async function(url,payload){var r,t="",j=null;
@@ -551,7 +552,7 @@ var MODULE = (function () {
     id: '029', title: 'Produktregel', bereich: 'Daten und Zufall', minutes: '45 bis 60',
     vorkenntnisse: 'Baumdiagramme (Modul 028), Brüche multiplizieren und addieren, Prozent',
     lead: 'Wie wahrscheinlich ist es, an zwei Ampeln hintereinander Grün zu haben? Mit der Produktregel rechnest du Wahrscheinlichkeiten entlang der Pfade im Baumdiagramm aus.',
-    einstieg: { html: '<p>Emil fährt jeden Morgen mit dem Rad zur Schule. Unterwegs kommt er an zwei Ampeln vorbei. Die erste ist bei seiner Ankunft an etwa <b>40 von 100</b> Tagen grün, die zweite an etwa <b>der Hälfte</b> der Tage.</p><p class="note">An wie vielen von 100 Tagen hat Emil an <b>beiden</b> Ampeln Grün? Überlege: An den 40 „grünen“ Tagen der ersten Ampel ist die zweite ungefähr bei der Hälfte grün.</p><p>Es sind etwa 20 Tage, also 20 %. Das ist die Hälfte von 40 %, also 0,5 · 0,4. Genau so funktioniert die <b>Produktregel</b>: Entlang eines Pfades im Baumdiagramm wird multipliziert.</p>' + tree(AMP, { res: true, hl: [0], pp: ['0,2', null, null, null], label: 'Baumdiagramm Ampeln' }) },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/WIe-Pa2XYA8', title: 'Kombinatorik, Produktregel zum Abzählen der Möglichkeiten', ch: 'Mathe by Daniel Jung' }, html: '<p>Emil fährt jeden Morgen mit dem Rad zur Schule. Unterwegs kommt er an zwei Ampeln vorbei. Die erste ist bei seiner Ankunft an etwa <b>40 von 100</b> Tagen grün, die zweite an etwa <b>der Hälfte</b> der Tage.</p><p class="note">An wie vielen von 100 Tagen hat Emil an <b>beiden</b> Ampeln Grün? Überlege: An den 40 „grünen“ Tagen der ersten Ampel ist die zweite ungefähr bei der Hälfte grün.</p><p>Es sind etwa 20 Tage, also 20 %. Das ist die Hälfte von 40 %, also 0,5 · 0,4. Genau so funktioniert die <b>Produktregel</b>: Entlang eines Pfades im Baumdiagramm wird multipliziert.</p>' + tree(AMP, { res: true, hl: [0], pp: ['0,2', null, null, null], label: 'Baumdiagramm Ampeln' }) },
     ziele: ['Ich berechne Pfadwahrscheinlichkeiten mit der Produktregel.', 'Ich berechne Wahrscheinlichkeiten von Ereignissen mit mehreren Pfaden (Summenregel).', 'Ich rechne beim Ziehen mit und ohne Zurücklegen richtig.', 'Ich nutze das Gegenereignis bei „mindestens einmal“.', 'Ich löse Sachaufgaben mit Ampeln, Glücksrädern und Losen.'],
     fachwoerter: [['Pfadwahrscheinlichkeit', 'Die Wahrscheinlichkeit eines Ergebnisses. Man erhält sie, indem man die Wahrscheinlichkeiten entlang des Pfades multipliziert.'], ['Produktregel', 'Pfadwahrscheinlichkeit = Produkt der Astwahrscheinlichkeiten.'], ['Summenregel', 'Gehören mehrere Pfade zu einem Ereignis, addiert man ihre Wahrscheinlichkeiten.'], ['Gegenereignis', 'Alles, was nicht zum Ereignis gehört. P(Gegenereignis) = 1 − P(Ereignis).']],
     diagnose: [
@@ -742,8 +743,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

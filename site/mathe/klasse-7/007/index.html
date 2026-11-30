@@ -493,7 +493,7 @@ var MODULE = (function () {
     id: '007', title: 'Terme aufstellen', bereich: 'Terme', minutes: '45 bis 60',
     vorkenntnisse: 'Terme mit Variablen verstehen, Werte einsetzen (Modul 006)',
     lead: 'Wie viele Streichhölzer braucht die hundertste Figur? Du lernst, Texte, Muster und Alltagssituationen in Terme zu übersetzen.',
-    einstieg: { html: '<p>Jonas legt mit Streichhölzern Quadrate in eine Reihe. Für ein Quadrat braucht er 4 Hölzer, für zwei Quadrate 7 Hölzer, für drei Quadrate 10 Hölzer.</p>' + patternSvg('quadrate') + '<p class="note">Wie viele Hölzer braucht er für 50 Quadrate? Musst du dafür wirklich alle 50 Figuren legen?</p><p>Mit einem <b>Term</b> kannst du die Anzahl für jede Figur sofort ausrechnen. In diesem Modul lernst du, solche Terme selbst aufzustellen.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/-BjRGoGpK9k', title: 'Textaufgaben TERME', ch: 'MathemaTrick' }, html: '<p>Jonas legt mit Streichhölzern Quadrate in eine Reihe. Für ein Quadrat braucht er 4 Hölzer, für zwei Quadrate 7 Hölzer, für drei Quadrate 10 Hölzer.</p>' + patternSvg('quadrate') + '<p class="note">Wie viele Hölzer braucht er für 50 Quadrate? Musst du dafür wirklich alle 50 Figuren legen?</p><p>Mit einem <b>Term</b> kannst du die Anzahl für jede Figur sofort ausrechnen. In diesem Modul lernst du, solche Terme selbst aufzustellen.</p>' },
     ziele: ['Ich übersetze Wörter wie Summe, Differenz, Produkt und Quotient in Rechenzeichen.', 'Ich schreibe kurze Texte als Term mit einer Variablen.', 'Ich stelle einen Term zu einem wachsenden Muster auf.', 'Ich beschreibe Alltagssituationen mit einem Term und rechne damit.', 'Ich erkenne, dass verschiedene Terme dasselbe Muster beschreiben können.'],
     fachwoerter: [['Variable', 'Ein Buchstabe wie x oder n. Er steht als Platzhalter für eine Zahl.'], ['Term', 'Ein Rechenausdruck aus Zahlen, Variablen und Rechenzeichen, zum Beispiel 3n + 1.'], ['Summe, Differenz', 'Ergebnis einer Addition (Plus) und einer Subtraktion (Minus).'], ['Produkt, Quotient', 'Ergebnis einer Multiplikation (mal) und einer Division (geteilt).'], ['Gleichwertige Terme', 'Terme, die für jede eingesetzte Zahl denselben Wert haben.']],
     diagnose: [
@@ -681,8 +681,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

@@ -402,7 +402,7 @@ var MODULE = (function () {
     id: '023', title: 'Rabatt, Preiserhöhung und Preissenkung', bereich: 'Prozent', minutes: '45 bis 60',
     vorkenntnisse: 'Prozentwert, Grundwert und Prozentsatz berechnen (Module 017 bis 019), Dezimalzahlen multiplizieren',
     lead: 'Minus 30 % im Schlussverkauf, plus 5 % bei der Miete: Mit dem Veränderungsfaktor berechnest du neue Preise in einem Schritt.',
-    einstieg: { html: '<p>Im Sportgeschäft hängt ein Schild: <b>„Alle Sneaker 30 % billiger!“</b> Die Lieblingsschuhe von Elif kosteten vorher <b>80 €</b>. Ihr Bruder rechnet: „30 % von 80 € sind 24 €, also kosten sie 56 €.“ Elif rechnet in einem Schritt: <b>80 € · 0,7 = 56 €</b>.</p><p class="note">Leitfrage: Warum darf Elif einfach mit 0,7 multiplizieren? Und welche Zahl braucht man bei einer Preiserhöhung?</p><p>In diesem Modul lernst du den Veränderungsfaktor kennen. Mit ihm rechnest du Rabatte, Preiserhöhungen und sogar alte Preise schnell und sicher aus.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/7qPr-ik4wp8', title: 'Rabatt, Nachlass, Preissenkung berechnen | Prozentrechnung  - einfach erklärt | Lehrerschm', ch: 'Lehrerschmidt' }, html: '<p>Im Sportgeschäft hängt ein Schild: <b>„Alle Sneaker 30 % billiger!“</b> Die Lieblingsschuhe von Elif kosteten vorher <b>80 €</b>. Ihr Bruder rechnet: „30 % von 80 € sind 24 €, also kosten sie 56 €.“ Elif rechnet in einem Schritt: <b>80 € · 0,7 = 56 €</b>.</p><p class="note">Leitfrage: Warum darf Elif einfach mit 0,7 multiplizieren? Und welche Zahl braucht man bei einer Preiserhöhung?</p><p>In diesem Modul lernst du den Veränderungsfaktor kennen. Mit ihm rechnest du Rabatte, Preiserhöhungen und sogar alte Preise schnell und sicher aus.</p>' },
     ziele: ['Ich berechne Rabatt und neuen Preis bei einer Preissenkung.', 'Ich berechne den neuen Preis bei einer Preiserhöhung, zum Beispiel mit Mehrwertsteuer.', 'Ich bestimme den Veränderungsfaktor q zu einer prozentualen Änderung.', 'Ich rechne vom neuen Preis auf den alten Preis zurück.', 'Ich bestimme, um wie viel Prozent sich ein Preis verändert hat.'],
     fachwoerter: [['Rabatt', 'Ein Preisnachlass, meist in Prozent vom ursprünglichen Preis angegeben.'], ['Veränderungsfaktor q', 'Die Zahl, mit der man den alten Wert multipliziert, um den neuen Wert zu erhalten. Senkung: q < 1, Erhöhung: q > 1.'], ['vermehrter Grundwert', 'Der neue Wert nach einer Erhöhung: mehr als 100 % des Grundwerts.'], ['verminderter Grundwert', 'Der neue Wert nach einer Senkung: weniger als 100 % des Grundwerts.'], ['Mehrwertsteuer', 'Steuer, die auf den Nettopreis aufgeschlagen wird, meist 19 %.']],
     diagnose: [
@@ -586,8 +586,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

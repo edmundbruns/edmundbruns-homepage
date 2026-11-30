@@ -583,7 +583,7 @@ var MODULE = (function () {
     id: '020', title: 'Strahlensätze', bereich: 'Ähnlichkeit und Pythagoras', minutes: '45 bis 60',
     vorkenntnisse: 'Ähnliche Figuren, Verhältnisgleichungen lösen, zentrische Streckung',
     lead: 'Wie hoch ist ein Baum, wie breit ein Fluss, wie weit ein Haus entfernt? Mit den Strahlensätzen misst du Strecken, an die du gar nicht herankommst.',
-    einstieg: { html: '<p>Die Klasse 9b steht auf dem Schulhof vor einem großen Baum. Niemand kann hinaufklettern, um ihn zu messen. Die Sonne scheint und der Baum wirft einen langen Schatten. Ein Besenstiel wirft auch einen Schatten.</p><p class="note">Wie kann man mit dem Besenstiel, einem Maßband und den beiden Schatten die Höhe des Baums bestimmen?</p><p>Die Sonnenstrahlen, der Baum und der Stab bilden eine besondere Figur: zwei Strahlen, die von einem Punkt ausgehen, und zwei parallele Strecken. Für solche Figuren gelten die <b>Strahlensätze</b>. In diesem Modul lernst du sie kennen und wendest sie an.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/eM_18AahHpo', title: '1. Strahlensatz - ausführliche Erklärung', ch: 'Lehrerschmidt' }, html: '<p>Die Klasse 9b steht auf dem Schulhof vor einem großen Baum. Niemand kann hinaufklettern, um ihn zu messen. Die Sonne scheint und der Baum wirft einen langen Schatten. Ein Besenstiel wirft auch einen Schatten.</p><p class="note">Wie kann man mit dem Besenstiel, einem Maßband und den beiden Schatten die Höhe des Baums bestimmen?</p><p>Die Sonnenstrahlen, der Baum und der Stab bilden eine besondere Figur: zwei Strahlen, die von einem Punkt ausgehen, und zwei parallele Strecken. Für solche Figuren gelten die <b>Strahlensätze</b>. In diesem Modul lernst du sie kennen und wendest sie an.</p>' },
     ziele: ['Ich erkenne V-Figuren und X-Figuren mit parallelen Geraden.', 'Ich stelle mit dem 1. Strahlensatz Verhältnisgleichungen für Strecken auf den Strahlen auf.', 'Ich nutze den 2. Strahlensatz für die Parallelenabschnitte und nehme dabei die Strecken ab S.', 'Ich berechne fehlende Strecken durch Umstellen der Verhältnisgleichung.', 'Ich wende die Strahlensätze in Sachsituationen an (Baumhöhe, Flussbreite, Daumensprung).'],
     fachwoerter: [['Scheitelpunkt S', 'Der Punkt, in dem sich die beiden Geraden (Strahlen) schneiden.'], ['V-Figur', 'Zwei Strahlen von S aus werden von zwei Parallelen geschnitten. Beide Parallelen liegen auf derselben Seite von S.'], ['X-Figur', 'Zwei Geraden kreuzen sich in S. Die Parallelen liegen auf verschiedenen Seiten von S.'], ['Parallelenabschnitt', 'Das Stück einer Parallelen zwischen den beiden Strahlen, zum Beispiel AC oder BD.'], ['Verhältnisgleichung', 'Eine Gleichung der Form a : b = c : d.']],
     diagnose: [
@@ -771,8 +771,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

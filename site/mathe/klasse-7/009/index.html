@@ -421,7 +421,7 @@ var MODULE = (function () {
     id: '009', title: 'Gleichungen verstehen', bereich: 'Gleichungen', minutes: '45 bis 60',
     vorkenntnisse: 'Terme aufstellen und Werte einsetzen (Module 006 und 007)',
     lead: 'Was hat eine Gleichung mit einer Balkenwaage zu tun? Du lernst, was eine Lösung ist, und findest sie durch Probieren und Einsetzen.',
-    einstieg: { html: '<p>Auf einer Balkenwaage liegen links 3 gleich schwere Dosen und ein Gewicht von 2 kg. Rechts liegt ein Gewicht von 14 kg. Die Waage ist genau im Gleichgewicht.</p>' + waage({ x: 3, w: [2] }, { x: 0, w: [14] }, 0) + '<p class="note">Wie schwer ist eine Dose? Wie kannst du deine Vermutung überprüfen?</p><p>In diesem Modul schreibst du solche Situationen als <b>Gleichung</b> und findest heraus, welche Zahl die Gleichung erfüllt.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/K8CNFqlxeM0', title: 'Einfache Gleichungen umstellen / lösen', ch: 'Mathe - simpleclub' }, html: '<p>Auf einer Balkenwaage liegen links 3 gleich schwere Dosen und ein Gewicht von 2 kg. Rechts liegt ein Gewicht von 14 kg. Die Waage ist genau im Gleichgewicht.</p>' + waage({ x: 3, w: [2] }, { x: 0, w: [14] }, 0) + '<p class="note">Wie schwer ist eine Dose? Wie kannst du deine Vermutung überprüfen?</p><p>In diesem Modul schreibst du solche Situationen als <b>Gleichung</b> und findest heraus, welche Zahl die Gleichung erfüllt.</p>' },
     ziele: ['Ich erkläre, was eine Gleichung ist, mit dem Bild der Waage.', 'Ich schreibe zu einer Waage die passende Gleichung.', 'Ich prüfe durch Einsetzen, ob eine Zahl eine Lösung ist (Probe).', 'Ich löse einfache Gleichungen durch Probieren oder Rückwärtsrechnen.', 'Ich bestimme das Gewicht einer Dose an der Waage.'],
     fachwoerter: [['Gleichung', 'Zwei Terme, die durch ein Gleichheitszeichen verbunden sind, zum Beispiel 3x + 2 = 14.'], ['Lösung', 'Eine Zahl, die beim Einsetzen für x eine wahre Aussage ergibt. Beide Seiten haben dann denselben Wert.'], ['Probe', 'Du setzt die gefundene Zahl ein und prüfst, ob linke und rechte Seite gleich sind.'], ['Umkehraufgabe', 'Die Rechnung rückwärts, zum Beispiel minus statt plus oder geteilt statt mal.']],
     diagnose: [
@@ -609,8 +609,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

@@ -412,7 +412,7 @@ var MODULE = (function () {
     id: '011', title: 'Sachaufgaben mit Gleichungen', bereich: 'Gleichungen', minutes: '45 bis 60',
     vorkenntnisse: 'Terme aufstellen (Modul 007), Gleichungen lösen (Modul 010)',
     lead: 'Viele Rätsel und Alltagsfragen lassen sich mit einer Gleichung knacken. Du lernst einen Plan in vier Schritten vom Text bis zum Antwortsatz.',
-    einstieg: { html: '<p>Lena und ihr Bruder Max sammeln für einen Spendenlauf. Max hat 12 € mehr gesammelt als Lena. Zusammen haben sie 70 € gesammelt.</p><p class="note">Wie viel hat jeder gesammelt? Ist es einfach die Hälfte, also 35 €?</p><p>Nein, denn dann hätten beide gleich viel. Mit einer <b>Gleichung</b> findest du die Antwort sicher. In diesem Modul übst du, wie du aus einem Text Schritt für Schritt eine Gleichung machst.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/isudBsbEAhQ', title: 'x ausrechnen |  einfache Gleichungen lösen | Lehrerschmidt', ch: 'Lehrerschmidt' }, html: '<p>Lena und ihr Bruder Max sammeln für einen Spendenlauf. Max hat 12 € mehr gesammelt als Lena. Zusammen haben sie 70 € gesammelt.</p><p class="note">Wie viel hat jeder gesammelt? Ist es einfach die Hälfte, also 35 €?</p><p>Nein, denn dann hätten beide gleich viel. Mit einer <b>Gleichung</b> findest du die Antwort sicher. In diesem Modul übst du, wie du aus einem Text Schritt für Schritt eine Gleichung machst.</p>' },
     ziele: ['Ich lege fest, wofür die Variable x steht.', 'Ich übersetze die Angaben aus dem Text in Terme mit x.', 'Ich stelle eine passende Gleichung auf und löse sie.', 'Ich prüfe mein Ergebnis am Text und schreibe einen Antwortsatz.', 'Ich löse Zahlenrätsel, Altersrätsel, Einkaufs- und Geometrieaufgaben.'],
     fachwoerter: [['Variable festlegen', 'Du schreibst auf, wofür x steht, zum Beispiel: x ist das Alter von Tom in Jahren.'], ['Gleichung aufstellen', 'Zwei Ausdrücke, die laut Text gleich groß sind, verbindest du mit einem Gleichheitszeichen.'], ['Probe am Text', 'Du prüfst, ob dein Ergebnis zu allen Angaben im Text passt.'], ['Antwortsatz', 'Ein ganzer Satz, der die Frage aus dem Text beantwortet.']],
     diagnose: [
@@ -598,8 +598,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

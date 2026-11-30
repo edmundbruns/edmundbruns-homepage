@@ -100,6 +100,7 @@ table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{borde
 @media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
 @media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
 
+
 </style>
 <script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
 window.ebSend=async function(url,payload){var r,t="",j=null;
@@ -512,7 +513,7 @@ var MODULE = (function () {
     id: '026', title: 'Prismen: Volumen', bereich: 'Größen und Messen', minutes: '45 bis 60',
     vorkenntnisse: 'Volumen des Quaders, Flächeninhalt von Dreieck und Trapez, Prismen',
     lead: 'Wie viel Wasser passt in ein Schwimmbecken mit schrägem Boden? Du lernst, dass für alle Prismen dieselbe Volumenformel gilt, und rechnest mit Litern und Kubikmetern.',
-    einstieg: { html: '<p>Im Freibad wird im Frühjahr das Becken gefüllt. Es ist 25 m lang und 10 m breit. Am Nichtschwimmerende ist es 1 m tief, am anderen Ende 2 m. Der Boden ist schräg.</p><p class="note">Wie viele Liter Wasser braucht man? Reicht es, Länge mal Breite mal Tiefe zu rechnen? Welche Tiefe nimmst du?</p><p>Das Becken ist ein <b>Prisma</b>, das auf der Seite liegt. In diesem Modul lernst du, wie man das Volumen jedes Prismas berechnet und es in Liter umrechnet.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/lDA9rW32nko', title: 'Prisma - Oberfläche & Volumen berechnen (Dreiecksprisma)', ch: 'Lehrerschmidt' }, html: '<p>Im Freibad wird im Frühjahr das Becken gefüllt. Es ist 25 m lang und 10 m breit. Am Nichtschwimmerende ist es 1 m tief, am anderen Ende 2 m. Der Boden ist schräg.</p><p class="note">Wie viele Liter Wasser braucht man? Reicht es, Länge mal Breite mal Tiefe zu rechnen? Welche Tiefe nimmst du?</p><p>Das Becken ist ein <b>Prisma</b>, das auf der Seite liegt. In diesem Modul lernst du, wie man das Volumen jedes Prismas berechnet und es in Liter umrechnet.</p>' },
     ziele: ['Ich erkläre, warum für jedes Prisma V = G · h gilt.', 'Ich berechne das Volumen von Quadern, Dreiecks- und Trapezprismen.', 'Ich berechne das Volumen von Prismen mit zusammengesetzter Grundfläche.', 'Ich rechne zwischen cm³, dm³, m³, Litern und Millilitern um.', 'Ich berechne die Körperhöhe aus dem Volumen und löse Sachaufgaben.'],
     fachwoerter: [['Volumen V', 'Der Rauminhalt eines Körpers. Er wird in cm³, dm³ oder m³ gemessen.'], ['Grundfläche G', 'Die Vielecksfläche, die das Prisma vorne und hinten (oder oben und unten) begrenzt.'], ['Körperhöhe h', 'Der Abstand zwischen Grund- und Deckfläche. Bei liegenden Prismen ist es die Länge.'], ['Liter', '1 Liter ist genau 1 dm³, also ein Würfel mit 10 cm Kantenlänge.']],
     diagnose: [
@@ -703,8 +704,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

@@ -553,7 +553,7 @@ var MODULE = (function () {
     id: '015', title: 'Die p-q-Formel', bereich: 'Quadratische Funktionen', minutes: '45 bis 60',
     vorkenntnisse: 'Quadratzahlen und Wurzeln, Klammern ausmultiplizieren, Normalparabel',
     lead: 'Nicht jede quadratische Gleichung lässt sich durch Probieren lösen. Mit der p-q-Formel findest du alle Lösungen sicher, auch krumme.',
-    einstieg: { html: '<p>Familie Kaya plant ein rechteckiges Gemüsebeet. Es soll <b>3 m länger als breit</b> sein und eine Fläche von <b>40 m²</b> haben.</p><p>Nennt man die Breite x, dann ist die Länge x + 3 und es gilt x · (x + 3) = 40, also <b>x² + 3x − 40 = 0</b>. Durch Probieren findest du schnell x = 5, denn 5 · 8 = 40.</p><p class="note">Was ist aber, wenn das Beet nur 35 m² groß sein soll? Dann musst du x² + 3x − 35 = 0 lösen. Mit Probieren kommst du hier nicht weiter.</p><p>In diesem Modul lernst du eine Formel kennen, mit der du jede Gleichung dieser Art lösen kannst: die <b>p-q-Formel</b>.</p>' + pqGraph(3, -40, { vText: '' }).replace('max-width:360px', 'max-width:300px') },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/B_PtpvhnNg0', title: 'Pq-Formel - Quadratische Gleichungen lösen (Nullstellen)', ch: 'Lehrerschmidt' }, html: '<p>Familie Kaya plant ein rechteckiges Gemüsebeet. Es soll <b>3 m länger als breit</b> sein und eine Fläche von <b>40 m²</b> haben.</p><p>Nennt man die Breite x, dann ist die Länge x + 3 und es gilt x · (x + 3) = 40, also <b>x² + 3x − 40 = 0</b>. Durch Probieren findest du schnell x = 5, denn 5 · 8 = 40.</p><p class="note">Was ist aber, wenn das Beet nur 35 m² groß sein soll? Dann musst du x² + 3x − 35 = 0 lösen. Mit Probieren kommst du hier nicht weiter.</p><p>In diesem Modul lernst du eine Formel kennen, mit der du jede Gleichung dieser Art lösen kannst: die <b>p-q-Formel</b>.</p>' + pqGraph(3, -40, { vText: '' }).replace('max-width:360px', 'max-width:300px') },
     ziele: ['Ich bringe eine quadratische Gleichung in die Normalform x² + px + q = 0.', 'Ich lese p und q mit dem richtigen Vorzeichen ab.', 'Ich löse quadratische Gleichungen mit der p-q-Formel und mache die Probe.', 'Ich entscheide mit der Diskriminante, ob es zwei, eine oder keine Lösung gibt.', 'Ich löse Sachaufgaben, die auf eine quadratische Gleichung führen.'],
     fachwoerter: [['Quadratische Gleichung', 'Eine Gleichung, in der x² vorkommt, aber keine höhere Potenz, zum Beispiel x² − 4x + 3 = 0.'], ['Normalform', 'Die Form x² + px + q = 0. Vor dem x² steht eine 1, rechts steht 0.'], ['p-q-Formel', 'Lösungsformel für die Normalform: x<sub>1,2</sub> = −' + half('p') + ' ± ' + sq('(' + half('p') + ')² − q') + '.'], ['Diskriminante D', 'Der Term unter der Wurzel: D = (' + half('p') + ')² − q. Er entscheidet über die Anzahl der Lösungen.'], ['Probe', 'Du setzt die Lösung in die Gleichung ein. Stimmt die Gleichung, ist die Lösung richtig.']],
     diagnose: [
@@ -742,8 +742,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

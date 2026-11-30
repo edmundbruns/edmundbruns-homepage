@@ -100,6 +100,7 @@ table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{borde
 @media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
 @media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
 
+
 </style>
 <script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
 window.ebSend=async function(url,payload){var r,t="",j=null;
@@ -483,7 +484,7 @@ var MODULE = (function () {
     id: '002', title: 'Brüche dividieren', bereich: 'Zahlen und Operationen', minutes: '45 bis 60',
     vorkenntnisse: 'Brüche multiplizieren und kürzen',
     lead: 'Wie viele Achtel-Liter-Gläser kannst du mit einem Dreiviertelliter Saft füllen? Du lernst, durch Brüche zu teilen, und verstehst, warum der Kehrwert dabei hilft.',
-    einstieg: { html: '<p>Für das Sportfest stehen noch <b>' + fr(ex34) + ' Liter</b> Apfelschorle bereit. Die Probierbecher fassen jeweils <b>' + fr(ex18) + ' Liter</b>.</p><p class="note">Wie viele Becher kannst du füllen? Und wie schreibt man diese Frage als Rechnung?</p><p>Die Frage „Wie oft passt ' + fr(ex18) + ' in ' + fr(ex34) + '?“ ist eine <b>Division</b>. In diesem Modul lernst du, wie man durch Brüche teilt. Am Ende kannst du die Frage nicht nur mit einem Bild, sondern auch mit einer kurzen Rechnung beantworten.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/Z_voa7rnihA', title: 'Brüche dividieren', ch: 'Lehrerschmidt' }, html: '<p>Für das Sportfest stehen noch <b>' + fr(ex34) + ' Liter</b> Apfelschorle bereit. Die Probierbecher fassen jeweils <b>' + fr(ex18) + ' Liter</b>.</p><p class="note">Wie viele Becher kannst du füllen? Und wie schreibt man diese Frage als Rechnung?</p><p>Die Frage „Wie oft passt ' + fr(ex18) + ' in ' + fr(ex34) + '?“ ist eine <b>Division</b>. In diesem Modul lernst du, wie man durch Brüche teilt. Am Ende kannst du die Frage nicht nur mit einem Bild, sondern auch mit einer kurzen Rechnung beantworten.</p>' },
     ziele: ['Ich kann einen Bruch durch eine natürliche Zahl teilen und das am Bild erklären.', 'Ich deute eine Division als „Wie oft passt … hinein?“.', 'Ich teile durch einen Bruch, indem ich mit dem Kehrwert multipliziere.', 'Ich dividiere auch gemischte Zahlen.', 'Ich erkenne typische Fehler und löse Sachaufgaben zum Teilen.'],
     fachwoerter: [['Kehrwert', 'Zähler und Nenner werden vertauscht. Der Kehrwert von ' + frac(3, 5) + ' ist ' + frac(5, 3) + '.'], ['Dividend und Divisor', 'Bei a : b ist a der Dividend (wird geteilt) und b der Divisor (teilt).'], ['Gemischte Zahl', 'Eine ganze Zahl und ein Bruch, zum Beispiel 2' + frac(1, 4) + ' = ' + frac(9, 4) + '.'], ['Probe', 'Ergebnis mal Divisor muss wieder den Dividenden ergeben.']],
     diagnose: [
@@ -674,8 +675,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

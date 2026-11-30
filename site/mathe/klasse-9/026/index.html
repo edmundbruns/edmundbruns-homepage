@@ -506,7 +506,7 @@ var MODULE = (function () {
     id: '026', title: 'Kreisring und Kreisausschnitt', bereich: 'Kreis und Zylinder', minutes: '45 bis 60',
     vorkenntnisse: 'Kreisumfang und Kreisfläche (Module 024 und 025), Brüche als Anteile',
     lead: 'Wie viel Rasen erreicht ein Rasensprenger, wie groß ist ein Tortenstück? Du berechnest Kreisringe, Kreisausschnitte und Bogenlängen und setzt Figuren aus Kreisteilen zusammen.',
-    einstieg: { html: '<p>Herr Janssen stellt einen Rasensprenger in die Ecke seines Gartens. Der Sprenger dreht sich hin und her und spritzt dabei <b>120°</b> weit. Das Wasser fliegt 6 m weit.</p><p class="note">Welcher Teil eines ganzen Kreises wird bewässert? Wie viele Quadratmeter sind das?</p><p>Solche „Tortenstücke“ eines Kreises heißen <b>Kreisausschnitte</b>. Ringe wie bei einer CD oder einer Laufbahn heißen <b>Kreisringe</b>. In diesem Modul lernst du, ihre Flächen und Randlängen zu berechnen.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/r_-Pg45q6Xc', title: 'Kreis - Kreisausschnitt und Kreisbogen berechnen', ch: 'Lehrerschmidt' }, html: '<p>Herr Janssen stellt einen Rasensprenger in die Ecke seines Gartens. Der Sprenger dreht sich hin und her und spritzt dabei <b>120°</b> weit. Das Wasser fliegt 6 m weit.</p><p class="note">Welcher Teil eines ganzen Kreises wird bewässert? Wie viele Quadratmeter sind das?</p><p>Solche „Tortenstücke“ eines Kreises heißen <b>Kreisausschnitte</b>. Ringe wie bei einer CD oder einer Laufbahn heißen <b>Kreisringe</b>. In diesem Modul lernst du, ihre Flächen und Randlängen zu berechnen.</p>' },
     ziele: ['Ich berechne die Fläche eines Kreisrings mit A = π · (r<sub>a</sub>² − r<sub>i</sub>²).', 'Ich berechne die Fläche eines Kreisausschnitts mit dem Anteil α : 360°.', 'Ich berechne die Bogenlänge eines Kreisausschnitts.', 'Ich berechne Flächen von Figuren, die aus Rechtecken und Kreisteilen bestehen.', 'Ich löse Sachaufgaben, zum Beispiel mit Rasensprengern, Uhren und Laufbahnen.'],
     fachwoerter: [['Kreisring', 'Fläche zwischen zwei Kreisen mit demselben Mittelpunkt. r<sub>a</sub> ist der äußere, r<sub>i</sub> der innere Radius.'], ['Kreisausschnitt (Sektor)', 'Ein „Tortenstück“ zwischen zwei Radien.'], ['Mittelpunktswinkel α', 'Der Winkel, den die beiden Radien des Ausschnitts am Mittelpunkt bilden.'], ['Kreisbogen b', 'Das Stück der Kreislinie, das zum Ausschnitt gehört.']],
     diagnose: [
@@ -696,8 +696,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

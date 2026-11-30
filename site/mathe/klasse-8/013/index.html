@@ -100,6 +100,7 @@ table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{borde
 @media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
 @media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
 
+
 </style>
 <script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
 window.ebSend=async function(url,payload){var r,t="",j=null;
@@ -473,7 +474,7 @@ var MODULE = (function () {
     id: '013', title: 'Geraden zeichnen', bereich: 'Funktionaler Zusammenhang', minutes: '45 bis 60',
     vorkenntnisse: 'Steigung und y-Achsenabschnitt (Modul 011), Koordinatensystem',
     lead: 'Mit zwei Punkten und einem Lineal ist jede Gerade schnell gezeichnet. Du lernst zwei sichere Wege: mit Wertetabelle und mit Startpunkt und Steigungsdreieck.',
-    einstieg: { html: '<p>Lena soll im Heft die Gerade <b>y = ' + fh(F(2, 3)) + 'x − 1</b> zeichnen. Sie rechnet eine lange Wertetabelle mit Brüchen aus und ist nach zehn Minuten noch nicht fertig. Ihr Sitznachbar Ali ist nach einer Minute fertig.</p><p class="note">Alis Trick: Er startet auf der y-Achse bei −1, geht 3 Kästchen nach rechts und 2 nach oben und verbindet die beiden Punkte. Warum funktioniert das?</p><p>In diesem Modul lernst du beide Wege kennen und prüfst Zeichnungen auf Fehler.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/TKK-25nz-cE', title: 'Lineare Funktion zeichnen (y=mx+b) | Lehrerschmidt', ch: 'Lehrerschmidt' }, html: '<p>Lena soll im Heft die Gerade <b>y = ' + fh(F(2, 3)) + 'x − 1</b> zeichnen. Sie rechnet eine lange Wertetabelle mit Brüchen aus und ist nach zehn Minuten noch nicht fertig. Ihr Sitznachbar Ali ist nach einer Minute fertig.</p><p class="note">Alis Trick: Er startet auf der y-Achse bei −1, geht 3 Kästchen nach rechts und 2 nach oben und verbindet die beiden Punkte. Warum funktioniert das?</p><p>In diesem Modul lernst du beide Wege kennen und prüfst Zeichnungen auf Fehler.</p>' },
     ziele: ['Ich zeichne eine Gerade mit Hilfe einer Wertetabelle.', 'Ich zeichne eine Gerade mit Startpunkt (0 | b) und Steigungsdreieck.', 'Ich ordne einer Gleichung den passenden Graphen zu.', 'Ich prüfe, ob ein Punkt auf einer Geraden liegt, und berechne fehlende Koordinaten.', 'Ich finde Fehler in gezeichneten Geraden.'],
     fachwoerter: [['Wertetabelle', 'Tabelle mit x-Werten und den berechneten y-Werten. Jedes Paar ist ein Punkt der Geraden.'], ['Startpunkt', 'Der Punkt (0 | b) auf der y-Achse. Dort beginnt man beim Zeichnen mit dem Steigungsdreieck.'], ['Steigungsdreieck', 'Von einem Punkt aus: so viele Kästchen nach rechts, wie der Nenner von m angibt, und so viele nach oben (unten), wie der Zähler angibt.'], ['Gitterpunkt', 'Ein Punkt mit ganzzahligen Koordinaten. Dort kann man genau zeichnen.']],
     diagnose: [
@@ -669,8 +670,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

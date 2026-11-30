@@ -100,6 +100,7 @@ table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{borde
 @media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
 @media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
 
+
 </style>
 <script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
 window.ebSend=async function(url,payload){var r,t="",j=null;
@@ -444,7 +445,7 @@ var MODULE = (function () {
     id: '005', title: 'Binomische Formeln', bereich: 'Terme und Gleichungen', minutes: '45 bis 60',
     vorkenntnisse: 'Summen multiplizieren (Modul 004), Quadratzahlen',
     lead: 'Ist (a + b)² dasselbe wie a² + b²? Du lernst drei Formeln, mit denen du schneller rechnest, und einen typischen Fehler, den du nie mehr machst.',
-    einstieg: { html: '<p>Jonas soll im Kopf <b>31²</b> ausrechnen. Er denkt: „31 = 30 + 1. Also ist 31² = 30² + 1² = 900 + 1 = 901.“</p><p class="note">Stimmt das? Rechne 31 · 31 schriftlich nach. Was hat Jonas vergessen?</p><p>Das Quadrat einer Summe kommt in der Mathematik sehr oft vor. In diesem Modul lernst du die drei <b>binomischen Formeln</b>. Mit ihnen multiplizierst du schnell aus, rechnest geschickt im Kopf und schreibst Summen wieder als Produkt.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/2N4h3DNCZW0', title: '1. binomische Formel - einfach erklärt mit Beispielen', ch: 'Lehrerschmidt' }, html: '<p>Jonas soll im Kopf <b>31²</b> ausrechnen. Er denkt: „31 = 30 + 1. Also ist 31² = 30² + 1² = 900 + 1 = 901.“</p><p class="note">Stimmt das? Rechne 31 · 31 schriftlich nach. Was hat Jonas vergessen?</p><p>Das Quadrat einer Summe kommt in der Mathematik sehr oft vor. In diesem Modul lernst du die drei <b>binomischen Formeln</b>. Mit ihnen multiplizierst du schnell aus, rechnest geschickt im Kopf und schreibst Summen wieder als Produkt.</p>' },
     ziele: ['Ich kenne die drei binomischen Formeln und kann die erste am Quadrat erklären.', 'Ich multipliziere Terme mit den binomischen Formeln aus.', 'Ich vermeide den Fehler (a + b)² = a² + b².', 'Ich erkenne binomische Formeln rückwärts und schreibe Summen als Produkt.', 'Ich nutze die Formeln zum Kopfrechnen.'],
     fachwoerter: [['Binom', 'Eine Summe oder Differenz aus zwei Gliedern, zum Beispiel x + 3 oder 2x − 5.'], ['Gemischtes Glied', 'Das Glied 2ab in a² + 2ab + b². Es entsteht aus den beiden Rechtecken a · b.'], ['Faktorisieren', 'Eine Summe als Produkt schreiben, zum Beispiel x² − 9 = (x + 3)(x − 3).'], ['Quadrat eines Terms', 'Der Term mal sich selbst: (2x)² = 2x · 2x = 4x².']],
     diagnose: [
@@ -633,8 +634,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

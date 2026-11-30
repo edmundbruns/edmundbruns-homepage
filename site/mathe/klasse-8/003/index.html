@@ -100,6 +100,7 @@ table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{borde
 @media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
 @media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
 
+
 </style>
 <script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
 window.ebSend=async function(url,payload){var r,t="",j=null;
@@ -381,7 +382,7 @@ var MODULE = (function () {
     id: '003', title: 'Klammerterme: ausmultiplizieren und ausklammern', bereich: 'Terme und Gleichungen', minutes: '45 bis 60',
     vorkenntnisse: 'Terme zusammenfassen, rechnen mit negativen Zahlen',
     lead: 'Wie rechnet man mit Klammern, in denen Variablen stehen? Du lernst das Distributivgesetz kennen und nutzt es in beide Richtungen.',
-    einstieg: { html: '<p>Der Schulgarten soll ein neues Beet bekommen. Es ist <b>4 m</b> breit. Wie lang es wird, steht noch nicht fest: Es soll um <b>3 m</b> länger werden als ein vorhandenes Beet der Länge <b>x</b>.</p><p class="note">Zwei Schüler schreiben den Flächeninhalt verschieden auf: Lea schreibt <b>4 · (x + 3)</b>, Ben schreibt <b>4x + 12</b>. Wer hat recht?</p><p>In diesem Modul findest du heraus, warum beide Terme dasselbe bedeuten und wie du zwischen ihnen hin und her wechselst.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/Rvi8YX8rx9Q', title: 'Klammern ausmultiplizieren und Ausklammern', ch: 'Mathe - simpleclub' }, html: '<p>Der Schulgarten soll ein neues Beet bekommen. Es ist <b>4 m</b> breit. Wie lang es wird, steht noch nicht fest: Es soll um <b>3 m</b> länger werden als ein vorhandenes Beet der Länge <b>x</b>.</p><p class="note">Zwei Schüler schreiben den Flächeninhalt verschieden auf: Lea schreibt <b>4 · (x + 3)</b>, Ben schreibt <b>4x + 12</b>. Wer hat recht?</p><p>In diesem Modul findest du heraus, warum beide Terme dasselbe bedeuten und wie du zwischen ihnen hin und her wechselst.</p>' },
     ziele: ['Ich kann das Distributivgesetz am Rechteck erklären.', 'Ich multipliziere Klammerterme aus, auch mit negativen Zahlen.', 'Ich löse Klammern mit einem Minus davor richtig auf.', 'Ich klammere den größten gemeinsamen Faktor aus.', 'Ich vereinfache Terme mit mehreren Klammern.'],
     fachwoerter: [['Distributivgesetz', 'a · (b + c) = a · b + a · c. Der Faktor vor der Klammer wird mit jedem Summanden multipliziert.'], ['Ausmultiplizieren', 'Ein Produkt mit Klammer in eine Summe ohne Klammer verwandeln.'], ['Ausklammern', 'Einen gemeinsamen Faktor vor die Klammer schreiben. Das ist die Umkehrung des Ausmultiplizierens.'], ['Gleichwertige Terme', 'Terme, die für jede eingesetzte Zahl denselben Wert haben.']],
     diagnose: [
@@ -570,8 +571,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

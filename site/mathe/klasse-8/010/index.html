@@ -100,6 +100,7 @@ table.tab{border-collapse:collapse;margin:10px 0}table.tab td,table.tab th{borde
 @media (max-width:620px){body{font-size:16px}.card{padding:18px}.facts,.summary{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.inrow input{max-width:none}.pager .btn{padding:10px 12px}}
 @media print{.hero,.progress,#nav,.tools,.actions,.pager,.foot{display:none!important}.layout{display:block}.sec{display:block!important}.sec[hidden]{display:none!important}#sec-ergebnis{display:block!important}body{background:#fff}}
 
+
 </style>
 <script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
 window.ebSend=async function(url,payload){var r,t="",j=null;
@@ -509,7 +510,7 @@ var MODULE = (function () {
     id: '010', title: 'Lineare Funktionen erkennen', bereich: 'Funktionaler Zusammenhang', minutes: '45 bis 60',
     vorkenntnisse: 'Proportionale und antiproportionale Zuordnungen, Koordinatensystem',
     lead: 'Taxi, Kerze, Handyvertrag: Viele Zusammenhänge im Alltag wachsen gleichmäßig. Du lernst, lineare Zusammenhänge an Tabelle, Graph, Text und Gleichung zu erkennen.',
-    einstieg: { html: '<p>Drei Angebote für den Klassenausflug ins Schwimmbad:</p><ul><li><b>Bad A:</b> 3 € Eintritt pro Person.</li><li><b>Bad B:</b> 20 € Gruppengebühr und 2 € pro Person.</li><li><b>Bad C:</b> 60 € für die ganze Gruppe, egal wie viele kommen. Die Kosten werden gerecht geteilt.</li></ul><p class="note">Bei welchem Bad steigen die Gesamtkosten gleichmäßig mit der Zahl der Personen? Und bei welchem Bad kostet es pro Person weniger, je mehr mitkommen?</p><p>In diesem Modul lernst du, solche Zusammenhänge zu unterscheiden: <b>proportional</b>, <b>linear</b> oder <b>nicht linear</b>.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/TKK-25nz-cE', title: 'Lineare Funktion zeichnen (y=mx+b) | Lehrerschmidt', ch: 'Lehrerschmidt' }, html: '<p>Drei Angebote für den Klassenausflug ins Schwimmbad:</p><ul><li><b>Bad A:</b> 3 € Eintritt pro Person.</li><li><b>Bad B:</b> 20 € Gruppengebühr und 2 € pro Person.</li><li><b>Bad C:</b> 60 € für die ganze Gruppe, egal wie viele kommen. Die Kosten werden gerecht geteilt.</li></ul><p class="note">Bei welchem Bad steigen die Gesamtkosten gleichmäßig mit der Zahl der Personen? Und bei welchem Bad kostet es pro Person weniger, je mehr mitkommen?</p><p>In diesem Modul lernst du, solche Zusammenhänge zu unterscheiden: <b>proportional</b>, <b>linear</b> oder <b>nicht linear</b>.</p>' },
     ziele: ['Ich erkenne an einer Tabelle, ob ein Zusammenhang linear ist (konstante Änderung).', 'Ich unterscheide proportionale von linearen, nicht proportionalen Zusammenhängen.', 'Ich erkenne lineare Zusammenhänge an ihrem Graphen (Gerade) und an der Gleichung y = mx + b.', 'Ich ordne Alltagssituationen richtig ein.', 'Ich berechne die Änderung von y pro Schritt und ergänze Tabellen.'],
     fachwoerter: [['Proportional', 'y = m · x. Der Quotient y : x ist immer gleich. Der Graph ist eine Gerade durch den Ursprung.'], ['Linear', 'y = mx + b. Wächst x um 1, ändert sich y immer um denselben Wert m. Der Graph ist eine Gerade.'], ['Nicht linear', 'Die Änderung von y ist nicht immer gleich. Der Graph ist keine Gerade, zum Beispiel y = x² oder y = 12 : x.'], ['Änderungsrate', 'Um wie viel sich y ändert, wenn x um 1 größer wird.']],
     diagnose: [
@@ -701,8 +702,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {

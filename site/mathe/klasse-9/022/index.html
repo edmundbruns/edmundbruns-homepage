@@ -559,7 +559,7 @@ var MODULE = (function () {
     id: '022', title: 'Pythagoras in Figuren und Körpern', bereich: 'Ähnlichkeit und Pythagoras', minutes: '45 bis 60',
     vorkenntnisse: 'Satz des Pythagoras, Quadratwurzeln, Koordinatensystem, Quader und Pyramide',
     lead: 'In fast jeder Figur versteckt sich ein rechtwinkliges Dreieck. Du lernst, es zu finden, und berechnest damit Diagonalen, Höhen, Abstände und sogar Strecken im Raum.',
-    einstieg: { html: '<p>Im Sportunterricht liegt eine Weichbodenmatte (2 m × 3 m) in der Halle. Ali läuft quer über die Matte von einer Ecke zur gegenüberliegenden Ecke. Und in der Turnhalle steht ein Geräteraum, ein großer Quader. Wie lang darf eine Stange höchstens sein, damit sie gerade noch hineinpasst?</p><p class="note">Wo steckt in diesen Situationen ein rechtwinkliges Dreieck? Welche Seite ist jeweils die Hypotenuse?</p><p>In diesem Modul lernst du, rechtwinklige Dreiecke in Rechtecken, Quadraten, gleichschenkligen Dreiecken, im Koordinatensystem und in Körpern zu entdecken. Dann hilft dir wieder der Satz des Pythagoras.</p>' },
+    einstieg: { video: { src: 'https://www.youtube-nocookie.com/embed/FECtVbC-mgk', title: 'Satz des Pythagoras', ch: 'Lehrerschmidt' }, html: '<p>Im Sportunterricht liegt eine Weichbodenmatte (2 m × 3 m) in der Halle. Ali läuft quer über die Matte von einer Ecke zur gegenüberliegenden Ecke. Und in der Turnhalle steht ein Geräteraum, ein großer Quader. Wie lang darf eine Stange höchstens sein, damit sie gerade noch hineinpasst?</p><p class="note">Wo steckt in diesen Situationen ein rechtwinkliges Dreieck? Welche Seite ist jeweils die Hypotenuse?</p><p>In diesem Modul lernst du, rechtwinklige Dreiecke in Rechtecken, Quadraten, gleichschenkligen Dreiecken, im Koordinatensystem und in Körpern zu entdecken. Dann hilft dir wieder der Satz des Pythagoras.</p>' },
     ziele: ['Ich berechne Diagonalen in Rechtecken und Quadraten.', 'Ich berechne Höhen in gleichschenkligen und gleichseitigen Dreiecken.', 'Ich berechne den Abstand zweier Punkte im Koordinatensystem.', 'Ich berechne die Raumdiagonale eines Quaders mit zwei rechtwinkligen Dreiecken.', 'Ich berechne die Höhe einer quadratischen Pyramide.'],
     fachwoerter: [['Diagonale', 'Verbindungsstrecke zweier Ecken, die nicht nebeneinander liegen.'], ['Flächendiagonale', 'Diagonale in einer Seitenfläche eines Körpers.'], ['Raumdiagonale', 'Strecke von einer Ecke eines Quaders durch das Innere zur gegenüberliegenden Ecke.'], ['Stützdreieck', 'Ein rechtwinkliges Dreieck, das du in eine Figur einzeichnest, um den Satz des Pythagoras zu nutzen.'], ['Seitenhöhe h_s', 'Höhe einer dreieckigen Seitenfläche einer Pyramide.']],
     diagnose: [
@@ -746,8 +746,19 @@ window.MODULE = MODULE;
   RENDER.einstieg = function () {
     var s = $('#sec-einstieg'); if (s.dataset.r) return; s.dataset.r = 1;
     var v = MOD.einstieg.video;
-    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video"><iframe src="' + v.src + '" title="' + esc(v.title) + '" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
+    s.innerHTML = '<h2 id="h-einstieg">Einstieg</h2>' + (v ? '<div class="video" style="position:relative;aspect-ratio:16/9;max-width:720px;margin:0 0 18px;border-radius:14px;overflow:hidden;background:var(--brand2,#1e3a8a)"><button type="button" class="vstart" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;font:inherit;text-align:center"><span aria-hidden="true" style="font-size:52px;line-height:1">&#9654;</span><b style="font-size:1.15em">Erklärvideo ansehen</b><span style="font-size:.9em">' + esc(v.title) + (v.ch ? ' · ' + esc(v.ch) : '') + '</span><span style="font-size:.8em;opacity:.85">Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.</span></button></div>' : '') +
       '<div class="story">' + MOD.einstieg.html + '</div>' + pager('einstieg');
+    if (v) {
+      var vb = s.querySelector('.vstart');
+      vb.addEventListener('click', function () {
+        var f = document.createElement('iframe');
+        f.src = v.src + (v.src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+        f.title = v.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+        vb.parentNode.replaceChild(f, vb);
+      });
+    }
     mark('einstieg');
   };
   RENDER.ziele = function () {
