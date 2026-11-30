@@ -5,7 +5,7 @@ mid = sys.argv[1]; port = sys.argv[2] if len(sys.argv) > 2 else '8775'; way = sy
 import os as _os
 JG = _os.environ.get('JG', '8')
 URL = f'http://localhost:{port}/mathe/klasse-{JG}/{mid}/'
-SHOT = '/tmp/claude-0/-home-claude/e3cb1aec-9a36-5edf-8129-346c7c0e3f39/scratchpad/shots8/'
+SHOT = _os.environ.get('SHOT_DIR', '/tmp/shots7/')
 import os; os.makedirs(SHOT, exist_ok=True)
 
 ANSWER_JS = '''(t)=>t.inputs.map(inp=>{
