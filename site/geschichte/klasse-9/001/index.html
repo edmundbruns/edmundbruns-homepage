@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#4a4458">
+<meta name="description" content="SOL Geschichte Jahrgang 9, Modul 001: Warum begann 1914 ein Weltkrieg?">
+<title>SOL Geschichte 9 | Modul 001 | Warum begann 1914 ein Weltkrieg?</title>
+<style>
+:root{--ink:#1d1b22;--paper:#fff;--cream:#ecebf1;--soft:#ecebf1;--bg:#f4f3f1;--green:#4a4458;--gold:#aa6d18;--gold-text:#8f5a12;--red:#9b352d;--blue:#1168c4;--line:#d9d6df;--ok:#1d6b4f;--okbg:#eaf4ef;--warn:#7a4b12;--warnbg:#fdf5e7;--bad:#9b352d;--badbg:#fbeeee;--shadow:0 14px 40px #1d1b2214;--radius:18px;--focus:#1168c4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+button,input,select,textarea{min-height:44px}
+button{cursor:pointer}
+a{color:var(--blue)}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px;border-radius:6px}
+header{background:linear-gradient(130deg,#1f1c26,#4a4458);color:#f7f6fa;padding:20px 16px 26px}
+.shell{max-width:1040px;margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:700;letter-spacing:.02em}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{background:#f7f6fa;color:#1f1c26;border:0;border-radius:12px;padding:9px 12px;font-weight:750;min-height:44px}
+.hero{margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end}
+@media(max-width:720px){.hero{grid-template-columns:1fr}}
+.eyebrow{font-weight:800;color:#e9c98f;text-transform:uppercase;letter-spacing:.09em;font-size:.8rem}
+.hero h1{font-size:clamp(1.7rem,4.4vw,2.9rem);line-height:1.08;margin:.3rem 0}
+.hero p{margin:.4rem 0;color:#eceaf2;max-width:66ch}
+.badge{background:#ffffff22;border:1px solid #ffffff55;border-radius:16px;padding:14px 16px;text-align:center;min-width:120px}
+.badge strong{display:block;font-size:1.9rem;line-height:1}
+.progress{position:sticky;top:0;z-index:20;background:#fffffff2;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.progress .shell{display:flex;align-items:center;gap:12px;padding:8px 16px}
+.track{flex:1;height:12px;background:var(--cream);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#4a4458,#a99bc4);transition:width .35s}
+.ptext{font-weight:750;font-size:.9rem;white-space:nowrap}
+.layout{max-width:1040px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static!important}}
+.side{position:sticky;top:64px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow)}
+.side nav{display:grid;gap:2px}
+.side a{display:block;padding:9px 10px;border-radius:10px;text-decoration:none;color:#2c2933;font-weight:650;font-size:.94rem}
+.side a:hover{background:var(--cream)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:18px;box-shadow:var(--shadow);min-width:0}
+@media(max-width:480px){.card{padding:16px 14px}}
+.card h2{margin:.1rem 0 .7rem;font-size:1.35rem;color:var(--green)}
+.card h3{margin:1.1rem 0 .4rem;font-size:1.08rem;color:#2c2933}
+.chronos{display:flex;gap:12px;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:14px;padding:12px 14px;margin:12px 0}
+.chronos .av{flex:0 0 46px}
+.chronos p{margin:.15rem 0}
+.chronos .who{font-weight:800;color:var(--gold-text)}
+.akte{border:2px dashed var(--gold);border-radius:14px;padding:14px;background:#fdf8ee;margin:12px 0}
+.akte .stamp{display:inline-block;border:2px solid var(--red);color:var(--red);font-weight:800;letter-spacing:.12em;padding:3px 9px;border-radius:6px;transform:rotate(-3deg);font-size:.78rem}
+.notice{background:var(--cream);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:12px 14px;margin:12px 0}
+.notice.warn{border-left-color:var(--gold);background:var(--warnbg)}
+.notice.privacy{border-left-color:var(--green);font-size:.94rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.field{display:grid;gap:5px;min-width:0}
+.field label,.legend{font-weight:750;color:#2c2933}
+input[type=text],input[type=email],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+textarea{min-height:96px;resize:vertical}
+.hint{font-size:.88rem;color:#6a5a4c}
+.btn{background:var(--green);color:#f7f6fa;border:0;border-radius:12px;padding:12px 16px;font-weight:750;margin:6px 6px 0 0}
+.btn.sec{background:#fff;color:var(--green);border:1px solid var(--green)}
+.btn.gold{background:var(--gold)}
+.btn.danger{background:#fff;color:var(--red);border:1px solid var(--red)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.fb{display:none;margin-top:11px;padding:12px;border-radius:12px;font-weight:680}
+.fb.show{display:block}
+.fb.ok{color:var(--ok);background:var(--okbg);border:1px solid #9ccbb0}
+.fb.hint{color:var(--warn);background:var(--warnbg);border:1px solid #e8c99a}
+.fb.bad{color:var(--bad);background:var(--badbg);border:1px solid #ddaaaa}
+.task{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;background:#fff;min-width:0}
+@media(max-width:480px){.task{padding:12px 10px}}
+.task .tag{display:inline-block;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:800;color:#6a5a4c;letter-spacing:.04em}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opts label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;cursor:pointer}
+.opts label:hover{background:var(--cream)}
+.opts input{margin-top:3px;min-height:auto;width:20px;height:20px;flex:0 0 auto}
+fieldset{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-weight:700;min-height:44px}
+.chip[aria-pressed=true]{border-color:var(--green);background:#f6e7da}
+.chip.ok{border-color:var(--ok);background:var(--okbg)}
+.chip.no{border-color:var(--bad);background:var(--badbg)}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
+.zones.z4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.zones.z3{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.task>label.legend{display:block;margin:8px 0 4px}
+.zone{border:2px dashed var(--line);border-radius:14px;padding:10px;background:#fff;min-height:104px;cursor:pointer}
+.zone.over{border-color:var(--gold);background:#fffaf0}
+.zone h4{margin:.1rem 0 .5rem;font-size:.98rem;color:var(--green)}
+.zone .drop{display:flex;flex-wrap:wrap;gap:6px;min-height:44px}
+.piece{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;font-weight:650;min-height:44px;display:inline-flex;align-items:center;gap:6px;text-align:left;max-width:100%;color:var(--ink)}
+.piece[aria-pressed=true]{border-color:var(--gold);background:#fffaf0;box-shadow:0 0 0 3px #aa6d1833}
+.piece.ok{border-color:var(--ok);background:var(--okbg)}
+.piece.no{border-color:var(--bad);background:var(--badbg)}
+.piece.ok::after,.chip.ok::after{content:' \2713';font-weight:900;color:var(--ok)}
+.piece.no::after,.chip.no::after{content:' \2717';font-weight:900;color:var(--bad)}
+.order{display:grid;gap:8px;margin:10px 0}
+.orow{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff}
+.orow .nr{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--green)}
+.orow span.t{flex:1;font-weight:650;min-width:0}
+.orow button{width:44px;min-height:44px;border:1px solid var(--line);background:var(--cream);border-radius:10px;font-size:1.1rem;font-weight:800;flex:0 0 auto}
+.orow.ok{border-color:var(--ok);background:var(--okbg)}
+@media(max-width:520px){.orow{flex-wrap:wrap}.orow span.t{flex:1 1 calc(100% - 44px)}.orow button:first-of-type{margin-left:auto}}
+.svgwrap{border:1px solid var(--line);border-radius:14px;background:#fff;padding:8px;margin-top:10px;overflow:hidden}
+svg.pic{width:100%;height:auto;display:block;touch-action:manipulation}
+.hot{cursor:pointer;transition:filter .15s}
+.svgwrap .hot:hover{filter:drop-shadow(0 0 5px #aa6d18aa)}
+.hot.found{filter:drop-shadow(0 0 6px #17633b)}
+.hot:focus-visible{outline:4px solid var(--focus)}
+.legendlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.legendlist span{font-size:.86rem;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--cream)}
+details.gloss{border:1px solid var(--line);border-radius:12px;background:#fff;margin:8px 0}
+details.gloss>summary{cursor:pointer;padding:11px 13px;font-weight:750;color:var(--green);list-style:none;display:flex;gap:9px;align-items:center;min-height:44px}
+details.gloss>summary::-webkit-details-marker{display:none}
+details.gloss>summary::before{content:'+';font-weight:900;color:var(--gold-text);width:1.1em;text-align:center}
+details.gloss[open]>summary::before{content:'\2212'}
+details.gloss .body{padding:0 13px 13px;color:#45362a}
+.scale{display:flex;gap:8px;flex-wrap:wrap}
+.scale label{flex:1 1 120px;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:#fff;cursor:pointer;font-weight:700}
+.scale input{margin-right:6px;min-height:auto}
+.result{display:none;margin-top:14px}
+.result.show{display:block}
+.score{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ring{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--green) var(--p,0%),var(--cream) 0);display:grid;place-items:center;font-weight:900;font-size:1.2rem;color:var(--green)}
+.ring i{background:var(--paper);width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.lamp{width:18px;height:18px;border-radius:50%;display:inline-block;background:#bbb;margin-right:8px;border:1px solid #0002;vertical-align:middle}
+.lamp.g{background:#2f8f5b}.lamp.y{background:#d8a325}.lamp.r{background:#b6483f}
+.pay{background:#2e2118;color:#ecebf1;border-radius:12px;padding:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.abz{border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;color:#8c8178;background:#fff;font-size:.9rem}
+.abz.on{border-color:var(--gold);color:var(--gold-text);background:#fffaf0}
+blockquote.q{margin:10px 0;padding:10px 14px;border-left:4px solid var(--green);background:#fff;border-radius:0 10px 10px 0}
+blockquote.q p{margin:.35rem 0}
+.orig{font-size:.9rem;color:#6a5a4c;font-style:italic}
+.cloze{line-height:2.4}
+.cloze select{width:auto;max-width:100%;display:inline-block;margin:2px 3px;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:700;min-height:44px}
+.cloze select.ok{border-color:var(--ok);background:var(--okbg)}
+.cloze select.no{border-color:var(--bad);background:var(--badbg)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--cream);font-weight:800}
+.tbl td.n,.tbl th.n{text-align:right;white-space:nowrap}
+.tblwrap{overflow-x:auto;max-width:100%}
+.wort{font-size:.9rem;color:#45362a}
+.merk{background:#fff8ea;border:2px solid #e2c48d;border-radius:14px;padding:12px 14px;margin:12px 0}
+.merk b.k{display:block;color:var(--gold-text);text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;margin-bottom:2px}
+.fund{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:start;margin:10px 0}
+@media(max-width:640px){.fund{grid-template-columns:minmax(0,1fr)}}
+.facts{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.facts li{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff}
+.facts li b{color:var(--green)}
+.wq{display:inline-block;background:var(--green);color:#fff;border-radius:8px;padding:0 7px;font-weight:800;margin-right:4px}
+footer{max-width:1040px;margin:10px auto 40px;padding:0 16px;color:#6a5a4c;font-size:.9rem}
+body.easy{font-size:19px}
+body.easy .card{padding:22px}
+body.easy p,body.easy li{line-height:1.75;max-width:62ch}
+body:not(.lw-weiter) [data-lw="weiter"]{display:none}
+body.lw-sicher [data-lw="standard"]{display:none}
+body:not(.lw-sicher) [data-lw="sicher"]{display:none}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{header,.progress,.side,.tools,.no-print,.btn{display:none!important}.layout{display:block}.card{box-shadow:none;break-inside:avoid}.result{display:block!important}body{background:#fff;font-size:11pt}}
+</style>
+<script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
+window.ebSend=async function(url,payload){var r,t="",j=null;
+ try{r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});t=await r.text();}
+ catch(e){return{ok:false,msg:"Keine Verbindung zum Auswertungssystem. Prüfe das Internet und versuche es noch einmal."};}
+ try{j=JSON.parse(t);}catch(e){}
+ if(j&&(j.ok===true||/^(ok|gespeichert|success)$/i.test(String(j.status||""))))return{ok:true,data:j};
+ return{ok:false,msg:(j&&(j.error||j.message))?String(j.error||j.message):"Das Auswertungssystem hat die Abgabe nicht bestätigt."};};
+</script>
+</head>
+<body class="lw-standard">
+<header>
+ <div class="shell">
+  <div class="topline">
+   <div>SOL Geschichte 9 · Oberschule Niedersachsen</div>
+   <div class="tools" aria-label="Lesehilfen">
+    <button type="button" id="easyBtn" aria-pressed="false">Leichter lesen</button>
+    <button type="button" id="speakBtn">Vorlesen</button>
+    <button type="button" id="stopBtn">Stopp</button>
+   </div>
+  </div>
+  <div class="hero">
+   <div>
+    <div class="eyebrow">Erster Weltkrieg und Weimarer Republik · Modul 001</div>
+    <h1>Warum begann 1914 ein Weltkrieg?</h1>
+    <p>Im Sommer 1914 fielen in Sarajevo zwei Schüsse. Fünf Wochen später standen die großen Mächte Europas im Krieg. In diesem Modul untersuchst du, wie es dazu kam: Was war nur der Anlass, und was waren die tieferen Ursachen?</p>
+   </div>
+   <div class="badge"><span>Modul</span><strong>001</strong><span>45 bis 60 Minuten</span></div>
+  </div>
+ </div>
+</header>
+<div class="progress"><div class="shell"><div class="track" role="progressbar" aria-label="Lernfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar"><div class="bar" id="pfill"></div></div><div class="ptext" id="ptext">0 von 12 Schritten</div></div></div>
+<div class="layout">
+<aside class="side no-print"><nav aria-label="Modulabschnitte">
+ <a href="#start">Start</a>
+ <a href="#mission">Die Mission</a>
+ <a href="#diagnose">Was glaubst du?</a>
+ <a href="#ursachen">Tiefere Ursachen</a>
+ <a href="#karte">Die Bündnisse</a>
+ <a href="#julikrise">Die Julikrise</a>
+ <a href="#sichten">Wer sah was?</a>
+ <a href="#quelle">Die Quelle</a>
+ <a href="#glossar">Fachwörter</a>
+ <a href="#lerncheck">Lerncheck</a>
+ <a href="#abschluss">Abschlussmission</a>
+ <a href="#ergebnis">Ergebnis</a>
+</nav></aside>
+<main id="content">
+
+<section class="card" id="start">
+<h2>Bevor du beginnst</h2>
+<div class="grid2">
+ <div class="field"><label for="name">Name oder Lerncode</label><input type="text" id="name" autocomplete="name" maxlength="80" required><span class="hint">Wenn du deinen Namen nicht eingeben möchtest, nutze deinen Lerncode.</span></div>
+ <div class="field"><label for="klasse">Klasse</label><input type="text" id="klasse" maxlength="30" required placeholder="zum Beispiel 9a"><span class="hint">Möglich sind zum Beispiel 9a, Klasse 9a, R9a oder nur 9.</span></div>
+ <div class="field"><label for="email">E-Mail-Adresse</label><input type="email" id="email" autocomplete="email" maxlength="120" required><span class="hint">An diese Adresse kann deine Rückmeldung gehen.</span></div>
+ <fieldset class="field" style="border:0;padding:0;margin:0;grid-column:1/-1"><legend class="legend">Mein Lernweg</legend>
+  <div class="chips" role="radiogroup" aria-label="Lernweg wählen">
+   <button type="button" class="chip" data-lwbtn="sicher" aria-pressed="false">Sicher werden</button>
+   <button type="button" class="chip" data-lwbtn="standard" aria-pressed="true">Standard</button>
+   <button type="button" class="chip" data-lwbtn="weiter" aria-pressed="false">Weiterdenken</button>
+  </div>
+  <p class="hint" id="lwInfo">Standard: ausgewogene Mischung aus Erklärung und eigener Arbeit.</p>
+ </fieldset>
+</div>
+<h3>Das lernst du in diesem Modul</h3>
+<ul><li>Du unterscheidest Anlass und Ursachen des Ersten Weltkriegs.</li><li>Du lernst die Bündnisse von 1914 auf einer Karte kennen.</li><li>Du ordnest die Ereignisse der Julikrise.</li><li>Du vergleichst die Sichtweisen der Regierungen.</li><li>Du untersuchst den Aufruf des Kaisers vom August 1914 als Quelle.</li></ul>
+<div class="notice privacy"><strong>Datenschutz:</strong> Deine Eingaben werden nur auf diesem Gerät gespeichert, damit du später weiterarbeiten kannst. Erst wenn du am Ende auf „Ergebnis an die Lehrkraft senden“ tippst, werden die angezeigten Angaben übertragen. Es gibt keine Werbung, kein Tracking und keine Weitergabe an Dritte. Mit „Gespeicherten Stand löschen“ entfernst du alles wieder von diesem Gerät.</div>
+<button class="btn" type="button" id="startBtn">Ermittlung starten</button>
+<button class="btn danger" type="button" id="clearBtn">Gespeicherten Stand löschen</button>
+<div class="fb" id="startFb" role="status" aria-live="polite"></div>
+</section>
+
+<section class="card" id="mission">
+<h2>Der Auftrag</h2>
+<div class="akte">
+ <span class="stamp">Modul 001</span>
+ <p><strong>Ausgangspunkt:</strong> In einem Video im Netz heißt es: <em>„Zwei Schüsse in Sarajevo haben den Ersten Weltkrieg ausgelöst. Mehr muss man darüber nicht wissen.“</em></p>
+ <p><strong>Dein Auftrag:</strong> Prüfe diese Aussage. Untersuche die Spannungen in Europa, die Bündnisse, die Julikrise und eine Quelle aus dem August 1914. Am Ende formulierst du ein eigenes, begründetes Urteil.</p>
+</div>
+<p><strong>Zum Einstieg:</strong> Anfang August 1914 hingen in allen Städten und Dörfern Plakate mit dem Befehl zur Mobilmachung. Auch aus dem Emsland und aus Ostfriesland zogen junge Männer in den Krieg. Viele glaubten, sie seien Weihnachten wieder zu Hause. Der Krieg dauerte über vier Jahre. Schätzungen zufolge starben etwa 17 Millionen Menschen, Soldaten und Zivilisten. In vielen Orten erinnern bis heute Denkmäler mit langen Namenslisten an die Toten.</p>
+<div class="chronos"><div class="av"><svg width="46" height="46" aria-hidden="true" focusable="false" viewBox="0 0 46 46"><circle cx="23" cy="23" r="22" fill="#f4ebe3" stroke="#aa6d18" stroke-width="2"/><path d="M8 41c2-9 8-13 15-13s13 4 15 13" fill="#4a4458"/><circle cx="23" cy="18" r="8" fill="#f1d3b5" stroke="#5b2c0f" stroke-width="1.5"/><path d="M15 15c2-7 14-7 16 0" fill="#e9e1d6" stroke="#5b2c0f" stroke-width="1.2"/><circle cx="20" cy="18.5" r="2.6" fill="none" stroke="#2a1c12" stroke-width="1.3"/><circle cx="26" cy="18.5" r="2.6" fill="none" stroke="#2a1c12" stroke-width="1.3"/><path d="M22.6 18.5h0.8M20 23q3 2 6 0" stroke="#2a1c12" stroke-width="1.2" fill="none"/><path d="M31 30h6l-2.4 4 2.4 4h-6l2.4-4z" fill="#e9c98f" stroke="#aa6d18" stroke-width="1.2"/></svg></div><div><p class="who">Chronos, Hüter der Zeit</p><p>Hinter jeder Zahl in diesem Modul stehen Menschen und Familien. Wir fragen heute nicht nach Schuldigen, um zu urteilen, wer gut und wer böse war. Wir wollen verstehen, wie es so weit kommen konnte.</p></div></div>
+<p><strong>Leitfrage:</strong> Warum begann 1914 ein Weltkrieg?</p>
+</section>
+
+<section class="card" id="diagnose">
+<h2>Was glaubst du?</h2>
+<p>Drei kurze Fragen zum Einstieg. Sie werden nicht benotet und helfen dir nur bei der Einschätzung.</p><div class="task"><span class="tag">Vermutung</span><fieldset style="border:0;padding:0;margin:0"><legend class="legend">D1. Wer wurde am 28. Juni 1914 in Sarajevo ermordet?</legend><div class="opts"><label><input type="radio" name="d1" value="a"><span>Der österreichische Thronfolger Franz Ferdinand und seine Frau Sophie</span></label><label><input type="radio" name="d1" value="b"><span>Der deutsche Kaiser Wilhelm II.</span></label><label><input type="radio" name="d1" value="c"><span>Der russische Zar</span></label></div></fieldset></div><div class="task"><span class="tag">Richtig oder falsch</span><fieldset style="border:0;padding:0;margin:0"><legend class="legend">D2. Im August 1914 waren alle Menschen in Deutschland vom Krieg begeistert.</legend><div class="opts"><label><input type="radio" name="d2" value="r"><span>Das stimmt</span></label><label><input type="radio" name="d2" value="f"><span>Das stimmt nicht</span></label></div></fieldset></div><div class="task"><span class="tag">Schätzfrage</span><fieldset style="border:0;padding:0;margin:0"><legend class="legend">D3. Wie viele Menschen starben im Ersten Weltkrieg ungefähr, Soldaten und Zivilisten zusammen?</legend><div class="opts"><label><input type="radio" name="d3" value="a"><span>Etwa 1 Million</span></label><label><input type="radio" name="d3" value="b"><span>Etwa 17 Millionen</span></label><label><input type="radio" name="d3" value="c"><span>Etwa 100 Millionen</span></label></div></fieldset></div><button class="btn" type="button" id="dCheck">Einschätzung auswerten</button><div class="fb" id="dFb" role="status" aria-live="polite"></div>
+</section>
+
+<section class="card" id="ursachen">
+<h2>Ein Pulverfass: Europa vor 1914</h2>
+<p>Um 1900 waren die europäischen <strong>Großmächte</strong> reich und mächtig. Sie misstrauten sich aber gegenseitig. Historikerinnen und Historiker nennen vier große Spannungen, die Europa wie ein Pulverfass machten. Ein Funke konnte genügen.</p><ul><li><strong>Imperialismus:</strong> Die Großmächte wollten Kolonien und Einfluss in der Welt.</li><li><strong>Nationalismus:</strong> Viele hielten die eigene Nation für wertvoller als andere. Völker ohne eigenen Staat wollten einen eigenen Staat.</li><li><strong>Wettrüsten:</strong> Armeen und Flotten wurden immer größer.</li><li><strong>Bündnisse:</strong> Zwei Lager standen sich gegenüber. Ein Streit zwischen zwei Staaten konnte alle hineinziehen.</li></ul><div class="task"><span class="tag">Zuordnen</span><p><strong>Auftrag:</strong> Ordne jede Karte der passenden Spannung zu.</p><p class="hint">Tippe eine Karte an und danach das passende Feld. Mit der Maus kannst du die Karten auch ziehen. Eine falsch abgelegte Karte kannst du wieder antippen und neu ablegen.</p><div class="chips" id="ursachenPieces" aria-label="Karten zum Zuordnen"></div><div class="zones z4"><div class="zone" data-task="ursachen" data-zone="imp" tabindex="0" role="button" aria-label="Ablegen bei Imperialismus"><h4>Imperialismus</h4><div class="drop"></div></div><div class="zone" data-task="ursachen" data-zone="nat" tabindex="0" role="button" aria-label="Ablegen bei Nationalismus"><h4>Nationalismus</h4><div class="drop"></div></div><div class="zone" data-task="ursachen" data-zone="ruest" tabindex="0" role="button" aria-label="Ablegen bei Wettrüsten"><h4>Wettrüsten</h4><div class="drop"></div></div><div class="zone" data-task="ursachen" data-zone="bund" tabindex="0" role="button" aria-label="Ablegen bei Bündnisse"><h4>Bündnisse</h4><div class="drop"></div></div></div><button class="btn" type="button" id="ursachenCheck">Zuordnung prüfen</button><button class="btn sec" type="button" id="ursachenReset">Zurücksetzen</button><div class="fb" id="ursachenFb" role="status" aria-live="polite"></div><div class="notice" data-lw="sicher"><strong>Hilfe:</strong> Kolonien und Weltmacht: Imperialismus. Das eigene Volk: Nationalismus. Flotte und Armee: Wettrüsten. Versprechen zwischen Staaten: Bündnisse.</div></div>
+</section>
+
+<section class="card" id="karte">
+<h2>Zwei Lager in Europa</h2>
+<p>1914 standen sich in Europa zwei Lager gegenüber. Das Deutsche Reich und Österreich-Ungarn bildeten die <strong>Mittelmächte</strong>. Auf der anderen Seite stand die <strong>Entente</strong> aus Frankreich, Russland und Großbritannien. Italien war mit den Mittelmächten im Dreibund verbunden, blieb 1914 aber neutral. 1915 trat es auf der Seite der Entente in den Krieg ein. Russland sah sich als Schutzmacht Serbiens.</p><div class="svgwrap"><svg class="pic" viewBox="100 22 500 400" role="img" aria-label="Schematische Karte der europäischen Großmächte 1914. Mittelmächte: Deutsches Reich und Österreich-Ungarn. Entente: Frankreich, Russland und Großbritannien. Dazu Belgien, Serbien und Italien. Sarajevo liegt im Süden Österreich-Ungarns."><rect x="100" y="22" width="500" height="400" fill="#eef3f7"/><g id="lGB" class="hot" data-task="karte" tabindex="0" role="button" aria-label="Großbritannien"><path d="M120 52 L178 44 L200 92 L210 150 L186 182 L132 178 L142 130 L118 96 Z" fill="#d9b77a" stroke="#4a4458" stroke-width="2"/><text x="162" y="106" text-anchor="middle" font-size="21" font-weight="700" fill="#1d1b22">Groß-</text><text x="162" y="130" text-anchor="middle" font-size="21" font-weight="700" fill="#1d1b22">britannien</text></g><g id="lFR" class="hot" data-task="karte" tabindex="0" role="button" aria-label="Frankreich"><path d="M168 214 L240 200 L282 214 L296 296 L262 350 L182 346 L160 292 L138 246 Z" fill="#d9b77a" stroke="#4a4458" stroke-width="2"/><text x="222" y="282" text-anchor="middle" font-size="21" font-weight="700" fill="#1d1b22">Frankreich</text></g><g id="lBE" class="hot" data-task="karte" tabindex="0" role="button" aria-label="Belgien"><path d="M232 172 L276 166 L290 196 L262 202 L236 198 Z" fill="#d7d4cc" stroke="#4a4458" stroke-width="2"/><text x="252" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1b22">Belgien</text></g><g id="lDE" class="hot" data-task="karte" tabindex="0" role="button" aria-label="Deutsches Reich"><path d="M296 150 L336 116 L394 112 L404 150 L398 218 L352 232 L306 228 L292 196 Z" fill="#8a7fa3" stroke="#4a4458" stroke-width="2"/><text x="348" y="166" text-anchor="middle" font-size="21" font-weight="700" fill="#1d1b22">Deutsches</text><text x="348" y="192" text-anchor="middle" font-size="21" font-weight="700" fill="#1d1b22">Reich</text></g><g id="lOU" class="hot" data-task="karte" tabindex="0" role="button" aria-label="Österreich-Ungarn"><path d="M356 240 L404 226 L474 234 L494 268 L460 300 L404 302 L360 284 Z" fill="#8a7fa3" stroke="#4a4458" stroke-width="2"/><text x="424" y="258" text-anchor="middle" font-size="21" font-weight="700" fill="#1d1b22">Österreich-</text><text x="424" y="282" text-anchor="middle" font-size="21" font-weight="700" fill="#1d1b22">Ungarn</text></g><g id="lSE" class="hot" data-task="karte" tabindex="0" role="button" aria-label="Serbien"><path d="M466 304 L500 300 L512 340 L480 352 Z" fill="#d7d4cc" stroke="#4a4458" stroke-width="2"/><text x="492" y="374" text-anchor="middle" font-size="18" font-weight="700" fill="#1d1b22">Serbien</text></g><g id="lIT" class="hot" data-task="karte" tabindex="0" role="button" aria-label="Italien"><path d="M298 296 L350 290 L362 314 L348 332 L384 372 L398 402 L378 408 L336 364 L310 334 Z" fill="#c9c2d8" stroke="#4a4458" stroke-width="2"/><text x="300" y="380" text-anchor="middle" font-size="18" font-weight="700" fill="#1d1b22">Italien</text></g><g id="lRU" class="hot" data-task="karte" tabindex="0" role="button" aria-label="Russland"><path d="M414 40 L590 30 L590 292 L516 262 L496 228 L410 214 L408 150 L400 108 Z" fill="#d9b77a" stroke="#4a4458" stroke-width="2"/><text x="512" y="140" text-anchor="middle" font-size="21" font-weight="700" fill="#1d1b22">Russland</text></g><circle cx="452" cy="292" r="6" fill="#9b352d" stroke="#fff" stroke-width="2"/><text x="444" y="328" text-anchor="end" font-size="18" font-weight="800" fill="#9b352d">Sarajevo</text><text x="108" y="414" font-size="16" fill="#4a4458">Schematisch, ohne genaue Grenzen</text></svg></div><div class="legendlist" aria-hidden="true"><span style="background:#8a7fa3;color:#fff">Mittelmächte</span><span style="background:#d9b77a">Entente</span><span style="background:#c9c2d8">Italien: im Dreibund, 1914 neutral</span><span style="background:#d7d4cc">neutral oder kleinere Staaten</span></div><div class="task"><span class="tag">Kartenarbeit</span><h3>Suchauftrag auf der Karte</h3><p id="karteTask">Tippe im Bild auf den gesuchten Ort.</p><div class="chips" id="karteAlt" aria-label="Auswahl, gleichwertig zum Antippen im Bild"></div><button class="btn sec" type="button" id="karteReset">Aufgabe zurücksetzen</button><div class="fb" id="karteFb" role="status" aria-live="polite"></div></div>
+</section>
+
+<section class="card" id="julikrise">
+<h2>Fünf Wochen bis zum Krieg: die Julikrise</h2>
+<p>Am 28. Juni 1914 besuchten der österreichische Thronfolger <strong>Franz Ferdinand</strong> und seine Frau <strong>Sophie</strong> die Stadt Sarajevo in Bosnien. Bosnien gehörte damals zu Österreich-Ungarn. Der 19-jährige bosnische Serbe Gavrilo Princip erschoss beide. In den folgenden Wochen, der <strong>Julikrise</strong>, trafen Regierungen in Wien, Berlin, St. Petersburg, Paris und London wichtige Entscheidungen.</p><div class="task"><span class="tag">Auswahl mit Erklärung</span><fieldset style="border:0;padding:0;margin:0"><legend class="legend">J1. Anfang Juli 1914 versprach die deutsche Regierung Österreich-Ungarn ihre volle Unterstützung, ganz gleich, wie es gegen Serbien vorgehen würde. Man nennt das den „Blankoscheck“. Was bedeutete das?</legend><div class="opts"><label><input type="radio" name="blanko" value="a"><span>Das Deutsche Reich schickte Österreich-Ungarn Geld für den Krieg.</span></label><label><input type="radio" name="blanko" value="b"><span>Österreich-Ungarn konnte hart gegen Serbien vorgehen und sich darauf verlassen, dass das Deutsche Reich auch gegen Russland an seiner Seite steht.</span></label><label><input type="radio" name="blanko" value="c"><span>Das Deutsche Reich verlangte von Österreich-Ungarn, Frieden mit Serbien zu schließen.</span></label></div></fieldset><button class="btn" type="button" id="blankoCheck">Prüfen</button><div class="fb" id="blankoFb" role="status" aria-live="polite"></div></div><div class="task"><span class="tag">Zeitleiste</span><p><strong>Auftrag:</strong> Bringe die Ereignisse der Julikrise in die richtige Reihenfolge. Das früheste Ereignis steht oben.</p><div class="order" id="julikriseList" aria-label="Liste zum Ordnen"></div><button class="btn" type="button" id="julikriseCheck">Reihenfolge prüfen</button><button class="btn sec" type="button" id="julikriseReset">Neu mischen</button><div class="fb" id="julikriseFb" role="status" aria-live="polite"></div></div><div class="merk"><b class="k">Merke</b>Das Attentat von Sarajevo war der <strong>Anlass</strong> des Krieges, also der Auslöser. Die <strong>Ursachen</strong> lagen tiefer: Imperialismus, Nationalismus, Wettrüsten und Bündnisse. Dazu kamen die Entscheidungen der Regierungen in der Julikrise.</div>
+</section>
+
+<section class="card" id="sichten">
+<h2>Perspektivwechsel: Wie sahen die Regierungen die Lage?</h2>
+<p>Jede Regierung glaubte im Juli 1914, im Recht zu sein. Die folgenden Sätze sind keine Originalzitate. Sie fassen die Haltungen vereinfacht zusammen, so wie sie die Forschung heute beschreibt. Sie sind also eine <strong>Darstellung</strong>.</p><div class="task"><span class="tag">Perspektivwechsel</span><p><strong>Auftrag:</strong> Ordne jede Aussage der Regierung zu, deren Sicht sie wiedergibt.</p><p class="hint">Tippe eine Karte an und danach das passende Feld. Mit der Maus kannst du die Karten auch ziehen. Eine falsch abgelegte Karte kannst du wieder antippen und neu ablegen.</p><div class="chips" id="sichtenPieces" aria-label="Karten zum Zuordnen"></div><div class="zones z4"><div class="zone" data-task="sichten" data-zone="oe" tabindex="0" role="button" aria-label="Ablegen bei Regierung Österreich-Ungarns"><h4>Regierung Österreich-Ungarns</h4><div class="drop"></div></div><div class="zone" data-task="sichten" data-zone="ru" tabindex="0" role="button" aria-label="Ablegen bei Regierung Russlands"><h4>Regierung Russlands</h4><div class="drop"></div></div><div class="zone" data-task="sichten" data-zone="de" tabindex="0" role="button" aria-label="Ablegen bei Regierung des Deutschen Reichs"><h4>Regierung des Deutschen Reichs</h4><div class="drop"></div></div><div class="zone" data-task="sichten" data-zone="gb" tabindex="0" role="button" aria-label="Ablegen bei Regierung Großbritanniens"><h4>Regierung Großbritanniens</h4><div class="drop"></div></div></div><button class="btn" type="button" id="sichtenCheck">Zuordnung prüfen</button><button class="btn sec" type="button" id="sichtenReset">Zurücksetzen</button><div class="fb" id="sichtenFb" role="status" aria-live="polite"></div><div class="notice" data-lw="sicher"><strong>Hilfe:</strong> Österreich-Ungarn hatte seinen Thronfolger verloren. Russland unterstützte Serbien. Das Deutsche Reich war mit Österreich-Ungarn verbündet. Großbritannien hatte die Neutralität Belgiens garantiert.</div></div>
+</section>
+
+<section class="card" id="quelle">
+<h2>Die Quelle: Der Kaiser ruft zum Krieg</h2>
+<p>Eine <strong>Quelle</strong> stammt aus der Zeit, um die es geht. Eine <strong>Darstellung</strong> ist später entstanden, zum Beispiel ein Schulbuch oder dieses Modul. Bei jeder Quelle fragst du: Wer spricht? Wann? Zu wem? Mit welcher Absicht?</p><div class="akte">
+ <span class="stamp">Quelle</span>
+ <p><strong>Kaiser Wilhelm II.: Aufruf „An das deutsche Volk“, 6. August 1914.</strong> Der Aufruf wurde in Zeitungen und auf Flugblättern im ganzen Reich verbreitet. 1918 sprach der Kaiser ihn für eine Tonaufnahme noch einmal ein. Auszug nach dieser Tonaufnahme:</p>
+ <blockquote class="q">
+  <p>„Seit der Reichsgründung ist es durch 43 Jahre mein und meiner Vorfahren heißes Bemühen gewesen, der Welt den Frieden zu erhalten und im Frieden unsere kraftvolle Entwicklung zu fördern. Aber die Gegner neiden uns den Erfolg unserer Arbeit. […] Nun aber will man uns demütigen. Man verlangt, daß wir mit verschränkten Armen zusehen, wie unsere Feinde sich zu tückischem Überfall rüsten. Man will nicht dulden, daß wir in entschlossener Treue zu unserem Bundesgenossen stehen […]. Es muß denn das Schwert nun entscheiden. Mitten im Frieden überfällt uns der Feind. Darum auf zu den Waffen! […] Vorwärts mit Gott, der mit uns sein wird, wie er mit den Vätern war!“</p>
+ </blockquote>
+ <p class="hint">Wörtlich zitiert, Auslassungen sind mit […] markiert. Worterklärungen: „neiden“ heißt „missgönnen“. „Bundesgenosse“ meint den Verbündeten Österreich-Ungarn. „Tückisch“ heißt „hinterhältig“.</p>
+</div><div class="notice" data-lw="sicher"><strong>Hilfe zur Quellenarbeit:</strong> Wer? Kaiser Wilhelm II. · Wann? 6. August 1914, wenige Tage nach den Kriegserklärungen. · Für wen? Für alle Menschen im Deutschen Reich. · Warum? Er will sie für den Krieg gewinnen.</div><div class="task"><span class="tag">Quellenarbeit</span><fieldset style="border:0;padding:0;margin:0"><legend class="legend">Q1. Was behauptet der Kaiser in seinem Aufruf? Wähle alle zutreffenden Aussagen aus.</legend><div class="opts"><label><input type="checkbox" name="s1" value="frieden"><span>Deutschland habe sich jahrzehntelang um Frieden bemüht.</span></label><label><input type="checkbox" name="s1" value="ueberfall"><span>Die Feinde hätten Deutschland mitten im Frieden überfallen.</span></label><label><input type="checkbox" name="s1" value="treue"><span>Deutschland müsse treu zu seinem Verbündeten stehen.</span></label><label><input type="checkbox" name="s1" value="erklaert"><span>Deutschland habe Russland und Frankreich selbst den Krieg erklärt.</span></label><label><input type="checkbox" name="s1" value="belgien"><span>Deutsche Truppen seien in das neutrale Belgien einmarschiert.</span></label></div></fieldset><button class="btn" type="button" id="s1Check">Prüfen</button><button class="btn sec" type="button" id="s1Reset">Zurücksetzen</button><div class="fb" id="s1Fb" role="status" aria-live="polite"></div></div><div class="task"><span class="tag">Quellenkritik</span><fieldset style="border:0;padding:0;margin:0"><legend class="legend">Q2. Wie ordnest du diese Quelle ein?</legend><div class="opts"><label><input type="radio" name="s2" value="a"><span>Sie ist ein sachlicher Bericht, der genau zeigt, wie der Krieg begann.</span></label><label><input type="radio" name="s2" value="b"><span>Sie ist ein Aufruf mit klarer Absicht: Die Menschen sollen glauben, dass Deutschland sich nur verteidigt, und deshalb geschlossen in den Krieg ziehen.</span></label><label><input type="radio" name="s2" value="c"><span>Sie ist eine Darstellung, die eine Historikerin heute geschrieben hat.</span></label></div></fieldset><button class="btn" type="button" id="s2Check">Prüfen</button><div class="fb" id="s2Fb" role="status" aria-live="polite"></div></div><div class="task"><span class="tag">Quelle oder Darstellung?</span><p><strong>Auftrag:</strong> Ist das eine Quelle oder eine Darstellung?</p><p class="hint">Tippe eine Karte an und danach das passende Feld. Mit der Maus kannst du die Karten auch ziehen. Eine falsch abgelegte Karte kannst du wieder antippen und neu ablegen.</p><div class="chips" id="qdPieces" aria-label="Karten zum Zuordnen"></div><div class="zones z2"><div class="zone" data-task="qd" data-zone="q" tabindex="0" role="button" aria-label="Ablegen bei Quelle (aus der Zeit selbst)"><h4>Quelle (aus der Zeit selbst)</h4><div class="drop"></div></div><div class="zone" data-task="qd" data-zone="d" tabindex="0" role="button" aria-label="Ablegen bei Darstellung (später entstanden)"><h4>Darstellung (später entstanden)</h4><div class="drop"></div></div></div><button class="btn" type="button" id="qdCheck">Zuordnung prüfen</button><button class="btn sec" type="button" id="qdReset">Zurücksetzen</button><div class="fb" id="qdFb" role="status" aria-live="polite"></div></div><div class="notice warn" data-lw="weiter"><strong>Eine Streitfrage der Forschung:</strong> Wer trug die Verantwortung für den Krieg? Der Hamburger Historiker <strong>Fritz Fischer</strong> vertrat 1961 in seinem Buch „Griff nach der Weltmacht“ die These, die deutsche Führung habe die Hauptverantwortung getragen. Der australische Historiker <strong>Christopher Clark</strong> beschrieb 2012 in „Die Schlafwandler“, wie die Regierungen vieler Staaten Schritt für Schritt in den Krieg hineingingen. Er sieht die Verantwortung bei mehreren Staaten. Beide Bücher sind Darstellungen. Die Diskussion geht bis heute weiter.</div><div class="task" data-lw="weiter"><span class="tag">Weiterdenken · Kontroverse</span><label class="legend" for="kontro">Weiterdenken: Fischer sieht die Hauptverantwortung beim Deutschen Reich, Clark bei mehreren Staaten. Welche Sicht überzeugt dich mehr? Begründe mit mindestens einem Ereignis aus der Julikrise.</label><textarea id="kontro" placeholder="Mich überzeugt eher ..., weil ..."></textarea><p class="hint">Offene Antworten werden zusätzlich von der Lehrkraft gelesen.</p><button class="btn" type="button" id="kontroCheck">Antwort prüfen</button><div class="fb" id="kontroFb" role="status" aria-live="polite"></div></div>
+</section>
+
+<section class="card" id="glossar">
+<h2>Fachwörter</h2>
+<details class="gloss"><summary>Anlass und Ursache</summary><div class="body">Der Anlass ist der Auslöser eines Ereignisses, zum Beispiel das Attentat von Sarajevo. Ursachen sind die tieferen Gründe, die sich oft über Jahre aufgebaut haben.</div></details><details class="gloss"><summary>Imperialismus</summary><div class="body">Das Streben von Staaten, ihre Macht über andere Länder und Gebiete auszudehnen, zum Beispiel durch Kolonien.</div></details><details class="gloss"><summary>Nationalismus</summary><div class="body">Eine Haltung, die die eigene Nation über andere stellt. Auch der Wunsch eines Volkes nach einem eigenen Staat wird so bezeichnet.</div></details><details class="gloss"><summary>Wettrüsten</summary><div class="body">Staaten rüsten auf, weil sie Angst vor der Rüstung der anderen haben. Dadurch rüsten die anderen wieder weiter auf.</div></details><details class="gloss"><summary>Mittelmächte und Entente</summary><div class="body">Die beiden Lager im Ersten Weltkrieg. Mittelmächte: Deutsches Reich und Österreich-Ungarn, später auch das Osmanische Reich und Bulgarien. Entente: Frankreich, Russland und Großbritannien, später auch Italien, die USA und weitere Staaten.</div></details><details class="gloss"><summary>Julikrise</summary><div class="body">Die Wochen zwischen dem Attentat am 28. Juni und dem Kriegsbeginn Anfang August 1914.</div></details><details class="gloss"><summary>Blankoscheck</summary><div class="body">Die Zusage der deutschen Regierung an Österreich-Ungarn Anfang Juli 1914, es bei jedem Vorgehen gegen Serbien zu unterstützen.</div></details><details class="gloss"><summary>Ultimatum</summary><div class="body">Eine Forderung mit einer kurzen Frist. Wird sie nicht erfüllt, drohen schwere Folgen, zum Beispiel Krieg.</div></details><details class="gloss"><summary>Mobilmachung</summary><div class="body">Ein Staat bereitet seine Armee auf den Krieg vor: Soldaten werden einberufen, Truppen an die Grenzen gebracht.</div></details><details class="gloss"><summary>Propaganda</summary><div class="body">Gezielte Beeinflussung der Menschen durch Worte und Bilder, um sie von einer Sicht zu überzeugen.</div></details><details class="gloss"><summary>Quelle und Darstellung</summary><div class="body">Eine Quelle stammt aus der untersuchten Zeit. Eine Darstellung ist später entstanden und deutet die Vergangenheit.</div></details><h3>Woher stammen die Texte?</h3><details class="gloss"><summary>Nachweise der Quellen und Zahlen</summary><div class="body"><ul><li>Wilhelm II., Aufruf „An das deutsche Volk“, 6. August 1914, Auszug nach der Tonaufnahme vom 10. Januar 1918 (Stiftung Deutsches Rundfunkarchiv), veröffentlicht in: German History in Documents and Images, Deutsches Historisches Institut Washington.</li><li>Daten der Julikrise: Attentat 28. Juni 1914, deutsche Zusage 5. und 6. Juli, Ultimatum 23. Juli, Kriegserklärung Österreich-Ungarns an Serbien 28. Juli, russische Generalmobilmachung 30. Juli, deutsche Kriegserklärungen an Russland 1. August und an Frankreich 3. August, Einmarsch in Belgien und britische Kriegserklärung 4. August 1914.</li><li>Zahl der Toten: Schätzungen reichen von etwa 15 bis 20 Millionen, oft genannt werden etwa 17 Millionen Soldaten und Zivilisten.</li><li>Fritz Fischer: Griff nach der Weltmacht, 1961. Christopher Clark: Die Schlafwandler, englisch 2012, deutsch 2013. Die Zusammenfassungen der Thesen sind Darstellungen dieses Moduls.</li><li>Die Aussagen im Perspektivwechsel sind vereinfachte Zusammenfassungen (Darstellung), keine Zitate. Die Karte ist eine eigene schematische Zeichnung ohne genaue Grenzen.</li></ul></div></details>
+</section>
+
+<section class="card" id="lerncheck">
+<h2>Mein Lerncheck</h2>
+<p>Wähle für jede der drei Aussagen genau eine Antwort. Das ist keine Note, sondern deine eigene Einschätzung.</p><div id="selfcheck"><div class="task"><fieldset style="border:0;padding:0;margin:0"><legend class="legend">Ich kann zwischen Anlass und Ursachen des Ersten Weltkriegs unterscheiden.</legend><div class="scale"><label><input type="radio" name="lc1" value="Noch unsicher">Noch unsicher</label><label><input type="radio" name="lc1" value="Geht schon">Geht schon</label><label><input type="radio" name="lc1" value="Sicher">Sicher</label></div></fieldset></div><div class="task"><fieldset style="border:0;padding:0;margin:0"><legend class="legend">Ich kann den Ablauf der Julikrise mit wichtigen Entscheidungen beschreiben.</legend><div class="scale"><label><input type="radio" name="lc2" value="Noch unsicher">Noch unsicher</label><label><input type="radio" name="lc2" value="Geht schon">Geht schon</label><label><input type="radio" name="lc2" value="Sicher">Sicher</label></div></fieldset></div><div class="task"><fieldset style="border:0;padding:0;margin:0"><legend class="legend">Ich kann den Aufruf des Kaisers als Quelle einordnen und seine Absicht erklären.</legend><div class="scale"><label><input type="radio" name="lc3" value="Noch unsicher">Noch unsicher</label><label><input type="radio" name="lc3" value="Geht schon">Geht schon</label><label><input type="radio" name="lc3" value="Sicher">Sicher</label></div></fieldset></div></div>
+<div class="grid2">
+ <div class="field"><label for="rCan">Das habe ich heute verstanden</label><textarea id="rCan"></textarea></div>
+ <div class="field"><label for="rHard">Das fiel mir noch schwer</label><textarea id="rHard"></textarea></div>
+</div>
+<div class="field"><label for="rOpen">Diese Frage ist bei mir noch offen</label><textarea id="rOpen"></textarea></div>
+<p class="hint">Schreibe hier nichts Privates. Es geht nur um dein Lernen im Fach Geschichte.</p>
+</section>
+
+<section class="card" id="abschluss">
+<h2>Abschlussmission: Dein Urteil</h2>
+<div class="akte"><span class="stamp">Zu prüfen</span><p>Die Aussage aus dem Video lautete: <em>„Zwei Schüsse in Sarajevo haben den Ersten Weltkrieg ausgelöst. Mehr muss man darüber nicht wissen.“</em></p></div>
+<div class="task">
+ <span class="tag">Entscheidung</span>
+ <fieldset style="border:0;padding:0;margin:0"><legend class="legend">A1. Wie beurteilst du diese Aussage?</legend><div class="opts"><label><input type="radio" name="a1" value="a"><span>Die Aussage stimmt. Ohne das Attentat hätte es keinen Krieg gegeben, mehr gibt es nicht zu sagen.</span></label><label><input type="radio" name="a1" value="b"><span>Die Aussage greift zu kurz. Das Attentat war der Anlass. Die Ursachen lagen tiefer, und in der Julikrise trafen Regierungen Entscheidungen, die den Krieg auslösten.</span></label><label><input type="radio" name="a1" value="c"><span>Niemand trug Verantwortung. Der Krieg kam wie ein Unwetter über Europa.</span></label></div></fieldset>
+ <button class="btn" type="button" id="a1Check">Entscheidung prüfen</button>
+ <div class="fb" id="a1Fb" role="status" aria-live="polite"></div>
+</div>
+<div class="task">
+ <span class="tag">Begründung</span>
+ <label class="legend" for="a2">A2. Erkläre in drei bis fünf Sätzen, warum 1914 ein Weltkrieg begann. Unterscheide Anlass und Ursachen und nenne mindestens eine Entscheidung aus der Julikrise.</label>
+ <textarea id="a2" placeholder="Der Anlass war ..., aber die Ursachen lagen tiefer, denn ..."></textarea>
+ <p class="hint" data-lw="sicher"><strong>Satzanfänge:</strong> „Der Anlass für den Krieg war ...“ · „Tiefere Ursachen waren ..., weil ...“ · „In der Julikrise entschied ..., deshalb ...“</p>
+ <p class="hint">Offene Antworten werden zusätzlich von der Lehrkraft gelesen.</p>
+ <button class="btn gold" type="button" id="a2Check">Begründung prüfen</button>
+ <div class="fb" id="a2Fb" role="status" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="card" id="ergebnis">
+<h2>Dein Ergebnis</h2>
+<p class="notice"><strong>So gibst du ab:</strong> Schritt 1: „Ergebnis erstellen“. Danach erscheint deine Auswertung und der Knopf zum Senden (Schritt 2).</p>
+<button class="btn" type="button" id="buildBtn">Ergebnis erstellen</button>
+<div class="fb" id="buildFb" role="status" aria-live="polite"></div>
+<div class="result" id="resultPanel">
+ <div class="score">
+  <div class="ring" id="ring"><i id="ringTxt">0 / 0</i></div>
+  <div>
+   <p><span class="lamp" id="lamp"></span><strong id="lampTxt">Noch nicht ausgewertet</strong></p>
+   <p id="empfehlung"></p>
+  </div>
+ </div>
+ <h3>Aufgabenüberblick</h3>
+ <ul id="analyse"></ul>
+ <h3>Zusammenfassung für die Lehrkraft</h3>
+ <div class="pay" id="summary"></div>
+ <div class="no-print">
+  <button class="btn sec" type="button" id="copyBtn">Zusammenfassung kopieren</button>
+  <button class="btn sec" type="button" id="printBtn">Drucken</button>
+ </div>
+ <h3>Welche Daten werden gesendet?</h3>
+ <p>Zeitstempel, Name oder Lerncode, Klasse, E-Mail, Modulnummer und Modultitel, Themenbereich, Lernweg, Fortschritt, die Ergebnisse aller Aufgaben, deine Freitexte, der Lerncheck, die Gesamtpunktzahl und Hinweise auf Auffälligkeiten. Keine versteckten Gerätedaten.</p>
+ <button class="btn gold" type="button" id="sendBtn">Ergebnis an die Lehrkraft senden</button>
+ <button class="btn sec" type="button" id="retryBtn" hidden>Erneut senden</button>
+ <div class="fb" id="sendFb" role="status" aria-live="polite"></div>
+</div>
+</section>
+
+</main></div>
+<footer>SOL Geschichte 9 · Modul 001 · Keine Cookies, kein Tracking · Dr. Edmund Bruns</footer>
+<form name="sol-geschichte-9" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+ <input name="form-name" value="sol-geschichte-9"><input name="bot-field">
+ <input name="payload"><input name="modul_id"><input name="name"><input name="klasse"><input name="email"><input name="lernweg"><input name="punkte"><input name="zusammenfassung">
+</form>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const CFG={"modul": "001", "titel": "Warum begann 1914 ein Weltkrieg?", "bereich": "Erster Weltkrieg und Weimarer Republik", "version": "1.0.0", "key": "sol-geschichte-9-001", "endpoint": "https://script.google.com/macros/s/AKfycbxW2bLm50-p5pe5bVAzRtLPVPYWJ3g8vy1igABoN3LWr1FxzHsRkFWJSNrPLZYw-W7F6Q/exec", "next": "Weiter geht es mit Modul 002: Wie veränderte der Krieg Front und Heimat?", "badges": [], "startOk": "Alles bereit. Es geht weiter mit dem Auftrag."};
+const TASKS=[{"id": "ursachen", "typ": "zuord", "pieces": [{"k": "ursachenk1", "t": "Die Großmächte streiten um Kolonien in Afrika und Asien.", "z": "imp"}, {"k": "ursachenk2", "t": "Das Deutsche Reich will auch eine Weltmacht mit Kolonien sein.", "z": "imp"}, {"k": "ursachenk3", "t": "Viele Menschen halten die eigene Nation für besser als andere.", "z": "nat"}, {"k": "ursachenk4", "t": "Serbische Nationalisten wollen alle Südslawen in einem Staat vereinen, auch die in Österreich-Ungarn.", "z": "nat"}, {"k": "ursachenk5", "t": "Das Deutsche Reich baut eine große Kriegsflotte, Großbritannien antwortet mit noch mehr Schlachtschiffen.", "z": "ruest"}, {"k": "ursachenk6", "t": "Die Armeen werden immer größer. Generäle planen schon im Frieden genau den nächsten Krieg.", "z": "ruest"}, {"k": "ursachenk7", "t": "Das Deutsche Reich und Österreich-Ungarn versprechen sich gegenseitige Hilfe.", "z": "bund"}, {"k": "ursachenk8", "t": "Frankreich, Russland und Großbritannien rücken in der Entente zusammen.", "z": "bund"}], "ok": "Alles richtig. Diese vier Spannungen erklären, warum aus einem Streit auf dem Balkan schnell ein großer Krieg werden konnte. Sie erklären aber noch nicht, warum er genau 1914 begann.", "hint": "Lies die Erklärungen über der Aufgabe noch einmal: Geht es um Kolonien, um das eigene Volk, um Waffen oder um Verbündete?", "name": "Langfristige Ursachen", "komp": ["fachwissen", "ursachen_folgen"], "zones": ["imp", "nat", "ruest", "bund"]}, {"id": "karte", "typ": "hot", "finds": [{"z": "lSE", "tipp": "Suche das Land, dem Österreich-Ungarn nach dem Attentat die Schuld gab.", "ok": "Richtig, Serbien. Der Attentäter Gavrilo Princip kam aus Bosnien. Er gehörte zu einer Gruppe, die von serbischen Offizieren unterstützt wurde."}, {"z": "lRU", "tipp": "Suche die Großmacht, die Serbien beistand und am 30. Juli 1914 ihre ganze Armee mobil machte.", "ok": "Genau, Russland. Durch die Mobilmachung Russlands wurde aus dem Streit auf dem Balkan ein Krieg der Großmächte."}, {"z": "lBE", "tipp": "Suche das neutrale Land, durch das deutsche Truppen im August 1914 nach Frankreich marschierten.", "ok": "Richtig, Belgien. Der deutsche Kriegsplan sah vor, Frankreich über Belgien schnell zu besiegen. Dafür brach das Deutsche Reich die Neutralität Belgiens."}, {"z": "lGB", "tipp": "Suche die Großmacht, die dem Deutschen Reich am 4. August 1914 den Krieg erklärte, weil Belgien angegriffen worden war.", "ok": "Genau, Großbritannien. Großbritannien hatte die Neutralität Belgiens seit 1839 garantiert."}], "alle": [{"id": "lGB", "n": "Großbritannien"}, {"id": "lFR", "n": "Frankreich"}, {"id": "lBE", "n": "Belgien"}, {"id": "lDE", "n": "Deutsches Reich"}, {"id": "lOU", "n": "Österreich-Ungarn"}, {"id": "lSE", "n": "Serbien"}, {"id": "lIT", "n": "Italien"}, {"id": "lRU", "n": "Russland"}], "done": "Alle vier Länder gefunden. Du siehst: Durch die Bündnisse waren am Ende fast alle Großmächte beteiligt.", "name": "Bündniskarte 1914", "komp": ["zeit_raum", "fachwissen"]}, {"id": "blanko", "typ": "mc", "richtig": "b", "fb": {"a": "Nicht ganz. Ein Blankoscheck ist eigentlich ein unterschriebener Scheck ohne Betrag. Hier ist das Bild gemeint: ein Versprechen ohne Grenzen. Es ging nicht um Geld.", "b": "Richtig. Mit dieser Zusage ermutigte die deutsche Regierung Österreich-Ungarn zu einem harten Kurs. Sie nahm dabei bewusst in Kauf, dass Russland eingreifen könnte.", "c": "Nein. Das Gegenteil war der Fall: Das Deutsche Reich drängte nicht zum Frieden, sondern stärkte Österreich-Ungarn den Rücken."}, "name": "Blankoscheck", "komp": ["ursachen_folgen", "fachwissen"], "zusatz": false}, {"id": "julikrise", "typ": "order", "items": ["Attentat in Sarajevo auf Franz Ferdinand und Sophie", "Das Deutsche Reich sichert Österreich-Ungarn bedingungslose Unterstützung zu („Blankoscheck“).", "Österreich-Ungarn stellt Serbien ein Ultimatum mit sehr harten Forderungen.", "Österreich-Ungarn erklärt Serbien den Krieg.", "Russland macht seine gesamte Armee mobil.", "Das Deutsche Reich erklärt Russland und Frankreich den Krieg.", "Deutsche Truppen marschieren in Belgien ein. Großbritannien erklärt dem Deutschen Reich den Krieg."], "ok": "Richtig geordnet. Die Daten: 28. Juni, 5. und 6. Juli, 23. Juli, 28. Juli, 30. Juli, 1. und 3. August, 4. August 1914. Jeder Schritt war eine Entscheidung von Menschen. An mehreren Stellen hätte man anders handeln können.", "hint": "Denke an die Kette: Erst das Attentat, dann die Zusage aus Berlin, dann die Forderungen an Serbien, dann der Krieg auf dem Balkan, dann greifen die Großmächte ein.", "name": "Ablauf der Julikrise", "komp": ["zeit_raum", "ursachen_folgen"]}, {"id": "sichten", "typ": "zuord", "pieces": [{"k": "sichtenk1", "t": "Serbien steckt hinter dem Mord. Wenn wir Serbien jetzt nicht bestrafen, verlieren wir unser Ansehen als Großmacht.", "z": "oe"}, {"k": "sichtenk2", "t": "Wir lassen Serbien nicht allein. Wir sind die Schutzmacht der slawischen Völker auf dem Balkan.", "z": "ru"}, {"k": "sichtenk3", "t": "Wir stehen zu unserem Verbündeten. Wenn Russland mobil macht, müssen wir sofort handeln, sonst geht unser Kriegsplan nicht auf.", "z": "de"}, {"k": "sichtenk4", "t": "Wer die Neutralität Belgiens verletzt, bekommt es mit uns zu tun.", "z": "gb"}], "ok": "Alles richtig. Jede Regierung handelte aus ihrer Sicht folgerichtig. Gerade deshalb wurde niemand gebremst. Wer Geschichte verstehen will, muss solche Sichtweisen kennen, auch wenn er sie nicht teilt.", "hint": "Überlege: Wer wurde angegriffen? Wer war Schutzmacht? Wer hatte einen Kriegsplan? Wer hatte Belgien Schutz versprochen?", "name": "Sichtweisen der Regierungen", "komp": ["perspektivitaet"], "zones": ["oe", "ru", "de", "gb"]}, {"id": "s1", "typ": "multi", "richtig": ["frieden", "ueberfall", "treue"], "ok": "Richtig. Der Kaiser stellt Deutschland als friedliches Land dar, das angegriffen wird und sich nur verteidigt.", "hinweis": {"erklaert": "Das sagt der Kaiser gerade nicht. Tatsächlich hatte das Deutsche Reich Russland am 1. August und Frankreich am 3. August selbst den Krieg erklärt. Diese Tatsache verschweigt er.", "belgien": "Davon steht nichts im Aufruf. Der Einmarsch in Belgien passte nicht zum Bild vom Verteidigungskrieg."}, "fehlt": "Es fehlen noch # zutreffende Antworten. ", "tipp": "Achte nur darauf, was wirklich im Text steht.", "name": "Aussagen der Quelle", "komp": ["quellenarbeit"]}, {"id": "s2", "typ": "mc", "richtig": "b", "fb": {"a": "Vorsicht. Der Kaiser war selbst beteiligt und wollte überzeugen. Was er verschweigt, zum Beispiel die eigenen Kriegserklärungen, ist genauso wichtig wie das, was er sagt.", "b": "Genau. Die Quelle zeigt, wie die Regierung den Krieg rechtfertigte. Sie zeigt nicht, wie der Krieg wirklich begann. Dafür müssen wir sie mit anderen Quellen vergleichen.", "c": "Nein. Der Text stammt vom Kaiser selbst aus dem Jahr 1914. Er ist also eine Quelle, keine Darstellung."}, "name": "Absicht der Quelle", "komp": ["quellenarbeit", "perspektivitaet"], "zusatz": false}, {"id": "qd", "typ": "zuord", "pieces": [{"k": "qdk1", "t": "Aufruf des Kaisers vom 6. August 1914", "z": "q"}, {"k": "qdk2", "t": "Feldpostkarte eines Soldaten aus dem Jahr 1914", "z": "q"}, {"k": "qdk3", "t": "Zeitungsartikel vom 2. August 1914", "z": "q"}, {"k": "qdk4", "t": "Geschichtsbuch eines Historikers aus dem Jahr 2013", "z": "d"}, {"k": "qdk5", "t": "Dokumentarfilm zum 100. Jahrestag des Kriegsbeginns", "z": "d"}, {"k": "qdk6", "t": "Dieses Lernmodul", "z": "d"}], "ok": "Richtig unterschieden. Quellen stammen aus der Zeit selbst. Darstellungen deuten die Vergangenheit im Rückblick.", "hint": "Frage bei jeder Karte: Ist das 1914 entstanden oder viel später?", "name": "Quelle oder Darstellung", "komp": ["quellenarbeit"], "zones": ["q", "d"]}, {"id": "kontro", "typ": "text", "krit": {"min": 70, "worte": 15, "need": 2, "saetze": 2, "gruppen": [{"w": ["fischer", "clark", "schlafwand", "hauptverantwort", "mehrere", "alle staaten", "viele staaten"], "miss": "Beziehe dich ausdrücklich auf Fischer oder Clark."}, {"w": ["blankoscheck", "ultimatum", "mobil", "kriegserkl", "belgien", "attentat", "serbien", "russland", "osterreich"], "miss": "Nenne ein Ereignis aus der Julikrise als Beleg."}], "ok": "Stark. Du beziehst Stellung und belegst sie mit einem Ereignis. Genau so arbeiten Historikerinnen und Historiker in einer Kontroverse."}, "name": "Weiterdenken Kontroverse", "komp": ["historisches_urteil"], "zusatz": true}];
+const DIAG={"fragen": [{"n": "d1", "r": "a"}, {"n": "d2", "r": "f"}, {"n": "d3", "r": "b"}], "alle": "Drei von drei. Du hast schon gutes Vorwissen. Der Lernweg Weiterdenken bietet dir eine zusätzliche Aufgabe.", "fast": "Zwei von drei. Eine gute Grundlage. Im Modul vertiefst du dein Wissen.", "wenig": "Du hast # von drei getroffen. Das ist völlig in Ordnung, genau dafür ist das Modul da. Der Lernweg Sicher werden gibt dir zusätzliche Hilfen.", "extra": [{"n": "d2", "v": "r", "m": "Ein Hinweis vorab: Viele jubelten, vor allem in den Großstädten. Es gab aber auch Angst, Sorge und Ende Juli 1914 große Friedenskundgebungen. Auf dem Land war die Stimmung oft eher bedrückt."}]};
+const ABS={"ok": ["b"], "fb": {"a": "Das Attentat war wichtig, aber es erklärt nicht, warum daraus ein Krieg fast aller Großmächte wurde. Denk an die Bündnisse und an die Julikrise. Wähle noch einmal.", "b": "Gut begründet. Du unterscheidest Anlass und Ursachen und siehst die Verantwortung der Regierungen. Begründe das jetzt in A2.", "c": "Ein Krieg ist kein Naturereignis. Menschen haben Entscheidungen getroffen, zum Beispiel den Blankoscheck, das Ultimatum und die Kriegserklärungen. Wähle noch einmal."}, "krit": {"min": 90, "worte": 20, "need": 3, "saetze": 3, "gruppen": [{"w": ["attentat", "sarajevo", "anlass", "franz ferdinand", "mord", "auslos"], "miss": "Nenne den Anlass des Krieges."}, {"w": ["imperial", "nationalis", "wettrust", "rustung", "bundnis", "kolonie", "flotte", "ursache"], "miss": "Nenne mindestens eine tiefere Ursache, zum Beispiel Bündnisse oder Wettrüsten."}, {"w": ["blankoscheck", "ultimatum", "mobil", "kriegserkl", "belgien", "julikrise", "entscheid"], "miss": "Nenne eine Entscheidung aus der Julikrise, zum Beispiel den Blankoscheck oder das Ultimatum."}], "ok": "Sehr gut. Du unterscheidest Anlass und Ursachen und verknüpfst sie mit Entscheidungen in der Julikrise. Das ist ein begründetes historisches Urteil."}};
+const S={lernweg:"standard",done:{},punkte:{},placed:{},order:{},hot:{},fbs:{},texts:{},sent:false,built:false};
+const TMAP={};TASKS.forEach(t=>TMAP[t.id]=t);
+const PFLICHT=TASKS.filter(t=>!t.zusatz);
+const SCHRITTE=["start","diagnose"].concat(PFLICHT.map(t=>t.id),["lerncheck","abschluss"]);
+const MAXP=PFLICHT.length+3;
+
+/* ---------- Hilfsfunktionen ---------- */
+function fb(id,msg,art){const e=$(id);if(!e)return;e.textContent=msg;e.className="fb show "+(art||"hint");}
+function fbClear(id){const e=$(id);if(e){e.className="fb";e.textContent="";}}
+function fbT(tid,msg,art){S.fbs[tid]={m:msg,a:art};fb("#"+tid+"Fb",msg,art);}
+function fbTClear(tid){delete S.fbs[tid];fbClear("#"+tid+"Fb");}
+function norm(t){return String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ß/g,"ss").toLowerCase().trim();}
+function hat(t,liste){return liste.some(w=>t.includes(w));}
+function saetze(t){return t.split(/[.!?]+/).filter(s=>s.trim().length>8).length;}
+function val(n){return (document.querySelector('input[name="'+n+'"]:checked')||{}).value;}
+const VERKN=["weil","denn","deshalb","deswegen","dadurch","damit","sodass","so dass","darum","daher","also","trotzdem","aber","jedoch","obwohl","wahrend","einerseits","andererseits"];
+function mische(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+/* ---------- Fortschritt und Abzeichen ---------- */
+function fortschritt(){
+ const n=SCHRITTE.filter(k=>S.done[k]).length, pct=Math.round(n/SCHRITTE.length*100);
+ $("#pfill").style.width=pct+"%"; $("#pbar").setAttribute("aria-valuenow",pct);
+ $("#ptext").textContent=n+" von "+SCHRITTE.length+" Schritten";
+ (CFG.badges||[]).forEach(b=>{const e=document.getElementById(b.id);if(e)e.classList.toggle("on",b.tasks.every(k=>k==="a2"?(S.punkte.a2||0)>=1:!!S.done[k]));});
+}
+function fertig(k,p){S.done[k]=true;if(p!==undefined)S.punkte[k]=p;fortschritt();speichern();}
+function offen(k){delete S.done[k];S.punkte[k]=0;fortschritt();speichern();}
+
+/* ---------- Lernweg ---------- */
+function setLernweg(w){
+ S.lernweg=w;
+ document.body.classList.remove("lw-sicher","lw-standard","lw-weiter");
+ document.body.classList.add("lw-"+w);
+ $$("[data-lwbtn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lwbtn===w)));
+ $("#lwInfo").textContent={
+  sicher:"Sicher werden: Du bekommst zusätzliche Hilfen und Satzanfänge.",
+  standard:"Standard: ausgewogene Mischung aus Erklärung und eigener Arbeit.",
+  weiter:"Weiterdenken: Du bekommst zusätzlich eine anspruchsvolle Denkaufgabe zum Thema."}[w];
+ speichern();
+}
+$$("[data-lwbtn]").forEach(b=>b.addEventListener("click",()=>setLernweg(b.dataset.lwbtn)));
+
+/* ---------- Start und Pflichtfelder ---------- */
+function klasseOk(v){
+ const t=norm(v).replace(/[^a-z0-9]/g,"");
+ if(!t)return{ok:false,msg:"Bitte trage deine Klasse ein, zum Beispiel 9a."};
+ const m=t.match(/(?:^|[^0-9])9([a-z]?)$/);
+ if(!m)return{ok:false,msg:"Diese Klasse gehört nicht zu Jahrgang 9. Schreibe zum Beispiel 9a, Klasse 9b oder nur 9."};
+ return{ok:true,wert:"9"+(m[1]||"")};
+}
+function pflichtOk(zeigen){
+ const n=$("#name").value.trim(), e=$("#email"), k=klasseOk($("#klasse").value);
+ if(!n){if(zeigen)fb("#startFb","Bitte trage deinen Namen oder deinen Lerncode ein.","bad");return false;}
+ if(!k.ok){if(zeigen)fb("#startFb",k.msg,"bad");return false;}
+ if(!e.value.trim()){if(zeigen)fb("#startFb","Bitte trage deine E-Mail-Adresse ein, zum Beispiel name@schule.de.","bad");return false;}
+ if(!e.checkValidity()){if(zeigen)fb("#startFb","Die E-Mail-Adresse sieht nicht vollständig aus. Sie braucht ein @ und einen Punkt, zum Beispiel name@schule.de.","bad");return false;}
+ return true;
+}
+$("#startBtn").addEventListener("click",()=>{
+ if(!pflichtOk(true))return;
+ fertig("start");
+ fb("#startFb",CFG.startOk,"ok");
+ location.hash="mission";
+});
+
+/* ---------- Einstieg ---------- */
+$("#dCheck").addEventListener("click",()=>{
+ const fr=DIAG.fragen, offenD=fr.filter(f=>!val(f.n));
+ if(offenD.length){fb("#dFb","Beantworte bitte zuerst alle drei Fragen. Raten ist ausdrücklich erlaubt.","hint");return;}
+ const r=fr.filter(f=>val(f.n)===f.r).length;
+ let m=r===fr.length?DIAG.alle:(r===fr.length-1?DIAG.fast:DIAG.wenig.replace("#",r));
+ (DIAG.extra||[]).forEach(x=>{if(val(x.n)===x.v)m+=" "+x.m;});
+ fb("#dFb",m,r>=2?"ok":"hint");S.fbs.d={m:m,a:r>=2?"ok":"hint"};
+ fertig("diagnose");
+});
+
+/* ---------- Auswahl ---------- */
+function initMc(t){
+ $("#"+t.id+"Check").addEventListener("click",()=>{
+  const v=val(t.id);
+  if(!v){fbT(t.id,"Bitte wähle zuerst eine Antwort aus.","hint");return;}
+  const ok=v===t.richtig, m=(t.fb&&t.fb[v])||(ok?"Richtig.":"Noch nicht.");
+  if(ok){fbT(t.id,m,"ok");fertig(t.id,1);}else{fbT(t.id,m,"hint");if(!t.zusatz)offen(t.id);}
+ });
+}
+function initMulti(t){
+ $("#"+t.id+"Check").addEventListener("click",()=>{
+  const sel=$$('input[name="'+t.id+'"]:checked').map(i=>i.value);
+  if(!sel.length){fbT(t.id,"Wähle zuerst mindestens eine Antwort aus.","hint");return;}
+  const fehlt=t.richtig.filter(x=>!sel.includes(x)), zuviel=sel.filter(x=>!t.richtig.includes(x));
+  if(!fehlt.length&&!zuviel.length){fbT(t.id,t.ok,"ok");fertig(t.id,1);return;}
+  let m="";
+  zuviel.forEach(z=>{if(t.hinweis&&t.hinweis[z])m+=t.hinweis[z]+" ";});
+  if(fehlt.length)m+=(fehlt.length===1?"Es fehlt noch eine zutreffende Antwort. ":t.fehlt.replace("#",fehlt.length));
+  fbT(t.id,(m+(t.tipp||"")).trim(),"hint");offen(t.id);
+ });
+ $("#"+t.id+"Reset").addEventListener("click",()=>{$$('input[name="'+t.id+'"]').forEach(i=>i.checked=false);fbTClear(t.id);offen(t.id);});
+}
+
+/* ---------- Zuordnen mit Antippen oder Ziehen ---------- */
+let gew=null;
+function pieceHtml(t,p,cls){return '<button type="button" class="piece'+(cls?" "+cls:"")+'" draggable="true" data-task="'+t.id+'" data-k="'+p.k+'" aria-pressed="'+(gew&&gew.k===p.k?"true":"false")+'">'+p.t+'<\/button>';}
+function zeichneZ(t){
+ const pl=S.placed[t.id]||(S.placed[t.id]={});
+ const offenP=t.pieces.filter(p=>!pl[p.k]);
+ $("#"+t.id+"Pieces").innerHTML=offenP.map(p=>pieceHtml(t,p)).join("")||'<span class="hint">Alle Karten sind zugeordnet.<\/span>';
+ $$('.zone[data-task="'+t.id+'"] .drop').forEach(d=>d.innerHTML="");
+ t.pieces.forEach(p=>{const z=pl[p.k];if(z){const d=document.querySelector('.zone[data-task="'+t.id+'"][data-zone="'+z+'"] .drop');
+  if(d)d.insertAdjacentHTML("beforeend",pieceHtml(t,p,S.done[t.id]?"ok":""));}});
+ $$('.piece[data-task="'+t.id+'"]').forEach(b=>{
+  b.addEventListener("click",e=>{e.stopPropagation();
+   if(gew&&gew.k===b.dataset.k){gew=null;b.setAttribute("aria-pressed","false");return;}
+   $$(".piece").forEach(x=>x.setAttribute("aria-pressed","false"));
+   gew={task:t.id,k:b.dataset.k};b.setAttribute("aria-pressed","true");
+   fbT(t.id,"Karte ausgewählt. Tippe jetzt auf das Feld, in das sie gehört. Mit der Tastatur: Feld anspringen und Eingabetaste drücken.","hint");
+  });
+  b.addEventListener("dragstart",e=>{gew={task:t.id,k:b.dataset.k};try{e.dataTransfer.setData("text/plain",b.dataset.k);}catch(x){}});
+ });
+}
+function ablegen(t,zone){
+ if(!gew||gew.task!==t.id){fbT(t.id,"Wähle zuerst eine Karte aus, dann das Feld.","hint");return;}
+ S.placed[t.id][gew.k]=zone;gew=null;
+ if(S.done[t.id]){offen(t.id);}
+ zeichneZ(t);fbTClear(t.id);speichern();
+}
+function initZuord(t){
+ $$('.zone[data-task="'+t.id+'"]').forEach(z=>{
+  z.addEventListener("click",()=>ablegen(t,z.dataset.zone));
+  z.addEventListener("keydown",e=>{if(e.target!==z)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();ablegen(t,z.dataset.zone);}});
+  z.addEventListener("dragover",e=>{e.preventDefault();z.classList.add("over");});
+  z.addEventListener("dragleave",()=>z.classList.remove("over"));
+  z.addEventListener("drop",e=>{e.preventDefault();z.classList.remove("over");ablegen(t,z.dataset.zone);});
+ });
+ $("#"+t.id+"Check").addEventListener("click",()=>{
+  const pl=S.placed[t.id], rest=t.pieces.filter(p=>!pl[p.k]);
+  if(rest.length){fbT(t.id,"Es sind noch "+rest.length+" Karten übrig. Ordne zuerst alle zu.","hint");return;}
+  let r=0;
+  t.pieces.forEach(p=>{const ok=pl[p.k]===p.z;if(ok)r++;const el=document.querySelector('.piece[data-k="'+p.k+'"]');if(el){el.classList.remove("ok","no");el.classList.add(ok?"ok":"no");}});
+  if(r===t.pieces.length){fbT(t.id,t.ok,"ok");fertig(t.id,1);}
+  else{fbT(t.id,r+" von "+t.pieces.length+" stimmen bereits. Die grün umrandeten Karten sitzen richtig. "+t.hint,"hint");offen(t.id);}
+ });
+ $("#"+t.id+"Reset").addEventListener("click",()=>{S.placed[t.id]={};gew=null;offen(t.id);zeichneZ(t);fbTClear(t.id);speichern();});
+}
+
+/* ---------- Reihenfolge ---------- */
+function zeichneO(t,fokus){
+ const o=S.order[t.id], fertigO=!!S.done[t.id];
+ $("#"+t.id+"List").innerHTML=o.map((i,pos)=>
+  '<div class="orow'+(fertigO?" ok":"")+'"><span class="nr" aria-hidden="true">'+(pos+1)+'<\/span><span class="t">'+t.items[i]+'<\/span>'+
+  '<button type="button" data-mv="'+pos+'" data-dir="-1" aria-label="Nach oben: '+t.items[i].replace(/"/g,"")+'">&#8593;<\/button>'+
+  '<button type="button" data-mv="'+pos+'" data-dir="1" aria-label="Nach unten: '+t.items[i].replace(/"/g,"")+'">&#8595;<\/button><\/div>').join("");
+ $$("#"+t.id+"List button").forEach(b=>b.addEventListener("click",()=>{
+  const p=+b.dataset.mv,d=+b.dataset.dir,n=p+d;
+  if(n<0||n>=o.length)return;
+  [o[p],o[n]]=[o[n],o[p]];if(S.done[t.id])offen(t.id);zeichneO(t,{pos:n,dir:d});speichern();}));
+ if(fokus){const b=document.querySelector("#"+t.id+'List button[data-mv="'+fokus.pos+'"][data-dir="'+fokus.dir+'"]')||document.querySelector("#"+t.id+'List button[data-mv="'+fokus.pos+'"]');if(b)b.focus();}
+}
+function mischeO(t){const idx=t.items.map((_,i)=>i);let o;do{o=mische(idx);}while(o.join()===idx.join());S.order[t.id]=o;}
+function initOrder(t){
+ if(!S.order[t.id]||S.order[t.id].length!==t.items.length)mischeO(t);
+ zeichneO(t);
+ $("#"+t.id+"Check").addEventListener("click",()=>{
+  const o=S.order[t.id], r=o.filter((v,i)=>v===i).length;
+  if(r===o.length){S.done[t.id]=true;zeichneO(t);fbT(t.id,t.ok,"ok");fertig(t.id,1);}
+  else{fbT(t.id,r+" von "+o.length+" stehen schon an der richtigen Stelle. "+t.hint,"hint");offen(t.id);}
+ });
+ $("#"+t.id+"Reset").addEventListener("click",()=>{offen(t.id);mischeO(t);zeichneO(t);fbTClear(t.id);speichern();});
+}
+
+/* ---------- Bild- und Kartenarbeit ---------- */
+function hotAufgabe(t){
+ const idx=S.hot[t.id]||0;
+ t.finds.forEach((f,i)=>{const el=document.getElementById(f.z);if(el)el.classList.toggle("found",i<idx);});
+ if(idx>=t.finds.length){$("#"+t.id+"Task").textContent=t.done;$("#"+t.id+"Alt").innerHTML="";return;}
+ const z=t.finds[idx];
+ $("#"+t.id+"Task").textContent="Suchauftrag "+(idx+1)+" von "+t.finds.length+": "+z.tipp;
+ $("#"+t.id+"Alt").innerHTML=t.alle.map(x=>'<button type="button" class="chip" data-hot="'+x.id+'">'+x.n+'<\/button>').join("");
+ $$("#"+t.id+"Alt .chip").forEach(b=>b.addEventListener("click",()=>hotWahl(t,b.dataset.hot)));
+}
+function hotWahl(t,id){
+ const idx=S.hot[t.id]||0, z=t.finds[idx]; if(!z)return;
+ if(id===z.z){
+  S.hot[t.id]=idx+1;
+  if(idx+1>=t.finds.length){fbT(t.id,z.ok+" Damit hast du alle "+t.finds.length+" gefunden.","ok");fertig(t.id,1);}
+  else{fbT(t.id,z.ok,"ok");}
+  hotAufgabe(t);speichern();
+ }else{
+  const g=t.alle.find(x=>x.id===id);
+  fbT(t.id,"Das ist „"+(g?g.n:"ein anderer Ort")+"“. Lies die Beschreibung noch einmal genau und sieh dir das Bild an.","hint");speichern();
+ }
+}
+function initHot(t){
+ $$('.hot[data-task="'+t.id+'"]').forEach(g=>{
+  g.addEventListener("click",()=>hotWahl(t,g.id));
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hotWahl(t,g.id);}});
+ });
+ $("#"+t.id+"Reset").addEventListener("click",()=>{S.hot[t.id]=0;offen(t.id);fbTClear(t.id);hotAufgabe(t);speichern();});
+ hotAufgabe(t);
+}
+
+/* ---------- Lückentext ---------- */
+function initLuecke(t){
+ $("#"+t.id+"Check").addEventListener("click",()=>{
+  let r=0,leer=0;
+  t.richtig.forEach((w,i)=>{const s=$("#"+t.id+"_"+i);s.classList.remove("ok","no");if(!s.value){leer++;return;}const ok=s.value===w;if(ok)r++;s.classList.add(ok?"ok":"no");});
+  if(leer){fbT(t.id,"Fülle zuerst alle "+t.richtig.length+" Lücken aus. Noch offen: "+leer+".","hint");return;}
+  if(r===t.richtig.length){fbT(t.id,t.ok,"ok");fertig(t.id,1);}
+  else{fbT(t.id,r+" von "+t.richtig.length+" Lücken stimmen. Die rot markierten musst du noch einmal prüfen. "+t.hint,"hint");offen(t.id);}
+ });
+ t.richtig.forEach((w,i)=>{const s=$("#"+t.id+"_"+i);s.addEventListener("change",()=>{s.classList.remove("ok","no");});});
+}
+
+/* ---------- Freitexte ---------- */
+function bewerte(roh,k){
+ const t=norm(roh), wort=t.split(/\s+/).filter(Boolean).length;
+ if(t.length<(k.min||40)||wort<(k.worte||10))return{p:0,lab:"zu knapp",msg:k.knapp||"Deine Antwort ist noch sehr kurz. Schreibe mindestens zwei vollständige Sätze."};
+ const treffer=k.gruppen.filter(g=>hat(t,g.w)), fehl=k.gruppen.filter(g=>!hat(t,g.w));
+ const verkn=k.nover||hat(t,VERKN), genug=saetze(roh)>=(k.saetze||2), need=k.need||k.gruppen.length;
+ if(treffer.length>=need&&verkn&&genug)return{p:1,lab:"vollständig",msg:k.ok};
+ let m="Du bist auf dem richtigen Weg. ";
+ if(treffer.length<need)m+=fehl.slice(0,2).map(g=>g.miss).join(" ")+" ";
+ if(!verkn)m+="Verbinde deine Aussagen mit „weil“, „deshalb“ oder „dadurch“. ";
+ if(!genug)m+=(k.zuwenig||("Schreibe mindestens "+(k.saetze||2)+" vollständige Sätze. "));
+ return{p:(treffer.length>=1?0.5:0.25),lab:"teilweise",msg:m.trim()};
+}
+function initText(t){
+ $("#"+t.id+"Check").addEventListener("click",()=>{
+  const r=bewerte($("#"+t.id).value,t.krit);
+  S.texts[t.id]=r.lab;fbT(t.id,r.msg,r.p>=1?"ok":"hint");
+  if(!t.zusatz){if(r.p>=1)fertig(t.id,1);else offen(t.id);}else speichern();
+ });
+}
+
+/* ---------- Abschlussmission ---------- */
+function pruefeAbschluss(){
+ const a1=val("a1");
+ if(a1&&S.a2geprueft&&(S.punkte.a2||0)>0)fertig("abschluss");else{delete S.done.abschluss;fortschritt();speichern();}
+}
+$("#a1Check").addEventListener("click",()=>{
+ const v=val("a1");
+ if(!v){fbT("a1","Bitte wähle zuerst eine Entscheidung aus.","hint");return;}
+ const ok=ABS.ok.includes(v);S.punkte.a1=ok?1:0;
+ fbT("a1",ABS.fb[v]||"",ok?"ok":"hint");pruefeAbschluss();
+});
+$("#a2Check").addEventListener("click",()=>{
+ const r=bewerte($("#a2").value,ABS.krit);
+ S.punkte.a2=r.p>=1?1:(r.p>0?0.5:0);S.a2lab=r.lab;S.a2geprueft=true;
+ fbT("a2",r.msg,r.p>=1?"ok":"hint");pruefeAbschluss();
+});
+
+/* ---------- Lerncheck ---------- */
+function lerncheckWerte(){return[1,2,3].map(i=>val("lc"+i)||"");}
+$("#selfcheck").addEventListener("change",()=>{
+ if(lerncheckWerte().every(Boolean))fertig("lerncheck",1);else{delete S.done.lerncheck;S.punkte.lerncheck=0;fortschritt();}
+ speichern();
+});
+
+/* ---------- Speichern ---------- */
+function sammle(){
+ const d={inputs:{},radios:{},checks:[],state:S};
+ $$("input[id],textarea[id],select[id]").forEach(e=>{if(e.type!=="radio"&&e.type!=="checkbox")d.inputs[e.id]=e.value;});
+ $$("input[type=radio]:checked").forEach(e=>d.radios[e.name]=e.value);
+ $$("input[type=checkbox]:checked").forEach(e=>d.checks.push(e.name+"|"+e.value));
+ return d;
+}
+function speichern(){try{localStorage.setItem(CFG.key,JSON.stringify(sammle()));}catch(e){}}
+function laden(){
+ let d;try{d=JSON.parse(localStorage.getItem(CFG.key)||"null");}catch(e){d=null;}
+ if(!d)return false;
+ Object.entries(d.inputs||{}).forEach(([k,v])=>{const e=document.getElementById(k);if(e)e.value=v;});
+ Object.entries(d.radios||{}).forEach(([n,v])=>{$$('input[type=radio][name="'+n+'"]').forEach(e=>{if(e.value===v)e.checked=true;});});
+ (d.checks||[]).forEach(s=>{const i=s.indexOf("|");if(i<0)return;const n=s.slice(0,i),v=s.slice(i+1);
+  $$('input[type=checkbox][name="'+n+'"]').forEach(e=>{if(e.value===v)e.checked=true;});});
+ Object.assign(S,d.state||{});
+ return true;
+}
+$("#clearBtn").addEventListener("click",()=>{
+ if(!confirm("Möchtest du wirklich alle auf diesem Gerät gespeicherten Eingaben dieses Moduls löschen? Das lässt sich nicht rückgängig machen."))return;
+ try{localStorage.removeItem(CFG.key);}catch(e){}
+ location.reload();
+});
+let t0;document.addEventListener("input",()=>{clearTimeout(t0);t0=setTimeout(speichern,350);});
+document.addEventListener("change",()=>{clearTimeout(t0);t0=setTimeout(speichern,200);});
+
+/* ---------- Ergebnis ---------- */
+function eins(b){return b?1:0;}
+function punkteGesamt(){return PFLICHT.reduce((s,t)=>s+(S.punkte[t.id]||0),0)+(S.punkte.a1||0)+(S.punkte.a2||0)+(S.punkte.lerncheck||0);}
+function kompetenz(k){const ts=PFLICHT.filter(t=>(t.komp||[]).includes(k));if(k==="historisches_urteil")return eins((S.punkte.a1||0)>=1&&(S.punkte.a2||0)>=1&&ts.every(t=>(S.punkte[t.id]||0)>=1));return eins(ts.length>0&&ts.every(t=>(S.punkte[t.id]||0)>=1));}
+function payload(){
+ const k=klasseOk($("#klasse").value);
+ const pkt=Math.round(punkteGesamt()*10)/10, pct=Math.round(pkt/MAXP*100);
+ const luecken=[];
+ PFLICHT.forEach(t=>{if(!((S.punkte[t.id]||0)>=1))luecken.push(t.name);});
+ if(!((S.punkte.a1||0)>=1))luecken.push("Abschlussentscheidung");
+ if(!((S.punkte.a2||0)>=1))luecken.push("Begründung");
+ const erg={};PFLICHT.forEach(t=>erg[t.id]=S.punkte[t.id]||0);
+ erg.entscheidung=S.punkte.a1||0;erg.begruendung=S.punkte.a2||0;erg.lerncheck=S.punkte.lerncheck||0;
+ const pfl={};PFLICHT.forEach(t=>pfl[t.id]={correct:(S.punkte[t.id]||0)>=1});
+ pfl.entscheidung={correct:(S.punkte.a1||0)>=1};pfl.begruendung={correct:(S.punkte.a2||0)>=1};
+ const zus={},zusB={};TASKS.filter(t=>t.zusatz).forEach(t=>{const e=document.getElementById(t.id);if(e&&e.tagName==="TEXTAREA"){zus[t.id]=e.value.trim();zusB[t.id]=S.texts[t.id]||"nicht bearbeitet";}else{zusB[t.id]=(S.punkte[t.id]||0)>=1?"richtig":"nicht gelöst";}});
+ if(!S.abgabeId)S.abgabeId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2);
+ return{schema:"1.0",fach:"Geschichte",jahrgang:"9",modul_id:CFG.modul,modul_titel:CFG.titel,
+  themenbereich:CFG.bereich,dateiversion:CFG.version,
+  zeitstempel:new Date().toISOString(),
+  name:$("#name").value.trim(),klasse:k.ok?k.wert:$("#klasse").value.trim(),email:$("#email").value.trim(),
+  lernweg:S.lernweg,fortschritt:SCHRITTE.filter(x=>S.done[x]).length+" von "+SCHRITTE.length,
+  ergebnisse:erg,
+  freitexte:Object.assign({leitfrage:$("#a2").value.trim(),begruendung:$("#a2").value.trim(),
+   verstanden:$("#rCan").value.trim(),schwierig:$("#rHard").value.trim(),offene_frage:$("#rOpen").value.trim()},zus),
+  bewertung_freitexte:Object.assign({begruendung:S.a2lab||"nicht bearbeitet"},zusB),
+  lerncheck:lerncheckWerte(),
+  punkte:pkt,max_punkte:MAXP,prozent:pct,
+  auffaelligkeiten:luecken,
+  bearbeitungsstand:Math.round(SCHRITTE.filter(x=>S.done[x]).length/SCHRITTE.length*100),
+  pflichtaufgaben:pfl,
+  kompetenzen:{fachwissen:kompetenz("fachwissen"),zeit_raum:kompetenz("zeit_raum"),quellenarbeit:kompetenz("quellenarbeit"),
+   ursachen_folgen:kompetenz("ursachen_folgen"),perspektivitaet:kompetenz("perspektivitaet"),historisches_urteil:kompetenz("historisches_urteil")},
+  abschlusstest_punkte:pkt,
+  abschlusstest_max:MAXP,
+  selbsteinschaetzung:lerncheckWerte().filter(v=>v==="Sicher").length,
+  fehlende_bereiche:luecken,
+  hosting_modus:/(pages\.dev|netlify\.app|edmundbruns\.com)$/.test(location.hostname)?"live":"lokal",
+  schema_version:"1.0",
+  modul_nummer:CFG.modul,
+  abgabe_id:S.abgabeId};
+}
+function zusammenfassung(p){
+ return "SOL Geschichte 9, Modul "+p.modul_id+": "+p.modul_titel
+ +"\nName: "+(p.name||"-")+"\nKlasse: "+(p.klasse||"-")+"\nLernweg: "+p.lernweg
+ +"\nFortschritt: "+p.fortschritt+"\nPunkte: "+p.punkte+" von "+p.max_punkte+" ("+p.prozent+" Prozent)"
+ +"\nNoch zu sichern: "+(p.auffaelligkeiten.join(", ")||"nichts")
+ +"\nLerncheck: "+(p.lerncheck.filter(Boolean).join(" | ")||"nicht vollständig")
+ +"\nBegründung: "+p.bewertung_freitexte.begruendung;
+}
+function ergebnisBauen(still){
+ if(!pflichtOk(!still)){if(!still)location.hash="start";return null;}
+ if(!val("a1")){if(!still){fb("#buildFb","Bitte triff zuerst in der Abschlussmission deine Entscheidung (A1).","bad");location.hash="abschluss";}return null;}
+ if(!lerncheckWerte().every(Boolean)){if(!still){fb("#buildFb","Bitte fülle zuerst alle drei Aussagen im Lerncheck aus.","bad");location.hash="lerncheck";}return null;}
+ S.punkte.a1=ABS.ok.includes(val("a1"))?1:0;
+ fbClear("#buildFb");
+ const p=payload();
+ $("#resultPanel").classList.add("show");
+ $("#ring").style.setProperty("--p",p.prozent+"%");
+ $("#ringTxt").textContent=p.punkte+" / "+p.max_punkte;
+ const l=$("#lamp");l.className="lamp "+(p.prozent>=80?"g":p.prozent>=50?"y":"r");
+ $("#lampTxt").textContent=p.prozent>=80?"Sicher unterwegs":p.prozent>=50?"Gute Grundlage, einzelne Stellen prüfen":"Wiederholung sinnvoll";
+ $("#empfehlung").textContent=p.prozent>=80?CFG.next:(p.auffaelligkeiten.length?"Sieh dir noch einmal an: "+p.auffaelligkeiten.join(", ")+". Danach geht es weiter: "+CFG.next:"Wiederhole die Abschnitte, die dir schwerfielen.");
+ const zeilen=PFLICHT.map(t=>[t.name,S.punkte[t.id]||0]).concat([["Abschlussentscheidung",S.punkte.a1||0],["Begründung",S.punkte.a2||0],["Lerncheck",S.punkte.lerncheck||0]]);
+ $("#analyse").innerHTML=zeilen.map(([n,v])=>"<li><strong>"+n+":<\/strong> "+(v>=1?"vollständig":v>0?"teilweise":"noch offen")+" ("+v+" P.)<\/li>").join("");
+ $("#summary").textContent=zusammenfassung(p);
+ S.built=true;fortschritt();speichern();if(!still)location.hash="ergebnis";
+ return p;
+}
+$("#buildBtn").addEventListener("click",()=>ergebnisBauen(false));
+$("#printBtn").addEventListener("click",()=>window.print());
+$("#copyBtn").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText($("#summary").textContent);fb("#sendFb","Die Zusammenfassung wurde kopiert.","ok");}
+ catch(e){fb("#sendFb","Kopieren war nicht möglich. Markiere den Text bitte von Hand.","hint");}
+});
+async function senden(){
+ const p=ergebnisBauen(true)||ergebnisBauen(false);
+ if(!p)return;
+ const live=/(pages\.dev|netlify\.app|edmundbruns\.com)$/.test(location.hostname);
+ if(!live){fb("#sendFb","Vorschau-Modus: Hier wird nichts gesendet. Auf der veröffentlichten Seite geht dein Ergebnis an die Lehrkraft. Dein Stand bleibt auf diesem Gerät gespeichert.","hint");return;}
+ const b=$("#sendBtn");b.disabled=true;
+ fb("#sendFb","Übertragung läuft ...","hint");
+ try{
+  const r=await ebSend(CFG.endpoint,p);
+  if(!r.ok){speichern();$("#retryBtn").hidden=false;fb("#sendFb","Nicht gespeichert: "+r.msg+" Deine Arbeit bleibt auf diesem Gerät. Prüfe deine Angaben und tippe dann auf „Erneut senden“.","bad");return;}
+  S.sent=true;speichern();
+  $("#retryBtn").hidden=true;
+  fb("#sendFb","Gespeichert ✓ Dein Ergebnis ist bei deiner Lehrkraft angekommen. Falls die E-Mail-Rückmeldung freigegeben ist, erhältst du sie an deine Adresse.","ok");
+ }catch(e){
+  $("#retryBtn").hidden=false;
+  fb("#sendFb","Die Übertragung hat nicht geklappt, vermutlich wegen der Internetverbindung. Deine Arbeit ist nicht verloren, sie ist auf diesem Gerät gespeichert. Du kannst es mit „Erneut senden“ noch einmal versuchen oder die Zusammenfassung kopieren und der Lehrkraft schicken.","bad");
+ }finally{b.disabled=false;}
+}
+$("#sendBtn").addEventListener("click",senden);
+$("#retryBtn").addEventListener("click",senden);
+
+/* ---------- Lesehilfen ---------- */
+$("#easyBtn").addEventListener("click",()=>{
+ document.body.classList.toggle("easy");
+ $("#easyBtn").setAttribute("aria-pressed",String(document.body.classList.contains("easy")));
+});
+$("#speakBtn").addEventListener("click",()=>{
+ if(!("speechSynthesis" in window)){alert("Vorlesen wird von diesem Browser nicht unterstützt.");return;}
+ speechSynthesis.cancel();
+ const txt=$$("main section").map(s=>s.innerText).join(". ");
+ const u=new SpeechSynthesisUtterance(txt);u.lang="de-DE";u.rate=.95;speechSynthesis.speak(u);
+});
+$("#stopBtn").addEventListener("click",()=>{if("speechSynthesis" in window)speechSynthesis.cancel();});
+window.addEventListener("beforeunload",()=>{if("speechSynthesis" in window)speechSynthesis.cancel();});
+
+/* ---------- Start ---------- */
+const wieder=laden();
+setLernweg(S.lernweg||"standard");
+TASKS.forEach(t=>{
+ if(t.typ==="mc")initMc(t);else if(t.typ==="multi")initMulti(t);
+ else if(t.typ==="zuord"){initZuord(t);zeichneZ(t);}
+ else if(t.typ==="order")initOrder(t);else if(t.typ==="hot")initHot(t);
+ else if(t.typ==="luecke")initLuecke(t);else if(t.typ==="text")initText(t);
+});
+Object.entries(S.fbs||{}).forEach(([k,v])=>{if(k==="d")fb("#dFb",v.m,v.a);else fb("#"+k+"Fb",v.m,v.a);});
+TASKS.filter(t=>t.typ==="luecke"&&S.done[t.id]).forEach(t=>t.richtig.forEach((w,i)=>{const s=$("#"+t.id+"_"+i);if(s&&s.value===w)s.classList.add("ok");}));
+fortschritt();
+if(S.built)ergebnisBauen(true);
+if(wieder&&SCHRITTE.some(k=>S.done[k])){
+ fb("#startFb","Willkommen zurück. Dein gespeicherter Stand wurde geladen. Du kannst dort weitermachen, wo du aufgehört hast.","ok");
+}
+</script>
+</body>
+</html>

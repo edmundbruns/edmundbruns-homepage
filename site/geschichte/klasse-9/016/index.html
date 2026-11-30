@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#4a4458">
+<meta name="description" content="SOL Geschichte Jahrgang 9, Modul 016: Wie endeten Krieg und NS-Herrschaft?">
+<title>SOL Geschichte 9 | Modul 016 | Wie endeten Krieg und NS-Herrschaft?</title>
+<style>
+:root{--ink:#1d1b22;--paper:#fff;--cream:#ecebf1;--soft:#ecebf1;--bg:#f4f3f1;--green:#4a4458;--gold:#aa6d18;--gold-text:#8f5a12;--red:#9b352d;--blue:#1168c4;--line:#d9d6df;--ok:#1d6b4f;--okbg:#eaf4ef;--warn:#7a4b12;--warnbg:#fdf5e7;--bad:#9b352d;--badbg:#fbeeee;--shadow:0 14px 40px #1d1b2214;--radius:18px;--focus:#1168c4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+button,input,select,textarea{min-height:44px}
+button{cursor:pointer}
+a{color:var(--blue)}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px;border-radius:6px}
+header{background:linear-gradient(130deg,#1f1c26,#4a4458);color:#f7f6fa;padding:20px 16px 26px}
+.shell{max-width:1040px;margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:700;letter-spacing:.02em}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{background:#f7f6fa;color:#1f1c26;border:0;border-radius:12px;padding:9px 12px;font-weight:750;min-height:44px}
+.hero{margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end}
+@media(max-width:720px){.hero{grid-template-columns:1fr}}
+.eyebrow{font-weight:800;color:#e9c98f;text-transform:uppercase;letter-spacing:.09em;font-size:.8rem}
+.hero h1{font-size:clamp(1.7rem,4.4vw,2.9rem);line-height:1.08;margin:.3rem 0}
+.hero p{margin:.4rem 0;color:#eceaf2;max-width:66ch}
+.badge{background:#ffffff22;border:1px solid #ffffff55;border-radius:16px;padding:14px 16px;text-align:center;min-width:120px}
+.badge strong{display:block;font-size:1.9rem;line-height:1}
+.progress{position:sticky;top:0;z-index:20;background:#fffffff2;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.progress .shell{display:flex;align-items:center;gap:12px;padding:8px 16px}
+.track{flex:1;height:12px;background:var(--cream);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#4a4458,#a99bc4);transition:width .35s}
+.ptext{font-weight:750;font-size:.9rem;white-space:nowrap}
+.layout{max-width:1040px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static!important}}
+.side{position:sticky;top:64px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow)}
+.side nav{display:grid;gap:2px}
+.side a{display:block;padding:9px 10px;border-radius:10px;text-decoration:none;color:#2c2933;font-weight:650;font-size:.94rem}
+.side a:hover{background:var(--cream)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:18px;box-shadow:var(--shadow);min-width:0}
+@media(max-width:480px){.card{padding:16px 14px}}
+.card h2{margin:.1rem 0 .7rem;font-size:1.35rem;color:var(--green)}
+.card h3{margin:1.1rem 0 .4rem;font-size:1.08rem;color:#2c2933}
+.chronos{display:flex;gap:12px;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:14px;padding:12px 14px;margin:12px 0}
+.chronos .av{flex:0 0 46px}
+.chronos p{margin:.15rem 0}
+.chronos .who{font-weight:800;color:var(--gold-text)}
+.akte{border:2px dashed var(--gold);border-radius:14px;padding:14px;background:#fdf8ee;margin:12px 0}
+.akte .stamp{display:inline-block;border:2px solid var(--red);color:var(--red);font-weight:800;letter-spacing:.12em;padding:3px 9px;border-radius:6px;transform:rotate(-3deg);font-size:.78rem}
+.notice{background:var(--cream);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:12px 14px;margin:12px 0}
+.notice.warn{border-left-color:var(--gold);background:var(--warnbg)}
+.notice.privacy{border-left-color:var(--green);font-size:.94rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.field{display:grid;gap:5px;min-width:0}
+.field label,.legend{font-weight:750;color:#2c2933}
+input[type=text],input[type=email],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+textarea{min-height:96px;resize:vertical}
+.hint{font-size:.88rem;color:#6a5a4c}
+.btn{background:var(--green);color:#f7f6fa;border:0;border-radius:12px;padding:12px 16px;font-weight:750;margin:6px 6px 0 0}
+.btn.sec{background:#fff;color:var(--green);border:1px solid var(--green)}
+.btn.gold{background:var(--gold)}
+.btn.danger{background:#fff;color:var(--red);border:1px solid var(--red)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.fb{display:none;margin-top:11px;padding:12px;border-radius:12px;font-weight:680}
+.fb.show{display:block}
+.fb.ok{color:var(--ok);background:var(--okbg);border:1px solid #9ccbb0}
+.fb.hint{color:var(--warn);background:var(--warnbg);border:1px solid #e8c99a}
+.fb.bad{color:var(--bad);background:var(--badbg);border:1px solid #ddaaaa}
+.task{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;background:#fff;min-width:0}
+@media(max-width:480px){.task{padding:12px 10px}}
+.task .tag{display:inline-block;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:800;color:#6a5a4c;letter-spacing:.04em}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opts label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;cursor:pointer}
+.opts label:hover{background:var(--cream)}
+.opts input{margin-top:3px;min-height:auto;width:20px;height:20px;flex:0 0 auto}
+fieldset{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-weight:700;min-height:44px}
+.chip[aria-pressed=true]{border-color:var(--green);background:#f6e7da}
+.chip.ok{border-color:var(--ok);background:var(--okbg)}
+.chip.no{border-color:var(--bad);background:var(--badbg)}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
+.zones.z4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.zones.z3{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.task>label.legend{display:block;margin:8px 0 4px}
+.zone{border:2px dashed var(--line);border-radius:14px;padding:10px;background:#fff;min-height:104px;cursor:pointer}
+.zone.over{border-color:var(--gold);background:#fffaf0}
+.zone h4{margin:.1rem 0 .5rem;font-size:.98rem;color:var(--green)}
+.zone .drop{display:flex;flex-wrap:wrap;gap:6px;min-height:44px}
+.piece{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;font-weight:650;min-height:44px;display:inline-flex;align-items:center;gap:6px;text-align:left;max-width:100%;color:var(--ink)}
+.piece[aria-pressed=true]{border-color:var(--gold);background:#fffaf0;box-shadow:0 0 0 3px #aa6d1833}
+.piece.ok{border-color:var(--ok);background:var(--okbg)}
+.piece.no{border-color:var(--bad);background:var(--badbg)}
+.piece.ok::after,.chip.ok::after{content:' \2713';font-weight:900;color:var(--ok)}
+.piece.no::after,.chip.no::after{content:' \2717';font-weight:900;color:var(--bad)}
+.order{display:grid;gap:8px;margin:10px 0}
+.orow{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff}
+.orow .nr{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--green)}
+.orow span.t{flex:1;font-weight:650;min-width:0}
+.orow button{width:44px;min-height:44px;border:1px solid var(--line);background:var(--cream);border-radius:10px;font-size:1.1rem;font-weight:800;flex:0 0 auto}
+.orow.ok{border-color:var(--ok);background:var(--okbg)}
+@media(max-width:520px){.orow{flex-wrap:wrap}.orow span.t{flex:1 1 calc(100% - 44px)}.orow button:first-of-type{margin-left:auto}}
+.svgwrap{border:1px solid var(--line);border-radius:14px;background:#fff;padding:8px;margin-top:10px;overflow:hidden}
+svg.pic{width:100%;height:auto;display:block;touch-action:manipulation}
+.hot{cursor:pointer;transition:filter .15s}
+.svgwrap .hot:hover{filter:drop-shadow(0 0 5px #aa6d18aa)}
+.hot.found{filter:drop-shadow(0 0 6px #17633b)}
+.hot:focus-visible{outline:4px solid var(--focus)}
+.legendlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.legendlist span{font-size:.86rem;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--cream)}
+details.gloss{border:1px solid var(--line);border-radius:12px;background:#fff;margin:8px 0}
+details.gloss>summary{cursor:pointer;padding:11px 13px;font-weight:750;color:var(--green);list-style:none;display:flex;gap:9px;align-items:center;min-height:44px}
+details.gloss>summary::-webkit-details-marker{display:none}
+details.gloss>summary::before{content:'+';font-weight:900;color:var(--gold-text);width:1.1em;text-align:center}
+details.gloss[open]>summary::before{content:'\2212'}
+details.gloss .body{padding:0 13px 13px;color:#45362a}
+.scale{display:flex;gap:8px;flex-wrap:wrap}
+.scale label{flex:1 1 120px;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:#fff;cursor:pointer;font-weight:700}
+.scale input{margin-right:6px;min-height:auto}
+.result{display:none;margin-top:14px}
+.result.show{display:block}
+.score{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ring{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--green) var(--p,0%),var(--cream) 0);display:grid;place-items:center;font-weight:900;font-size:1.2rem;color:var(--green)}
+.ring i{background:var(--paper);width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.lamp{width:18px;height:18px;border-radius:50%;display:inline-block;background:#bbb;margin-right:8px;border:1px solid #0002;vertical-align:middle}
+.lamp.g{background:#2f8f5b}.lamp.y{background:#d8a325}.lamp.r{background:#b6483f}
+.pay{background:#2e2118;color:#ecebf1;border-radius:12px;padding:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.abz{border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;color:#8c8178;background:#fff;font-size:.9rem}
+.abz.on{border-color:var(--gold);color:var(--gold-text);background:#fffaf0}
+blockquote.q{margin:10px 0;padding:10px 14px;border-left:4px solid var(--green);background:#fff;border-radius:0 10px 10px 0}
+blockquote.q p{margin:.35rem 0}
+.orig{font-size:.9rem;color:#6a5a4c;font-style:italic}
+.cloze{line-height:2.4}
+.cloze select{width:auto;max-width:100%;display:inline-block;margin:2px 3px;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:700;min-height:44px}
+.cloze select.ok{border-color:var(--ok);background:var(--okbg)}
+.cloze select.no{border-color:var(--bad);background:var(--badbg)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--cream);font-weight:800}
+.tbl td.n,.tbl th.n{text-align:right;white-space:nowrap}
+.tblwrap{overflow-x:auto;max-width:100%}
+.wort{font-size:.9rem;color:#45362a}
+.merk{background:#fff8ea;border:2px solid #e2c48d;border-radius:14px;padding:12px 14px;margin:12px 0}
+.merk b.k{display:block;color:var(--gold-text);text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;margin-bottom:2px}
+.fund{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:start;margin:10px 0}
+@media(max-width:640px){.fund{grid-template-columns:minmax(0,1fr)}}
+.facts{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.facts li{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff}
+.facts li b{color:var(--green)}
+.wq{display:inline-block;background:var(--green);color:#fff;border-radius:8px;padding:0 7px;font-weight:800;margin-right:4px}
+footer{max-width:1040px;margin:10px auto 40px;padding:0 16px;color:#6a5a4c;font-size:.9rem}
+body.easy{font-size:19px}
+body.easy .card{padding:22px}
+body.easy p,body.easy li{line-height:1.75;max-width:62ch}
+body:not(.lw-weiter) [data-lw="weiter"]{display:none}
+body.lw-sicher [data-lw="standard"]{display:none}
+body:not(.lw-sicher) [data-lw="sicher"]{display:none}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{header,.progress,.side,.tools,.no-print,.btn{display:none!important}.layout{display:block}.card{box-shadow:none;break-inside:avoid}.result{display:block!important}body{background:#fff;font-size:11pt}}
+</style>
+<script>/* Abgabe senden und Antwort des Auswertungssystems lesen */
+window.ebSend=async function(url,payload){var r,t="",j=null;
+ try{r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});t=await r.text();}
+ catch(e){return{ok:false,msg:"Keine Verbindung zum Auswertungssystem. Prüfe das Internet und versuche es noch einmal."};}
+ try{j=JSON.parse(t);}catch(e){}
+ if(j&&(j.ok===true||/^(ok|gespeichert|success)$/i.test(String(j.status||""))))return{ok:true,data:j};
+ return{ok:false,msg:(j&&(j.error||j.message))?String(j.error||j.message):"Das Auswertungssystem hat die Abgabe nicht bestätigt."};};
+</script>
+</head>
+<body class="lw-standard">
+<header>
+ <div class="shell">
+  <div class="topline">
+   <div>SOL Geschichte 9 · Oberschule Niedersachsen</div>
+   <div class="tools" aria-label="Lesehilfen">
+    <button type="button" id="easyBtn" aria-pressed="false">Leichter lesen</button>
+    <button type="button" id="speakBtn">Vorlesen</button>
+    <button type="button" id="stopBtn">Stopp</button>
+   </div>
+  </div>
+  <div class="hero">
+   <div>
+    <div class="eyebrow">Nationalsozialismus und Zweiter Weltkrieg · Modul 016</div>
+    <h1>Wie endeten Krieg und NS-Herrschaft?</h1>
+    <p>Am 8. Mai 1945 endete der Krieg in Europa mit der bedingungslosen Kapitulation der Wehrmacht. Für die einen war das ein Tag der Niederlage, für andere die Rettung. In diesem Modul untersuchst du, wie es zum Ende kam und was danach geschah.</p>
+   </div>
+   <div class="badge"><span>Modul</span><strong>016</strong><span>45 bis 60 Minuten</span></div>
+  </div>
+ </div>
+</header>
+<div class="progress"><div class="shell"><div class="track" role="progressbar" aria-label="Lernfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar"><div class="bar" id="pfill"></div></div><div class="ptext" id="ptext">0 von 11 Schritten</div></div></div>
+<div class="layout">
+<aside class="side no-print"><nav aria-label="Modulabschnitte">
+ <a href="#start">Start</a>
+ <a href="#mission">Die Mission</a>
+ <a href="#diagnose">Was glaubst du?</a>
+ <a href="#wende">Wendepunkte</a>
+ <a href="#ende">Kriegsende</a>
+ <a href="#erleben">Wie erlebt?</a>
+ <a href="#danach">Nach dem Krieg</a>
+ <a href="#quelle">Die Quelle</a>
+ <a href="#glossar">Fachwörter</a>
+ <a href="#lerncheck">Lerncheck</a>
+ <a href="#abschluss">Abschlussmission</a>
+ <a href="#ergebnis">Ergebnis</a>
+</nav></aside>
+<main id="content">
+
+<section class="card" id="start">
+<h2>Bevor du beginnst</h2>
+<div class="grid2">
+ <div class="field"><label for="name">Name oder Lerncode</label><input type="text" id="name" autocomplete="name" maxlength="80" required><span class="hint">Wenn du deinen Namen nicht eingeben möchtest, nutze deinen Lerncode.</span></div>
+ <div class="field"><label for="klasse">Klasse</label><input type="text" id="klasse" maxlength="30" required placeholder="zum Beispiel 9a"><span class="hint">Möglich sind zum Beispiel 9a, Klasse 9a, R9a oder nur 9.</span></div>
+ <div class="field"><label for="email">E-Mail-Adresse</label><input type="email" id="email" autocomplete="email" maxlength="120" required><span class="hint">An diese Adresse kann deine Rückmeldung gehen.</span></div>
+ <fieldset class="field" style="border:0;padding:0;margin:0;grid-column:1/-1"><legend class="legend">Mein Lernweg</legend>
+  <div class="chips" role="radiogroup" aria-label="Lernweg wählen">
+   <button type="button" class="chip" data-lwbtn="sicher" aria-pressed="false">Sicher werden</button>
+   <button type="button" class="chip" data-lwbtn="standard" aria-pressed="true">Standard</button>
+   <button type="button" class="chip" data-lwbtn="weiter" aria-pressed="false">Weiterdenken</button>
+  </div>
+  <p class="hint" id="lwInfo">Standard: ausgewogene Mischung aus Erklärung und eigener Arbeit.</p>
+ </fieldset>
+</div>
+<h3>Das lernst du in diesem Modul</h3>
+<ul><li>Du ordnest die Wendepunkte des Krieges von 1941 bis 1945.</li><li>Du erklärst, warum Deutschland den Krieg verlor.</li><li>Du beschreibst das Kriegsende in Europa und im Emsland.</li><li>Du vergleichst, wie unterschiedlich Menschen das Kriegsende erlebten.</li><li>Du lernst, was die Alliierten nach dem Krieg beschlossen.</li></ul>
+<div class="notice privacy"><strong>Datenschutz:</strong> Deine Eingaben werden nur auf diesem Gerät gespeichert, damit du später weiterarbeiten kannst. Erst wenn du am Ende auf „Ergebnis an die Lehrkraft senden“ tippst, werden die angezeigten Angaben übertragen. Es gibt keine Werbung, kein Tracking und keine Weitergabe an Dritte. Mit „Gespeicherten Stand löschen“ entfernst du alles wieder von diesem Gerät.</div>
+<button class="btn" type="button" id="startBtn">Modul starten</button>
+<button class="btn danger" type="button" id="clearBtn">Gespeicherten Stand löschen</button>
+<div class="fb" id="startFb" role="status" aria-live="polite"></div>
+</section>
+
+<section class="card" id="mission">
+<h2>Der Auftrag</h2>
+<div class="akte">
+ <span class="stamp">Modul 016</span>
+ <p><strong>Ausgangspunkt:</strong> Über den 8. Mai 1945 wird in Deutschland seit Jahrzehnten gestritten. War er ein Tag der Niederlage, ein Tag der Befreiung oder beides?</p>
+ <p><strong>Dein Auftrag:</strong> Finde heraus, wie der Krieg zu Ende ging und wie verschiedene Menschen dieses Ende erlebten. Am Ende bildest du dir ein eigenes Urteil.</p>
+</div>
+<p><strong>Zum Einstieg:</strong> Viele Familien haben Erinnerungen an das Kriegsende: an Flucht, an Bomben, an die Rückkehr eines Vaters aus der Gefangenschaft oder an die Befreiung aus einem Lager. Vielleicht kennst du solche Geschichten aus deiner Familie.</p>
+<div class="chronos"><div class="av"><svg width="46" height="46" aria-hidden="true" focusable="false" viewBox="0 0 46 46"><circle cx="23" cy="23" r="22" fill="#ecebf1" stroke="#aa6d18" stroke-width="2"/><path d="M8 41c2-9 8-13 15-13s13 4 15 13" fill="#4a4458"/><circle cx="23" cy="18" r="8" fill="#f1d3b5" stroke="#2f2a3a" stroke-width="1.5"/><path d="M15 15c2-7 14-7 16 0" fill="#e9e1d6" stroke="#2f2a3a" stroke-width="1.2"/><circle cx="20" cy="18.5" r="2.6" fill="none" stroke="#1d1b22" stroke-width="1.3"/><circle cx="26" cy="18.5" r="2.6" fill="none" stroke="#1d1b22" stroke-width="1.3"/><path d="M22.6 18.5h0.8M20 23q3 2 6 0" stroke="#1d1b22" stroke-width="1.2" fill="none"/><path d="M31 30h6l-2.4 4 2.4 4h-6l2.4-4z" fill="#e9c98f" stroke="#aa6d18" stroke-width="1.2"/></svg></div><div><p class="who">Chronos, Hüter der Zeit</p><p>Das Ende des Krieges war kein einzelner Moment. In manchen Orten endete er schon im Herbst 1944, im Emsland im April 1945, in Berlin erst Anfang Mai. Und in Asien ging der Krieg sogar noch weiter.</p></div></div>
+<p><strong>Leitfrage:</strong> Wie endeten Krieg und NS-Herrschaft?</p>
+</section>
+<section class="card" id="diagnose">
+<h2>Was glaubst du?</h2>
+<p>Drei kurze Fragen zum Einstieg. Sie werden nicht benotet und helfen dir nur bei der Einschätzung.</p><div class="task"><span class="tag">Vermutung</span><fieldset style="border:0;padding:0;margin:0"><legend class="legend">D1. Wann trat die bedingungslose Kapitulation der Wehrmacht in Kraft?</legend><div class="opts"><label><input type="radio" name="d1" value="a"><span>Am 8. Mai 1945</span></label><label><input type="radio" name="d1" value="b"><span>Am 9. November 1918</span></label><label><input type="radio" name="d1" value="c"><span>Am 30. Januar 1933</span></label></div></fieldset></div><div class="task"><span class="tag">Vermutung</span><fieldset style="border:0;padding:0;margin:0"><legend class="legend">D2. Wer befreite am 27. Januar 1945 das Lager Auschwitz?</legend><div class="opts"><label><input type="radio" name="d2" value="a"><span>Die Rote Armee</span></label><label><input type="radio" name="d2" value="b"><span>Amerikanische Truppen</span></label><label><input type="radio" name="d2" value="c"><span>Britische Truppen</span></label></div></fieldset></div><div class="task"><span class="tag">Richtig oder falsch</span><fieldset style="border:0;padding:0;margin:0"><legend class="legend">D3. Mit der deutschen Kapitulation war der Zweite Weltkrieg überall auf der Welt zu Ende.</legend><div class="opts"><label><input type="radio" name="d3" value="r"><span>Das stimmt</span></label><label><input type="radio" name="d3" value="f"><span>Das stimmt nicht</span></label></div></fieldset></div><button class="btn" type="button" id="dCheck">Einschätzung auswerten</button><div class="fb" id="dFb" role="status" aria-live="polite"></div>
+</section>
+<section class="card" id="wende">
+<h2>Die Wende im Krieg</h2>
+<p>Bis 1941 eroberte die Wehrmacht große Teile Europas. Dann wendete sich das Blatt. Nach dem japanischen Angriff auf Pearl Harbor erklärte Deutschland am 11. Dezember 1941 den USA den Krieg. Nun kämpfte Deutschland gegen die drei größten Mächte der Welt: die USA, die Sowjetunion und Großbritannien.</p>
+<div class="task"><span class="tag">Zeitleiste</span><p><strong>Auftrag:</strong> Bringe die Wendepunkte und Ereignisse in die richtige Reihenfolge.</p><div class="order" id="wendeList" aria-label="Liste zum Ordnen"></div><button class="btn" type="button" id="wendeCheck">Reihenfolge prüfen</button><button class="btn sec" type="button" id="wendeReset">Neu mischen</button><div class="fb" id="wendeFb" role="status" aria-live="polite"></div><div class="notice" data-lw="sicher"><strong>Hilfe:</strong> Die Jahre lauten 1941, 1943, 1944, 1944, 1945, 1945, 1945. Juni kommt vor Juli.</div></div><div class="task"><span class="tag">Ursachen</span><fieldset style="border:0;padding:0;margin:0"><legend class="legend">W1. Warum verlor Deutschland den Krieg? Wähle alle zutreffenden Gründe.</legend><div class="opts"><label><input type="checkbox" name="warum" value="macht"><span>Die Alliierten hatten zusammen viel mehr Soldaten, Rohstoffe und Fabriken.</span></label><label><input type="checkbox" name="warum" value="front"><span>Deutschland musste an mehreren Fronten gleichzeitig kämpfen.</span></label><label><input type="checkbox" name="warum" value="luft"><span>Die Alliierten beherrschten ab 1944 den Luftraum über Deutschland.</span></label><label><input type="checkbox" name="warum" value="zuviel"><span>Die Wehrmacht hatte zu viele Panzer und wusste nicht, wohin damit.</span></label></div></fieldset><button class="btn" type="button" id="warumCheck">Prüfen</button><button class="btn sec" type="button" id="warumReset">Zurücksetzen</button><div class="fb" id="warumFb" role="status" aria-live="polite"></div></div>
+</section>
+<section class="card" id="ende">
+<h2>Das Ende in Europa und im Emsland</h2>
+<p>In den letzten Kriegsmonaten starben Hunderttausende Menschen. Städte wurden bombardiert. Häftlinge wurden auf <strong>Todesmärsche</strong> getrieben. Millionen Deutsche flohen aus den Ostgebieten vor der Roten Armee oder wurden später vertrieben. Wer von Kapitulation sprach, konnte von Standgerichten zum Tod verurteilt werden.</p>
+<p>Im <strong>Emsland</strong> rückten im April 1945 kanadische, britische und polnische Truppen vor. Am 12. April 1945 befreiten Soldaten der 1. Polnischen Panzerdivision das Kriegsgefangenenlager Oberlangen. Dort waren über tausend Frauen gefangen, die 1944 im Warschauer Aufstand gekämpft hatten. Nach dem Krieg verwalteten polnische Soldaten einige Jahre das Gebiet um Haren. Die Stadt hieß von 1945 bis 1948 Maczków.</p>
+<div class="svgwrap"><svg class="pic" style="max-width:620px;margin:auto" viewBox="0 0 400 300" role="img" aria-label="Schematische Karte von Deutschland und Nordostfrankreich im Frühjahr 1945. Pfeile zeigen den Vormarsch der Westalliierten von Westen und der Roten Armee von Osten. Vier Orte sind mit A bis D markiert.">
+<rect width="400" height="300" fill="#eef3f7"/>
+<path d="M0 120 L70 110 L96 150 L92 240 L60 290 L0 290Z" fill="#e6e0d0" stroke="#7a6a3a" stroke-width="1.5"/>
+<text x="10" y="276" font-size="12" font-weight="800" fill="#5c4a1a">Frankreich</text>
+<path d="M110 70 L170 52 L250 58 L300 72 L310 140 L300 200 L262 250 L200 276 L140 262 L110 200 L96 150Z" fill="#d9d6df" stroke="#4a4458" stroke-width="2"/>
+<text x="124" y="236" font-size="13" font-weight="800" fill="#2c2933">Deutsches Reich</text>
+<path d="M168 64 Q200 100 226 150 Q244 190 266 236" fill="none" stroke="#4f6b85" stroke-width="2.5"/>
+<text x="160" y="104" font-size="11" fill="#4f6b85" font-style="italic">Elbe</text>
+<g fill="none" stroke-width="5" stroke-linecap="round"><path d="M40 160 L118 150" stroke="#1d6b4f"/><path d="M60 225 L130 205" stroke="#1d6b4f"/><path d="M392 110 L318 112" stroke="#9b352d"/><path d="M392 190 L310 178" stroke="#9b352d"/></g>
+<path d="M118 150 l-10 -8 l2 16Z M130 205 l-11 -6 l4 15Z" fill="#1d6b4f"/><path d="M318 112 l10 -8 l0 16Z M310 178 l10 -6 l-2 16Z" fill="#9b352d"/>
+<text x="14" y="146" font-size="11" fill="#1d6b4f" font-weight="700">Westalliierte</text>
+<text x="324" y="100" font-size="11" fill="#9b352d" font-weight="700">Rote Armee</text>
+<g id="eEmsland" class="hot" data-task="karte" tabindex="0" role="button" aria-label="Ort A im Nordwesten Deutschlands"><circle cx="128" cy="96" r="16" fill="#fff" fill-opacity=".01"/><circle cx="128" cy="96" r="9" fill="#aa6d18" stroke="#fff" stroke-width="2"/><text x="124" y="100" font-size="10" font-weight="800" fill="#fff">A</text></g>
+<g id="eBerlin" class="hot" data-task="karte" tabindex="0" role="button" aria-label="Ort B im Nordosten Deutschlands"><circle cx="270" cy="112" r="16" fill="#fff" fill-opacity=".01"/><circle cx="270" cy="112" r="9" fill="#aa6d18" stroke="#fff" stroke-width="2"/><text x="266" y="116" font-size="10" font-weight="800" fill="#fff">B</text></g>
+<g id="eTorgau" class="hot" data-task="karte" tabindex="0" role="button" aria-label="Ort C an der Elbe in der Mitte Deutschlands"><circle cx="226" cy="152" r="16" fill="#fff" fill-opacity=".01"/><circle cx="226" cy="152" r="9" fill="#aa6d18" stroke="#fff" stroke-width="2"/><text x="222" y="156" font-size="10" font-weight="800" fill="#fff">C</text></g>
+<g id="eReims" class="hot" data-task="karte" tabindex="0" role="button" aria-label="Ort D in Nordostfrankreich"><circle cx="50" cy="196" r="16" fill="#fff" fill-opacity=".01"/><circle cx="50" cy="196" r="9" fill="#aa6d18" stroke="#fff" stroke-width="2"/><text x="46" y="200" font-size="10" font-weight="800" fill="#fff">D</text></g>
+<text x="150" y="292" font-size="11" fill="#5b6660">Schematische Karte, nicht maßstabsgetreu.</text>
+</svg></div>
+<div class="legendlist" aria-hidden="true"><span>Grüne Pfeile: Westalliierte</span><span>Rote Pfeile: Rote Armee</span><span>Blau: Elbe</span></div><div class="task"><span class="tag">Kartenarbeit</span><h3>Suchauftrag</h3><p class="hint">Tippe in der Karte auf den gesuchten Ort oder wähle ihn unten aus.</p><p id="karteTask"></p><div class="chips" id="karteAlt" aria-label="Orte auswählen, gleichwertig zum Antippen in der Karte"></div><button class="btn sec" type="button" id="karteReset">Aufgabe zurücksetzen</button><div class="fb" id="karteFb" role="status" aria-live="polite"></div></div>
+</section>
+<section class="card" id="erleben">
+<h2>Wie erlebten Menschen das Kriegsende?</h2>
+<p>Das Ende des Krieges bedeutete für Menschen sehr Unterschiedliches. Manche erlebten auch beides zugleich: Erleichterung, dass der Krieg vorbei war, und Not, Trauer oder Angst vor der Zukunft.</p>
+<div class="notice"><strong>Darstellung:</strong> Die folgenden Karten beschreiben typische Erfahrungen. Es sind keine Zitate.</div>
+<div class="task"><span class="tag">Perspektivwechsel</span><p><strong>Auftrag:</strong> Ordne jede Erfahrung zu. Bedeutete das Kriegsende für diese Menschen vor allem Befreiung oder vor allem Verlust und Not?</p><p class="hint">Tippe eine Karte an und danach das passende Feld. Mit der Maus kannst du die Karten auch ziehen. Eine falsch abgelegte Karte kannst du wieder antippen und neu ablegen.</p><div class="chips" id="erlebenPieces" aria-label="Karten zum Zuordnen"></div><div class="zones "><div class="zone" data-task="erleben" data-zone="bef" tabindex="0" role="button" aria-label="Ablegen bei Vor allem Befreiung"><h4>Vor allem Befreiung</h4><div class="drop"></div></div><div class="zone" data-task="erleben" data-zone="not" tabindex="0" role="button" aria-label="Ablegen bei Vor allem Verlust und Not"><h4>Vor allem Verlust und Not</h4><div class="drop"></div></div></div><button class="btn" type="button" id="erlebenCheck">Zuordnung prüfen</button><button class="btn sec" type="button" id="erlebenReset">Zurücksetzen</button><div class="fb" id="erlebenFb" role="status" aria-live="polite"></div></div>
+</section>
+<section class="card" id="danach">
+<h2>Was beschlossen die Sieger?</h2>
+<p>Deutschland wurde in vier <strong>Besatzungszonen</strong> aufgeteilt: eine amerikanische, eine britische, eine französische und eine sowjetische. Das Emsland gehörte zur britischen Zone. Auf der Potsdamer Konferenz im Sommer 1945 berieten die USA, die Sowjetunion und Großbritannien über die Zukunft Deutschlands. Ab November 1945 standen in Nürnberg führende Nationalsozialisten vor einem internationalen Gericht.</p>
+<div class="task"><span class="tag">Lückentext</span><p><strong>Auftrag:</strong> Wähle in jeder Lücke das passende Wort.</p><p class="cloze">Nach der Kapitulation übernahmen die <select id="danach_0" aria-label="Lücke 1"><option value="">bitte wählen</option><option value="Alliierten">Alliierten</option><option value="Besatzungszonen">Besatzungszonen</option><option value="Potsdamer Konferenz">Potsdamer Konferenz</option><option value="entnazifiziert">entnazifiziert</option><option value="Nürnberger Prozess">Nürnberger Prozess</option><option value="Bundesländer">Bundesländer</option><option value="Wiener Kongress">Wiener Kongress</option></select> die Regierungsgewalt in Deutschland. Das Land wurde in vier <select id="danach_1" aria-label="Lücke 2"><option value="">bitte wählen</option><option value="Alliierten">Alliierten</option><option value="Besatzungszonen">Besatzungszonen</option><option value="Potsdamer Konferenz">Potsdamer Konferenz</option><option value="entnazifiziert">entnazifiziert</option><option value="Nürnberger Prozess">Nürnberger Prozess</option><option value="Bundesländer">Bundesländer</option><option value="Wiener Kongress">Wiener Kongress</option></select> aufgeteilt. Auf der <select id="danach_2" aria-label="Lücke 3"><option value="">bitte wählen</option><option value="Alliierten">Alliierten</option><option value="Besatzungszonen">Besatzungszonen</option><option value="Potsdamer Konferenz">Potsdamer Konferenz</option><option value="entnazifiziert">entnazifiziert</option><option value="Nürnberger Prozess">Nürnberger Prozess</option><option value="Bundesländer">Bundesländer</option><option value="Wiener Kongress">Wiener Kongress</option></select> im Sommer 1945 beschlossen die Sieger unter anderem: Deutschland sollte entmilitarisiert und <select id="danach_3" aria-label="Lücke 4"><option value="">bitte wählen</option><option value="Alliierten">Alliierten</option><option value="Besatzungszonen">Besatzungszonen</option><option value="Potsdamer Konferenz">Potsdamer Konferenz</option><option value="entnazifiziert">entnazifiziert</option><option value="Nürnberger Prozess">Nürnberger Prozess</option><option value="Bundesländer">Bundesländer</option><option value="Wiener Kongress">Wiener Kongress</option></select> werden. Im <select id="danach_4" aria-label="Lücke 5"><option value="">bitte wählen</option><option value="Alliierten">Alliierten</option><option value="Besatzungszonen">Besatzungszonen</option><option value="Potsdamer Konferenz">Potsdamer Konferenz</option><option value="entnazifiziert">entnazifiziert</option><option value="Nürnberger Prozess">Nürnberger Prozess</option><option value="Bundesländer">Bundesländer</option><option value="Wiener Kongress">Wiener Kongress</option></select> wurden führende Nationalsozialisten vor Gericht gestellt.</p><button class="btn" type="button" id="danachCheck">Lücken prüfen</button><div class="fb" id="danachFb" role="status" aria-live="polite"></div><div class="notice" data-lw="sicher"><strong>Hilfe:</strong> Zwei Begriffe bleiben übrig: Bundesländer und Wiener Kongress.</div></div>
+</section>
+<section class="card" id="quelle">
+<h2>Die Quelle: die Kapitulationsurkunde</h2>
+<div class="akte">
+ <span class="stamp">Quelle</span>
+ <p><strong>Textquelle: Urkunde über die militärische Kapitulation, Berlin, 8. Mai 1945.</strong></p>
+<p>Die Urkunde wurde in Berlin-Karlshorst kurz vor Mitternacht unterschrieben. Für die Wehrmacht unterzeichneten Generalfeldmarschall Wilhelm Keitel, Admiral Hans-Georg von Friedeburg und Generaloberst Hans-Jürgen Stumpff. Für die Alliierten unterzeichneten der sowjetische Marschall Georgi Schukow und der britische Luftmarschall Arthur Tedder. Die wichtigsten Punkte, <strong>vereinfacht wiedergegeben</strong>:</p>
+<blockquote style="margin:10px 0;padding:10px 14px;background:#fff;border-radius:10px">Die Unterzeichner erklären im Namen des Oberkommandos der Wehrmacht die bedingungslose Kapitulation aller deutschen Streitkräfte zu Lande, zu Wasser und in der Luft. Alle Kampfhandlungen sind am 8. Mai 1945 um 23.01 Uhr mitteleuropäischer Zeit einzustellen. Die Truppen bleiben, wo sie sind, und geben ihre Waffen ab. Schiffe, Flugzeuge und Ausrüstung dürfen nicht zerstört werden.<br><span class="hint">Kapitulationsurkunde vom 8. Mai 1945, Artikel 1 und 2, vereinfacht wiedergegeben</span></blockquote>
+</div><div class="task"><span class="tag">Quellenarbeit</span><fieldset style="border:0;padding:0;margin:0"><legend class="legend">S1. Was bedeutet „bedingungslose Kapitulation“?</legend><div class="opts"><label><input type="radio" name="s1" value="a"><span>Deutschland ergibt sich vollständig und kann keine Forderungen mehr stellen.</span></label><label><input type="radio" name="s1" value="b"><span>Deutschland und die Alliierten handeln einen fairen Kompromiss aus.</span></label><label><input type="radio" name="s1" value="c"><span>Nur die Truppen im Westen hören auf zu kämpfen.</span></label></div></fieldset><button class="btn" type="button" id="s1Check">Prüfen</button><div class="fb" id="s1Fb" role="status" aria-live="polite"></div></div><div class="task"><span class="tag">Quellenkritik</span><fieldset style="border:0;padding:0;margin:0"><legend class="legend">S2. Prüfe die Quelle. Welche Aussagen stimmen?</legend><div class="opts"><label><input type="checkbox" name="s2" value="militaer"><span>Die Urkunde wurde von Militärs unterzeichnet, nicht von einer gewählten Regierung.</span></label><label><input type="checkbox" name="s2" value="alle"><span>Vertreter der Westalliierten und der Sowjetunion unterzeichneten gemeinsam.</span></label><label><input type="checkbox" name="s2" value="darstellung"><span>Die Urkunde ist eine Darstellung, die Historiker nach dem Krieg geschrieben haben.</span></label><label><input type="checkbox" name="s2" value="frieden"><span>Die Urkunde ist ein Friedensvertrag mit genauen neuen Grenzen.</span></label></div></fieldset><button class="btn" type="button" id="s2Check">Prüfen</button><button class="btn sec" type="button" id="s2Reset">Zurücksetzen</button><div class="fb" id="s2Fb" role="status" aria-live="polite"></div></div><div class="akte" data-lw="weiter"><span class="stamp">Zweite Quelle</span><p><strong>Bundespräsident Richard von Weizsäcker, Rede im Bundestag zum 40. Jahrestag des Kriegsendes, 8. Mai 1985:</strong></p><blockquote style="margin:10px 0;padding:10px 14px;background:#fff;border-radius:10px">„Der 8. Mai war ein Tag der Befreiung. Er hat uns alle befreit von dem menschenverachtenden System der nationalsozialistischen Gewaltherrschaft.“<br><span class="hint">Richard von Weizsäcker, Rede vom 8. Mai 1985, Auszug</span></blockquote></div><div class="task" data-lw="weiter"><span class="tag">Weiterdenken</span><label class="legend" for="q2">Q2. Viele Menschen in Westdeutschland hatten den 8. Mai lange vor allem als Niederlage gesehen. Warum war Weizsäckers Rede 1985 so wichtig? Erkläre in zwei bis vier Sätzen.</label><textarea id="q2" placeholder="Weizsäckers Rede war wichtig, weil ..."></textarea><p class="hint">Offene Antworten werden zusätzlich von der Lehrkraft gelesen.</p><button class="btn" type="button" id="q2Check">Antwort prüfen</button><div class="fb" id="q2Fb" role="status" aria-live="polite"></div></div>
+</section>
+<section class="card" id="glossar">
+<h2>Fachwörter</h2>
+<details class="gloss"><summary>Alliierte</summary><div class="body">Die verbündeten Gegner Deutschlands im Zweiten Weltkrieg, vor allem die USA, die Sowjetunion, Großbritannien und Frankreich.</div></details><details class="gloss"><summary>Bedingungslose Kapitulation</summary><div class="body">Vollständige Aufgabe ohne Verhandlungen. Der Sieger bestimmt alle Bedingungen.</div></details><details class="gloss"><summary>Todesmärsche</summary><div class="body">Gewaltmärsche, auf die die SS in den letzten Kriegsmonaten Häftlinge aus Lagern trieb. Viele Tausend Menschen starben dabei.</div></details><details class="gloss"><summary>Besatzungszonen</summary><div class="body">Die vier Gebiete, in die Deutschland nach 1945 aufgeteilt wurde. Jede Zone wurde von einer Siegermacht verwaltet.</div></details><details class="gloss"><summary>Potsdamer Konferenz</summary><div class="body">Treffen der USA, der Sowjetunion und Großbritanniens vom 17. Juli bis 2. August 1945 über die Zukunft Deutschlands.</div></details><details class="gloss"><summary>Entnazifizierung</summary><div class="body">Maßnahmen der Alliierten, um Nationalsozialisten aus Ämtern zu entfernen und die NS-Ideologie zu beseitigen.</div></details><details class="gloss"><summary>Nürnberger Prozess</summary><div class="body">Prozess vor einem internationalen Militärgericht gegen führende Nationalsozialisten vom 20. November 1945 bis 1. Oktober 1946.</div></details><h3>Woher stammen die Texte?</h3><details class="gloss"><summary>Nachweise der Quellen und Zahlen</summary><div class="body"><ul><li>Urkunde über die militärische Kapitulation, Berlin, 8. Mai 1945, Artikel 1 und 2, vereinfacht wiedergegeben nach der deutschen Fassung (CVCE, Universität Luxemburg). Erste Unterzeichnung in Reims am 7. Mai 1945.</li><li>Richard von Weizsäcker, Rede zum 40. Jahrestag des Endes des Krieges in Europa und der nationalsozialistischen Gewaltherrschaft, Deutscher Bundestag, 8. Mai 1985, Auszug.</li><li>Daten: Kriegserklärung an die USA 11. Dezember 1941; Stalingrad 2. Februar 1943; Normandie 6. Juni 1944; 20. Juli 1944; Auschwitz 27. Januar 1945; Torgau 25. April 1945; Hitlers Tod 30. April 1945; Kapitulation Japans 2. September 1945.</li><li>Emsland: Befreiung des Lagers Oberlangen durch die 1. Polnische Panzerdivision am 12. April 1945 (Institut für Nationales Gedenken, Polen; Dokumentations- und Informationszentrum Emslandlager). Haren hieß von 1945 bis 1948 Maczków.</li><li>Karte und Erfahrungskarten: eigene vereinfachte Darstellung.</li></ul></div></details>
+</section>
+<section class="card" id="lerncheck">
+<h2>Mein Lerncheck</h2>
+<p>Wähle für jede der drei Aussagen genau eine Antwort. Das ist keine Note, sondern deine eigene Einschätzung.</p><div id="selfcheck"><div class="task"><fieldset style="border:0;padding:0;margin:0"><legend class="legend">Ich kann die Wendepunkte des Krieges von 1941 bis 1945 in die richtige Reihenfolge bringen.</legend><div class="scale"><label><input type="radio" name="lc1" value="Noch unsicher">Noch unsicher</label><label><input type="radio" name="lc1" value="Geht schon">Geht schon</label><label><input type="radio" name="lc1" value="Sicher">Sicher</label></div></fieldset></div><div class="task"><fieldset style="border:0;padding:0;margin:0"><legend class="legend">Ich kann erklären, warum Deutschland den Krieg verlor und wie er in Europa endete.</legend><div class="scale"><label><input type="radio" name="lc2" value="Noch unsicher">Noch unsicher</label><label><input type="radio" name="lc2" value="Geht schon">Geht schon</label><label><input type="radio" name="lc2" value="Sicher">Sicher</label></div></fieldset></div><div class="task"><fieldset style="border:0;padding:0;margin:0"><legend class="legend">Ich kann beschreiben, wie unterschiedlich Menschen das Kriegsende erlebten.</legend><div class="scale"><label><input type="radio" name="lc3" value="Noch unsicher">Noch unsicher</label><label><input type="radio" name="lc3" value="Geht schon">Geht schon</label><label><input type="radio" name="lc3" value="Sicher">Sicher</label></div></fieldset></div></div>
+<div class="grid2">
+ <div class="field"><label for="rCan">Das habe ich heute verstanden</label><textarea id="rCan"></textarea></div>
+ <div class="field"><label for="rHard">Das fiel mir noch schwer</label><textarea id="rHard"></textarea></div>
+</div>
+<div class="field"><label for="rOpen">Diese Frage ist bei mir noch offen</label><textarea id="rOpen"></textarea></div>
+<p class="hint">Schreibe hier nichts Privates. Es geht nur um dein Lernen im Fach Geschichte.</p>
+</section>
+<section class="card" id="abschluss">
+<h2>Abschluss: dein Urteil</h2>
+<div class="akte"><span class="stamp">Zu prüfen</span><p>Jemand sagt: <em>„Der 8. Mai 1945 war für die Deutschen ein Tag der Niederlage, sonst nichts.“</em></p></div><div class="task">
+ <span class="tag">Entscheidung</span>
+ <fieldset style="border:0;padding:0;margin:0"><legend class="legend">A1. Wie beurteilst du diese Aussage?</legend><div class="opts"><label><input type="radio" name="a1" value="a"><span>Sie stimmt. Deutschland hatte den Krieg verloren, mehr ist dazu nicht zu sagen.</span></label><label><input type="radio" name="a1" value="b"><span>Sie greift zu kurz. Der Tag war die militärische Niederlage des NS-Staates und für viele Deutsche eine Zeit der Not. Zugleich befreite er die Verfolgten und auch die Deutschen selbst von der NS-Diktatur und machte einen Neuanfang möglich.</span></label><label><input type="radio" name="a1" value="c"><span>Sie stimmt nicht, denn alle Deutschen haben am 8. Mai 1945 gefeiert.</span></label></div></fieldset>
+ <button class="btn" type="button" id="a1Check">Entscheidung prüfen</button>
+ <div class="fb" id="a1Fb" role="status" aria-live="polite"></div>
+</div>
+<div class="task">
+ <span class="tag">Begründung</span>
+ <label class="legend" for="a2">A2. Begründe dein Urteil in drei bis fünf Sätzen. Gehe auf mindestens zwei verschiedene Perspektiven ein.</label>
+ <textarea id="a2" placeholder="Die Aussage greift zu kurz, weil ..."></textarea>
+ <p class="hint" data-lw="sicher"><strong>Satzanfänge:</strong> „Für die Verfolgten ...“ · „Für viele Deutsche ...“ · „Aber ...“ · „Deshalb ...“</p>
+ <p class="hint">Offene Antworten werden zusätzlich von der Lehrkraft gelesen.</p>
+ <button class="btn gold" type="button" id="a2Check">Begründung prüfen</button>
+ <div class="fb" id="a2Fb" role="status" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="card" id="ergebnis">
+<h2>Dein Ergebnis</h2>
+<p class="notice"><strong>So gibst du ab:</strong> Schritt 1: „Ergebnis erstellen“. Danach erscheint deine Auswertung und der Knopf zum Senden (Schritt 2).</p>
+<button class="btn" type="button" id="buildBtn">Ergebnis erstellen</button>
+<div class="fb" id="buildFb" role="status" aria-live="polite"></div>
+<div class="result" id="resultPanel">
+ <div class="score">
+  <div class="ring" id="ring"><i id="ringTxt">0 / 0</i></div>
+  <div>
+   <p><span class="lamp" id="lamp"></span><strong id="lampTxt">Noch nicht ausgewertet</strong></p>
+   <p id="empfehlung"></p>
+  </div>
+ </div>
+ <h3>Aufgabenüberblick</h3>
+ <ul id="analyse"></ul>
+ <h3>Zusammenfassung für die Lehrkraft</h3>
+ <div class="pay" id="summary"></div>
+ <div class="no-print">
+  <button class="btn sec" type="button" id="copyBtn">Zusammenfassung kopieren</button>
+  <button class="btn sec" type="button" id="printBtn">Drucken</button>
+ </div>
+ <h3>Welche Daten werden gesendet?</h3>
+ <p>Zeitstempel, Name oder Lerncode, Klasse, E-Mail, Modulnummer und Modultitel, Themenbereich, Lernweg, Fortschritt, die Ergebnisse aller Aufgaben, deine Freitexte, der Lerncheck, die Gesamtpunktzahl und Hinweise auf Auffälligkeiten. Keine versteckten Gerätedaten.</p>
+ <button class="btn gold" type="button" id="sendBtn">Ergebnis an die Lehrkraft senden</button>
+ <button class="btn sec" type="button" id="retryBtn" hidden>Erneut senden</button>
+ <div class="fb" id="sendFb" role="status" aria-live="polite"></div>
+</div>
+</section>
+
+
+</main></div>
+<footer>SOL Geschichte 9 · Modul 016 · Keine Cookies, kein Tracking · © Dr. Edmund Bruns · CC BY-NC 4.0 · <a href="../../../datenschutz/index.html">Datenschutz</a> · <a href="../../../impressum/index.html">Impressum</a></footer>
+<form name="sol-geschichte-9" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+ <input name="form-name" value="sol-geschichte-9"><input name="bot-field">
+ <input name="payload"><input name="modul_id"><input name="name"><input name="klasse"><input name="email"><input name="lernweg"><input name="punkte"><input name="zusammenfassung">
+</form>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const CFG={"modul": "016", "titel": "Wie endeten Krieg und NS-Herrschaft?", "bereich": "Nationalsozialismus und Zweiter Weltkrieg", "version": "1.0.0", "key": "sol-geschichte-9-016", "endpoint": "https://script.google.com/macros/s/AKfycbxW2bLm50-p5pe5bVAzRtLPVPYWJ3g8vy1igABoN3LWr1FxzHsRkFWJSNrPLZYw-W7F6Q/exec", "next": "Weiter geht es mit Modul 018: Wie erinnern wir verantwortlich an Verfolgung und Gewalt? Vorher steht die Lernreise zu den Emslandlagern (Modul 017) an.", "badges": [], "startOk": "Alles bereit. Es geht weiter mit dem Auftrag."};
+const TASKS=[{"id": "wende", "typ": "order", "items": ["11. Dezember 1941: Deutschland erklärt den USA den Krieg.", "2. Februar 1943: Die deutschen Truppen in Stalingrad ergeben sich.", "6. Juni 1944: Alliierte Truppen landen in der Normandie in Frankreich.", "20. Juli 1944: Das Attentat auf Hitler scheitert.", "27. Januar 1945: Die Rote Armee befreit das Lager Auschwitz.", "30. April 1945: Hitler tötet sich in Berlin selbst.", "8. Mai 1945: Die bedingungslose Kapitulation tritt in Kraft."], "ok": "Richtig. Ab 1943 war der Krieg militärisch kaum noch zu gewinnen. Trotzdem ging er noch über zwei Jahre weiter. In dieser Zeit starben mehr Menschen als in den Jahren davor.", "hint": "Achte auf die Jahreszahlen und bei gleichem Jahr auf den Monat.", "name": "Wendepunkte ordnen", "komp": ["zeit_raum"]}, {"id": "warum", "typ": "multi", "richtig": ["macht", "front", "luft"], "ok": "Richtig. Die Übermacht der Alliierten wurde mit jedem Kriegsjahr größer. Die NS-Führung führte den Krieg trotzdem weiter, bis Deutschland vollständig besetzt war.", "hinweis": {"zuviel": "Nein. Gerade Panzer, Treibstoff und Flugzeuge fehlten der Wehrmacht immer mehr."}, "fehlt": "Es fehlen noch # zutreffende Antworten. ", "tipp": "Denk an die Zahl der Gegner und an die Fronten.", "name": "Gründe der Niederlage", "komp": ["ursachen_folgen"]}, {"id": "karte", "typ": "hot", "finds": [{"z": "eEmsland", "tipp": "Hier befreiten polnische Soldaten am 12. April 1945 das Lager Oberlangen.", "ok": "Richtig, das ist das Emsland. Hier endete der Krieg schon Mitte April 1945."}, {"z": "eTorgau", "tipp": "Hier an der Elbe trafen sich am 25. April 1945 zum ersten Mal amerikanische und sowjetische Soldaten.", "ok": "Richtig, das ist Torgau. Das Deutsche Reich war nun in zwei Teile getrennt."}, {"z": "eBerlin", "tipp": "Hier tötete sich Hitler am 30. April 1945. In der Nacht vom 8. auf den 9. Mai wurde hier die Kapitulation noch einmal unterzeichnet.", "ok": "Richtig, das ist Berlin. Die Unterzeichnung fand im Stadtteil Karlshorst statt."}, {"z": "eReims", "tipp": "Hier im Hauptquartier der Westalliierten unterzeichnete ein deutscher General am 7. Mai 1945 die erste Kapitulationsurkunde.", "ok": "Richtig, das ist Reims in Frankreich. Die Sowjetunion bestand auf einer zweiten Unterzeichnung in Berlin."}], "alle": [{"id": "eEmsland", "n": "A: Emsland"}, {"id": "eBerlin", "n": "B: Berlin"}, {"id": "eTorgau", "n": "C: Torgau"}, {"id": "eReims", "n": "D: Reims"}], "done": "Alle Orte gefunden. Der Krieg endete an verschiedenen Orten zu verschiedenen Zeiten.", "name": "Kartenarbeit Kriegsende", "komp": ["zeit_raum", "fachwissen"]}, {"id": "erleben", "typ": "zuord", "pieces": [{"k": "erlebenk1", "t": "Ein Häftling im Konzentrationslager wird von alliierten Soldaten befreit.", "z": "bef"}, {"k": "erlebenk2", "t": "Eine Zwangsarbeiterin aus der Ukraine muss nicht mehr in einer deutschen Fabrik arbeiten.", "z": "bef"}, {"k": "erlebenk3", "t": "Eine jüdische Familie, die sich jahrelang versteckt hatte, kann wieder auf die Straße gehen.", "z": "bef"}, {"k": "erlebenk4", "t": "Eine Familie aus Ostpreußen hat auf der Flucht alles verloren und weiß nicht, wo sie wohnen soll.", "z": "not"}, {"k": "erlebenk5", "t": "Ein deutscher Soldat kommt in Kriegsgefangenschaft und weiß nicht, wann er nach Hause darf.", "z": "not"}, {"k": "erlebenk6", "t": "Eine Frau in einer zerbombten Stadt sucht in den Trümmern nach Angehörigen.", "z": "not"}], "ok": "Richtig zugeordnet. Für die Verfolgten war das Kriegsende die Rettung. Viele Deutsche erlebten es als Zusammenbruch. Wichtig ist aber: Auch sie wurden von der NS-Diktatur befreit, auch wenn viele das damals nicht so sahen.", "hint": "Frage dich: War dieser Mensch ein Opfer der NS-Herrschaft, das nun frei wurde, oder verlor er durch das Kriegsende vor allem etwas?", "name": "Erfahrungen des Kriegsendes", "komp": ["perspektivitaet"], "zones": ["bef", "not"]}, {"id": "danach", "typ": "luecke", "richtig": ["Alliierten", "Besatzungszonen", "Potsdamer Konferenz", "entnazifiziert", "Nürnberger Prozess"], "ok": "Richtig. Entnazifizierung bedeutete: Nationalsozialisten sollten aus wichtigen Ämtern entfernt und zur Verantwortung gezogen werden. Viele kamen allerdings später wieder in Ämter zurück.", "hint": "Lies den Text oben noch einmal genau.", "name": "Nach dem Krieg", "komp": ["fachwissen"]}, {"id": "s1", "typ": "mc", "richtig": "a", "fb": {"a": "Richtig. Die Alliierten hatten schon 1943 festgelegt, dass sie nur eine bedingungslose Kapitulation annehmen. Anders als 1918 sollte niemand später behaupten können, Deutschland sei nicht wirklich besiegt worden.", "b": "Nein. Es gab nichts mehr auszuhandeln. Die Alliierten bestimmten die Bedingungen allein.", "c": "Nein. Die Kapitulation galt für alle deutschen Streitkräfte. Genau deshalb bestand die Sowjetunion auf der Unterzeichnung in Berlin."}, "name": "Bedingungslose Kapitulation", "komp": ["quellenarbeit", "fachwissen"], "zusatz": false}, {"id": "s2", "typ": "multi", "richtig": ["militaer", "alle"], "ok": "Richtig. Die Urkunde beendete die Kämpfe. Einen Friedensvertrag gab es zunächst nicht. Die Fragen zur Zukunft Deutschlands klärten die Sieger später, etwa in Potsdam.", "hinweis": {"darstellung": "Nein. Die Urkunde entstand 1945 und war selbst Teil des Geschehens. Sie ist eine Quelle.", "frieden": "Nein. Von Grenzen steht in der Urkunde nichts. Sie regelt nur das Ende der Kämpfe."}, "fehlt": "Es fehlen noch # zutreffende Antworten. ", "tipp": "Achte darauf, wer unterzeichnete und was geregelt wird.", "name": "Kapitulationsurkunde prüfen", "komp": ["quellenarbeit"]}, {"id": "q2", "typ": "text", "krit": {"min": 60, "worte": 12, "need": 2, "saetze": 2, "gruppen": [{"w": ["befrei", "diktatur", "gewaltherrschaft", "nationalsozial"], "miss": "Erkläre, wovon die Deutschen nach Weizsäcker befreit wurden."}, {"w": ["niederlage", "sicht", "perspektive", "veranderung", "anders", "neu", "lange"], "miss": "Erkläre, wie sich die Sicht auf den 8. Mai veränderte."}, {"w": ["opfer", "erinner", "verantwort", "bundesprasident", "offentlich", "alle"], "miss": "Erkläre, warum es wichtig war, dass ein Bundespräsident das öffentlich sagte."}], "ok": "Sehr gut. Weizsäcker sagte öffentlich, dass auch die Deutschen selbst von der NS-Diktatur befreit wurden. Er verband das mit dem Gedenken an alle Opfer. Die Rede veränderte die Erinnerungskultur in Deutschland."}, "name": "Weiterdenken Weizsäcker", "komp": ["perspektivitaet", "historisches_urteil"], "zusatz": true}];
+const DIAG={"fragen": [{"n": "d1", "r": "a"}, {"n": "d2", "r": "a"}, {"n": "d3", "r": "f"}], "alle": "Drei von drei. Gute Vorkenntnisse. Der Lernweg Weiterdenken passt vielleicht zu dir.", "fast": "Zwei von drei. Gute Grundlage. Im Modul gehst du den Fragen genauer nach.", "wenig": "Du hast # von drei getroffen. Das ist in Ordnung, genau dafür ist das Modul da. Der Lernweg Sicher werden gibt dir mehr Hilfen.", "extra": [{"n": "d3", "v": "r", "m": "Ein Hinweis vorab: In Asien kämpfte Japan weiter. Der Krieg endete dort erst mit der Kapitulation Japans am 2. September 1945."}]};
+const ABS={"ok": ["b"], "fb": {"a": "Denk an die Häftlinge in den Lagern, an die Zwangsarbeiterinnen und an Weizsäckers Rede. Wähle noch einmal.", "b": "Gut abgewogen. Du siehst mehrere Perspektiven zugleich. Begründe das jetzt in A2.", "c": "Nein. Viele Deutsche erlebten das Kriegsende mit Angst, Trauer und Not. Wähle noch einmal."}, "krit": {"min": 80, "worte": 18, "need": 3, "saetze": 2, "gruppen": [{"w": ["befrei", "verfolgt", "haftling", "lager", "zwangsarbeit", "rettung", "diktatur"], "miss": "Gehe auf die Perspektive der Verfolgten oder auf die Befreiung von der Diktatur ein."}, {"w": ["niederlage", "not", "flucht", "trummer", "gefangenschaft", "zerstor", "angst", "vertrieb"], "miss": "Gehe auf die Erfahrungen vieler Deutscher ein, zum Beispiel Flucht oder Zerstörung."}, {"w": ["aber", "zugleich", "beides", "deshalb", "neuanfang", "demokratie", "einerseits", "andererseits"], "miss": "Verbinde die Perspektiven und ziehe eine Schlussfolgerung."}], "ok": "Sehr gut begründet. Du zeigst, dass ein Ereignis aus verschiedenen Perspektiven unterschiedlich erlebt wurde, und kommst trotzdem zu einem klaren Urteil."}};
+const S={lernweg:"standard",done:{},punkte:{},placed:{},order:{},hot:{},fbs:{},texts:{},sent:false,built:false};
+const TMAP={};TASKS.forEach(t=>TMAP[t.id]=t);
+const PFLICHT=TASKS.filter(t=>!t.zusatz);
+const SCHRITTE=["start","diagnose"].concat(PFLICHT.map(t=>t.id),["lerncheck","abschluss"]);
+const MAXP=PFLICHT.length+3;
+
+/* ---------- Hilfsfunktionen ---------- */
+function fb(id,msg,art){const e=$(id);if(!e)return;e.textContent=msg;e.className="fb show "+(art||"hint");}
+function fbClear(id){const e=$(id);if(e){e.className="fb";e.textContent="";}}
+function fbT(tid,msg,art){S.fbs[tid]={m:msg,a:art};fb("#"+tid+"Fb",msg,art);}
+function fbTClear(tid){delete S.fbs[tid];fbClear("#"+tid+"Fb");}
+function norm(t){return String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ß/g,"ss").toLowerCase().trim();}
+function hat(t,liste){return liste.some(w=>t.includes(w));}
+function saetze(t){return t.split(/[.!?]+/).filter(s=>s.trim().length>8).length;}
+function val(n){return (document.querySelector('input[name="'+n+'"]:checked')||{}).value;}
+const VERKN=["weil","denn","deshalb","deswegen","dadurch","damit","sodass","so dass","darum","daher","also","trotzdem","aber","jedoch","obwohl","wahrend","einerseits","andererseits"];
+function mische(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+/* ---------- Fortschritt und Abzeichen ---------- */
+function fortschritt(){
+ const n=SCHRITTE.filter(k=>S.done[k]).length, pct=Math.round(n/SCHRITTE.length*100);
+ $("#pfill").style.width=pct+"%"; $("#pbar").setAttribute("aria-valuenow",pct);
+ $("#ptext").textContent=n+" von "+SCHRITTE.length+" Schritten";
+ (CFG.badges||[]).forEach(b=>{const e=document.getElementById(b.id);if(e)e.classList.toggle("on",b.tasks.every(k=>k==="a2"?(S.punkte.a2||0)>=1:!!S.done[k]));});
+}
+function fertig(k,p){S.done[k]=true;if(p!==undefined)S.punkte[k]=p;fortschritt();speichern();}
+function offen(k){delete S.done[k];S.punkte[k]=0;fortschritt();speichern();}
+
+/* ---------- Lernweg ---------- */
+function setLernweg(w){
+ S.lernweg=w;
+ document.body.classList.remove("lw-sicher","lw-standard","lw-weiter");
+ document.body.classList.add("lw-"+w);
+ $$("[data-lwbtn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lwbtn===w)));
+ $("#lwInfo").textContent={
+  sicher:"Sicher werden: Du bekommst zusätzliche Hilfen und Satzanfänge.",
+  standard:"Standard: ausgewogene Mischung aus Erklärung und eigener Arbeit.",
+  weiter:"Weiterdenken: Du bekommst zusätzlich eine anspruchsvolle Denkaufgabe zum Thema."}[w];
+ speichern();
+}
+$$("[data-lwbtn]").forEach(b=>b.addEventListener("click",()=>setLernweg(b.dataset.lwbtn)));
+
+/* ---------- Start und Pflichtfelder ---------- */
+function klasseOk(v){
+ const t=norm(v).replace(/[^a-z0-9]/g,"");
+ if(!t)return{ok:false,msg:"Bitte trage deine Klasse ein, zum Beispiel 9a."};
+ const m=t.match(/(?:^|[^0-9])9([a-z]?)$/);
+ if(!m)return{ok:false,msg:"Diese Klasse gehört nicht zu Jahrgang 9. Schreibe zum Beispiel 9a, Klasse 9b oder nur 9."};
+ return{ok:true,wert:"9"+(m[1]||"")};
+}
+function pflichtOk(zeigen){
+ const n=$("#name").value.trim(), e=$("#email"), k=klasseOk($("#klasse").value);
+ if(!n){if(zeigen)fb("#startFb","Bitte trage deinen Namen oder deinen Lerncode ein.","bad");return false;}
+ if(!k.ok){if(zeigen)fb("#startFb",k.msg,"bad");return false;}
+ if(!e.value.trim()){if(zeigen)fb("#startFb","Bitte trage deine E-Mail-Adresse ein, zum Beispiel name@schule.de.","bad");return false;}
+ if(!e.checkValidity()){if(zeigen)fb("#startFb","Die E-Mail-Adresse sieht nicht vollständig aus. Sie braucht ein @ und einen Punkt, zum Beispiel name@schule.de.","bad");return false;}
+ return true;
+}
+$("#startBtn").addEventListener("click",()=>{
+ if(!pflichtOk(true))return;
+ fertig("start");
+ fb("#startFb",CFG.startOk,"ok");
+ location.hash="mission";
+});
+
+/* ---------- Einstieg ---------- */
+$("#dCheck").addEventListener("click",()=>{
+ const fr=DIAG.fragen, offenD=fr.filter(f=>!val(f.n));
+ if(offenD.length){fb("#dFb","Beantworte bitte zuerst alle drei Fragen. Raten ist ausdrücklich erlaubt.","hint");return;}
+ const r=fr.filter(f=>val(f.n)===f.r).length;
+ let m=r===fr.length?DIAG.alle:(r===fr.length-1?DIAG.fast:DIAG.wenig.replace("#",r));
+ (DIAG.extra||[]).forEach(x=>{if(val(x.n)===x.v)m+=" "+x.m;});
+ fb("#dFb",m,r>=2?"ok":"hint");S.fbs.d={m:m,a:r>=2?"ok":"hint"};
+ fertig("diagnose");
+});
+
+/* ---------- Auswahl ---------- */
+function initMc(t){
+ $("#"+t.id+"Check").addEventListener("click",()=>{
+  const v=val(t.id);
+  if(!v){fbT(t.id,"Bitte wähle zuerst eine Antwort aus.","hint");return;}
+  const ok=v===t.richtig, m=(t.fb&&t.fb[v])||(ok?"Richtig.":"Noch nicht.");
+  if(ok){fbT(t.id,m,"ok");fertig(t.id,1);}else{fbT(t.id,m,"hint");if(!t.zusatz)offen(t.id);}
+ });
+}
+function initMulti(t){
+ $("#"+t.id+"Check").addEventListener("click",()=>{
+  const sel=$$('input[name="'+t.id+'"]:checked').map(i=>i.value);
+  if(!sel.length){fbT(t.id,"Wähle zuerst mindestens eine Antwort aus.","hint");return;}
+  const fehlt=t.richtig.filter(x=>!sel.includes(x)), zuviel=sel.filter(x=>!t.richtig.includes(x));
+  if(!fehlt.length&&!zuviel.length){fbT(t.id,t.ok,"ok");fertig(t.id,1);return;}
+  let m="";
+  zuviel.forEach(z=>{if(t.hinweis&&t.hinweis[z])m+=t.hinweis[z]+" ";});
+  if(fehlt.length)m+=(fehlt.length===1?"Es fehlt noch eine zutreffende Antwort. ":t.fehlt.replace("#",fehlt.length));
+  fbT(t.id,(m+(t.tipp||"")).trim(),"hint");offen(t.id);
+ });
+ $("#"+t.id+"Reset").addEventListener("click",()=>{$$('input[name="'+t.id+'"]').forEach(i=>i.checked=false);fbTClear(t.id);offen(t.id);});
+}
+
+/* ---------- Zuordnen mit Antippen oder Ziehen ---------- */
+let gew=null;
+function pieceHtml(t,p,cls){return '<button type="button" class="piece'+(cls?" "+cls:"")+'" draggable="true" data-task="'+t.id+'" data-k="'+p.k+'" aria-pressed="'+(gew&&gew.k===p.k?"true":"false")+'">'+p.t+'<\/button>';}
+function zeichneZ(t){
+ const pl=S.placed[t.id]||(S.placed[t.id]={});
+ const offenP=t.pieces.filter(p=>!pl[p.k]);
+ $("#"+t.id+"Pieces").innerHTML=offenP.map(p=>pieceHtml(t,p)).join("")||'<span class="hint">Alle Karten sind zugeordnet.<\/span>';
+ $$('.zone[data-task="'+t.id+'"] .drop').forEach(d=>d.innerHTML="");
+ t.pieces.forEach(p=>{const z=pl[p.k];if(z){const d=document.querySelector('.zone[data-task="'+t.id+'"][data-zone="'+z+'"] .drop');
+  if(d)d.insertAdjacentHTML("beforeend",pieceHtml(t,p,S.done[t.id]?"ok":""));}});
+ $$('.piece[data-task="'+t.id+'"]').forEach(b=>{
+  b.addEventListener("click",e=>{e.stopPropagation();
+   if(gew&&gew.k===b.dataset.k){gew=null;b.setAttribute("aria-pressed","false");return;}
+   $$(".piece").forEach(x=>x.setAttribute("aria-pressed","false"));
+   gew={task:t.id,k:b.dataset.k};b.setAttribute("aria-pressed","true");
+   fbT(t.id,"Karte ausgewählt. Tippe jetzt auf das Feld, in das sie gehört. Mit der Tastatur: Feld anspringen und Eingabetaste drücken.","hint");
+  });
+  b.addEventListener("dragstart",e=>{gew={task:t.id,k:b.dataset.k};try{e.dataTransfer.setData("text/plain",b.dataset.k);}catch(x){}});
+ });
+}
+function ablegen(t,zone){
+ if(!gew||gew.task!==t.id){fbT(t.id,"Wähle zuerst eine Karte aus, dann das Feld.","hint");return;}
+ S.placed[t.id][gew.k]=zone;gew=null;
+ if(S.done[t.id]){offen(t.id);}
+ zeichneZ(t);fbTClear(t.id);speichern();
+}
+function initZuord(t){
+ $$('.zone[data-task="'+t.id+'"]').forEach(z=>{
+  z.addEventListener("click",()=>ablegen(t,z.dataset.zone));
+  z.addEventListener("keydown",e=>{if(e.target!==z)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();ablegen(t,z.dataset.zone);}});
+  z.addEventListener("dragover",e=>{e.preventDefault();z.classList.add("over");});
+  z.addEventListener("dragleave",()=>z.classList.remove("over"));
+  z.addEventListener("drop",e=>{e.preventDefault();z.classList.remove("over");ablegen(t,z.dataset.zone);});
+ });
+ $("#"+t.id+"Check").addEventListener("click",()=>{
+  const pl=S.placed[t.id], rest=t.pieces.filter(p=>!pl[p.k]);
+  if(rest.length){fbT(t.id,"Es sind noch "+rest.length+" Karten übrig. Ordne zuerst alle zu.","hint");return;}
+  let r=0;
+  t.pieces.forEach(p=>{const ok=pl[p.k]===p.z;if(ok)r++;const el=document.querySelector('.piece[data-k="'+p.k+'"]');if(el){el.classList.remove("ok","no");el.classList.add(ok?"ok":"no");}});
+  if(r===t.pieces.length){fbT(t.id,t.ok,"ok");fertig(t.id,1);}
+  else{fbT(t.id,r+" von "+t.pieces.length+" stimmen bereits. Die grün umrandeten Karten sitzen richtig. "+t.hint,"hint");offen(t.id);}
+ });
+ $("#"+t.id+"Reset").addEventListener("click",()=>{S.placed[t.id]={};gew=null;offen(t.id);zeichneZ(t);fbTClear(t.id);speichern();});
+}
+
+/* ---------- Reihenfolge ---------- */
+function zeichneO(t,fokus){
+ const o=S.order[t.id], fertigO=!!S.done[t.id];
+ $("#"+t.id+"List").innerHTML=o.map((i,pos)=>
+  '<div class="orow'+(fertigO?" ok":"")+'"><span class="nr" aria-hidden="true">'+(pos+1)+'<\/span><span class="t">'+t.items[i]+'<\/span>'+
+  '<button type="button" data-mv="'+pos+'" data-dir="-1" aria-label="Nach oben: '+t.items[i].replace(/"/g,"")+'">&#8593;<\/button>'+
+  '<button type="button" data-mv="'+pos+'" data-dir="1" aria-label="Nach unten: '+t.items[i].replace(/"/g,"")+'">&#8595;<\/button><\/div>').join("");
+ $$("#"+t.id+"List button").forEach(b=>b.addEventListener("click",()=>{
+  const p=+b.dataset.mv,d=+b.dataset.dir,n=p+d;
+  if(n<0||n>=o.length)return;
+  [o[p],o[n]]=[o[n],o[p]];if(S.done[t.id])offen(t.id);zeichneO(t,{pos:n,dir:d});speichern();}));
+ if(fokus){const b=document.querySelector("#"+t.id+'List button[data-mv="'+fokus.pos+'"][data-dir="'+fokus.dir+'"]')||document.querySelector("#"+t.id+'List button[data-mv="'+fokus.pos+'"]');if(b)b.focus();}
+}
+function mischeO(t){const idx=t.items.map((_,i)=>i);let o;do{o=mische(idx);}while(o.join()===idx.join());S.order[t.id]=o;}
+function initOrder(t){
+ if(!S.order[t.id]||S.order[t.id].length!==t.items.length)mischeO(t);
+ zeichneO(t);
+ $("#"+t.id+"Check").addEventListener("click",()=>{
+  const o=S.order[t.id], r=o.filter((v,i)=>v===i).length;
+  if(r===o.length){S.done[t.id]=true;zeichneO(t);fbT(t.id,t.ok,"ok");fertig(t.id,1);}
+  else{fbT(t.id,r+" von "+o.length+" stehen schon an der richtigen Stelle. "+t.hint,"hint");offen(t.id);}
+ });
+ $("#"+t.id+"Reset").addEventListener("click",()=>{offen(t.id);mischeO(t);zeichneO(t);fbTClear(t.id);speichern();});
+}
+
+/* ---------- Bild- und Kartenarbeit ---------- */
+function hotAufgabe(t){
+ const idx=S.hot[t.id]||0;
+ t.finds.forEach((f,i)=>{const el=document.getElementById(f.z);if(el)el.classList.toggle("found",i<idx);});
+ if(idx>=t.finds.length){$("#"+t.id+"Task").textContent=t.done;$("#"+t.id+"Alt").innerHTML="";return;}
+ const z=t.finds[idx];
+ $("#"+t.id+"Task").textContent="Suchauftrag "+(idx+1)+" von "+t.finds.length+": "+z.tipp;
+ $("#"+t.id+"Alt").innerHTML=t.alle.map(x=>'<button type="button" class="chip" data-hot="'+x.id+'">'+x.n+'<\/button>').join("");
+ $$("#"+t.id+"Alt .chip").forEach(b=>b.addEventListener("click",()=>hotWahl(t,b.dataset.hot)));
+}
+function hotWahl(t,id){
+ const idx=S.hot[t.id]||0, z=t.finds[idx]; if(!z)return;
+ if(id===z.z){
+  S.hot[t.id]=idx+1;
+  if(idx+1>=t.finds.length){fbT(t.id,z.ok+" Damit hast du alle "+t.finds.length+" gefunden.","ok");fertig(t.id,1);}
+  else{fbT(t.id,z.ok,"ok");}
+  hotAufgabe(t);speichern();
+ }else{
+  const g=t.alle.find(x=>x.id===id);
+  fbT(t.id,"Das ist „"+(g?g.n:"ein anderer Ort")+"“. Lies die Beschreibung noch einmal genau und sieh dir das Bild an.","hint");speichern();
+ }
+}
+function initHot(t){
+ $$('.hot[data-task="'+t.id+'"]').forEach(g=>{
+  g.addEventListener("click",()=>hotWahl(t,g.id));
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();hotWahl(t,g.id);}});
+ });
+ $("#"+t.id+"Reset").addEventListener("click",()=>{S.hot[t.id]=0;offen(t.id);fbTClear(t.id);hotAufgabe(t);speichern();});
+ hotAufgabe(t);
+}
+
+/* ---------- Lückentext ---------- */
+function initLuecke(t){
+ $("#"+t.id+"Check").addEventListener("click",()=>{
+  let r=0,leer=0;
+  t.richtig.forEach((w,i)=>{const s=$("#"+t.id+"_"+i);s.classList.remove("ok","no");if(!s.value){leer++;return;}const ok=s.value===w;if(ok)r++;s.classList.add(ok?"ok":"no");});
+  if(leer){fbT(t.id,"Fülle zuerst alle "+t.richtig.length+" Lücken aus. Noch offen: "+leer+".","hint");return;}
+  if(r===t.richtig.length){fbT(t.id,t.ok,"ok");fertig(t.id,1);}
+  else{fbT(t.id,r+" von "+t.richtig.length+" Lücken stimmen. Die rot markierten musst du noch einmal prüfen. "+t.hint,"hint");offen(t.id);}
+ });
+ t.richtig.forEach((w,i)=>{const s=$("#"+t.id+"_"+i);s.addEventListener("change",()=>{s.classList.remove("ok","no");});});
+}
+
+/* ---------- Freitexte ---------- */
+function bewerte(roh,k){
+ const t=norm(roh), wort=t.split(/\s+/).filter(Boolean).length;
+ if(t.length<(k.min||40)||wort<(k.worte||10))return{p:0,lab:"zu knapp",msg:k.knapp||"Deine Antwort ist noch sehr kurz. Schreibe mindestens zwei vollständige Sätze."};
+ const treffer=k.gruppen.filter(g=>hat(t,g.w)), fehl=k.gruppen.filter(g=>!hat(t,g.w));
+ const verkn=k.nover||hat(t,VERKN), genug=saetze(roh)>=(k.saetze||2), need=k.need||k.gruppen.length;
+ if(treffer.length>=need&&verkn&&genug)return{p:1,lab:"vollständig",msg:k.ok};
+ let m="Du bist auf dem richtigen Weg. ";
+ if(treffer.length<need)m+=fehl.slice(0,2).map(g=>g.miss).join(" ")+" ";
+ if(!verkn)m+="Verbinde deine Aussagen mit „weil“, „deshalb“ oder „dadurch“. ";
+ if(!genug)m+=(k.zuwenig||("Schreibe mindestens "+(k.saetze||2)+" vollständige Sätze. "));
+ return{p:(treffer.length>=1?0.5:0.25),lab:"teilweise",msg:m.trim()};
+}
+function initText(t){
+ $("#"+t.id+"Check").addEventListener("click",()=>{
+  const r=bewerte($("#"+t.id).value,t.krit);
+  S.texts[t.id]=r.lab;fbT(t.id,r.msg,r.p>=1?"ok":"hint");
+  if(!t.zusatz){if(r.p>=1)fertig(t.id,1);else offen(t.id);}else speichern();
+ });
+}
+
+/* ---------- Abschlussmission ---------- */
+function pruefeAbschluss(){
+ const a1=val("a1");
+ if(a1&&S.a2geprueft&&(S.punkte.a2||0)>0)fertig("abschluss");else{delete S.done.abschluss;fortschritt();speichern();}
+}
+$("#a1Check").addEventListener("click",()=>{
+ const v=val("a1");
+ if(!v){fbT("a1","Bitte wähle zuerst eine Entscheidung aus.","hint");return;}
+ const ok=ABS.ok.includes(v);S.punkte.a1=ok?1:0;
+ fbT("a1",ABS.fb[v]||"",ok?"ok":"hint");pruefeAbschluss();
+});
+$("#a2Check").addEventListener("click",()=>{
+ const r=bewerte($("#a2").value,ABS.krit);
+ S.punkte.a2=r.p>=1?1:(r.p>0?0.5:0);S.a2lab=r.lab;S.a2geprueft=true;
+ fbT("a2",r.msg,r.p>=1?"ok":"hint");pruefeAbschluss();
+});
+
+/* ---------- Lerncheck ---------- */
+function lerncheckWerte(){return[1,2,3].map(i=>val("lc"+i)||"");}
+$("#selfcheck").addEventListener("change",()=>{
+ if(lerncheckWerte().every(Boolean))fertig("lerncheck",1);else{delete S.done.lerncheck;S.punkte.lerncheck=0;fortschritt();}
+ speichern();
+});
+
+/* ---------- Speichern ---------- */
+function sammle(){
+ const d={inputs:{},radios:{},checks:[],state:S};
+ $$("input[id],textarea[id],select[id]").forEach(e=>{if(e.type!=="radio"&&e.type!=="checkbox")d.inputs[e.id]=e.value;});
+ $$("input[type=radio]:checked").forEach(e=>d.radios[e.name]=e.value);
+ $$("input[type=checkbox]:checked").forEach(e=>d.checks.push(e.name+"|"+e.value));
+ return d;
+}
+function speichern(){try{localStorage.setItem(CFG.key,JSON.stringify(sammle()));}catch(e){}}
+function laden(){
+ let d;try{d=JSON.parse(localStorage.getItem(CFG.key)||"null");}catch(e){d=null;}
+ if(!d)return false;
+ Object.entries(d.inputs||{}).forEach(([k,v])=>{const e=document.getElementById(k);if(e)e.value=v;});
+ Object.entries(d.radios||{}).forEach(([n,v])=>{$$('input[type=radio][name="'+n+'"]').forEach(e=>{if(e.value===v)e.checked=true;});});
+ (d.checks||[]).forEach(s=>{const i=s.indexOf("|");if(i<0)return;const n=s.slice(0,i),v=s.slice(i+1);
+  $$('input[type=checkbox][name="'+n+'"]').forEach(e=>{if(e.value===v)e.checked=true;});});
+ Object.assign(S,d.state||{});
+ return true;
+}
+$("#clearBtn").addEventListener("click",()=>{
+ if(!confirm("Möchtest du wirklich alle auf diesem Gerät gespeicherten Eingaben dieses Moduls löschen? Das lässt sich nicht rückgängig machen."))return;
+ try{localStorage.removeItem(CFG.key);}catch(e){}
+ location.reload();
+});
+let t0;document.addEventListener("input",()=>{clearTimeout(t0);t0=setTimeout(speichern,350);});
+document.addEventListener("change",()=>{clearTimeout(t0);t0=setTimeout(speichern,200);});
+
+/* ---------- Ergebnis ---------- */
+function eins(b){return b?1:0;}
+function punkteGesamt(){return PFLICHT.reduce((s,t)=>s+(S.punkte[t.id]||0),0)+(S.punkte.a1||0)+(S.punkte.a2||0)+(S.punkte.lerncheck||0);}
+function kompetenz(k){const ts=PFLICHT.filter(t=>(t.komp||[]).includes(k));if(k==="historisches_urteil")return eins((S.punkte.a1||0)>=1&&(S.punkte.a2||0)>=1&&ts.every(t=>(S.punkte[t.id]||0)>=1));return eins(ts.length>0&&ts.every(t=>(S.punkte[t.id]||0)>=1));}
+function payload(){
+ const k=klasseOk($("#klasse").value);
+ const pkt=Math.round(punkteGesamt()*10)/10, pct=Math.round(pkt/MAXP*100);
+ const luecken=[];
+ PFLICHT.forEach(t=>{if(!((S.punkte[t.id]||0)>=1))luecken.push(t.name);});
+ if(!((S.punkte.a1||0)>=1))luecken.push("Abschlussentscheidung");
+ if(!((S.punkte.a2||0)>=1))luecken.push("Begründung");
+ const erg={};PFLICHT.forEach(t=>erg[t.id]=S.punkte[t.id]||0);
+ erg.entscheidung=S.punkte.a1||0;erg.begruendung=S.punkte.a2||0;erg.lerncheck=S.punkte.lerncheck||0;
+ const pfl={};PFLICHT.forEach(t=>pfl[t.id]={correct:(S.punkte[t.id]||0)>=1});
+ pfl.entscheidung={correct:(S.punkte.a1||0)>=1};pfl.begruendung={correct:(S.punkte.a2||0)>=1};
+ const zus={},zusB={};TASKS.filter(t=>t.zusatz).forEach(t=>{const e=document.getElementById(t.id);if(e&&e.tagName==="TEXTAREA"){zus[t.id]=e.value.trim();zusB[t.id]=S.texts[t.id]||"nicht bearbeitet";}else{zusB[t.id]=(S.punkte[t.id]||0)>=1?"richtig":"nicht gelöst";}});
+ if(!S.abgabeId)S.abgabeId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2);
+ return{schema:"1.0",fach:"Geschichte",jahrgang:"9",modul_id:CFG.modul,modul_titel:CFG.titel,
+  themenbereich:CFG.bereich,dateiversion:CFG.version,
+  zeitstempel:new Date().toISOString(),
+  name:$("#name").value.trim(),klasse:k.ok?k.wert:$("#klasse").value.trim(),email:$("#email").value.trim(),
+  lernweg:S.lernweg,fortschritt:SCHRITTE.filter(x=>S.done[x]).length+" von "+SCHRITTE.length,
+  ergebnisse:erg,
+  freitexte:Object.assign({leitfrage:$("#a2").value.trim(),begruendung:$("#a2").value.trim(),
+   verstanden:$("#rCan").value.trim(),schwierig:$("#rHard").value.trim(),offene_frage:$("#rOpen").value.trim()},zus),
+  bewertung_freitexte:Object.assign({begruendung:S.a2lab||"nicht bearbeitet"},zusB),
+  lerncheck:lerncheckWerte(),
+  punkte:pkt,max_punkte:MAXP,prozent:pct,
+  auffaelligkeiten:luecken,
+  bearbeitungsstand:Math.round(SCHRITTE.filter(x=>S.done[x]).length/SCHRITTE.length*100),
+  pflichtaufgaben:pfl,
+  kompetenzen:{fachwissen:kompetenz("fachwissen"),zeit_raum:kompetenz("zeit_raum"),quellenarbeit:kompetenz("quellenarbeit"),
+   ursachen_folgen:kompetenz("ursachen_folgen"),perspektivitaet:kompetenz("perspektivitaet"),historisches_urteil:kompetenz("historisches_urteil")},
+  abschlusstest_punkte:pkt,
+  abschlusstest_max:MAXP,
+  selbsteinschaetzung:lerncheckWerte().filter(v=>v==="Sicher").length,
+  fehlende_bereiche:luecken,
+  hosting_modus:/(pages\.dev|netlify\.app|edmundbruns\.com)$/.test(location.hostname)?"live":"lokal",
+  schema_version:"1.0",
+  modul_nummer:CFG.modul,
+  abgabe_id:S.abgabeId};
+}
+function zusammenfassung(p){
+ return "SOL Geschichte 9, Modul "+p.modul_id+": "+p.modul_titel
+ +"\nName: "+(p.name||"-")+"\nKlasse: "+(p.klasse||"-")+"\nLernweg: "+p.lernweg
+ +"\nFortschritt: "+p.fortschritt+"\nPunkte: "+p.punkte+" von "+p.max_punkte+" ("+p.prozent+" Prozent)"
+ +"\nNoch zu sichern: "+(p.auffaelligkeiten.join(", ")||"nichts")
+ +"\nLerncheck: "+(p.lerncheck.filter(Boolean).join(" | ")||"nicht vollständig")
+ +"\nBegründung: "+p.bewertung_freitexte.begruendung;
+}
+function ergebnisBauen(still){
+ if(!pflichtOk(!still)){if(!still)location.hash="start";return null;}
+ if(!val("a1")){if(!still){fb("#buildFb","Bitte triff zuerst in der Abschlussmission deine Entscheidung (A1).","bad");location.hash="abschluss";}return null;}
+ if(!lerncheckWerte().every(Boolean)){if(!still){fb("#buildFb","Bitte fülle zuerst alle drei Aussagen im Lerncheck aus.","bad");location.hash="lerncheck";}return null;}
+ S.punkte.a1=ABS.ok.includes(val("a1"))?1:0;
+ fbClear("#buildFb");
+ const p=payload();
+ $("#resultPanel").classList.add("show");
+ $("#ring").style.setProperty("--p",p.prozent+"%");
+ $("#ringTxt").textContent=p.punkte+" / "+p.max_punkte;
+ const l=$("#lamp");l.className="lamp "+(p.prozent>=80?"g":p.prozent>=50?"y":"r");
+ $("#lampTxt").textContent=p.prozent>=80?"Sicher unterwegs":p.prozent>=50?"Gute Grundlage, einzelne Stellen prüfen":"Wiederholung sinnvoll";
+ $("#empfehlung").textContent=p.prozent>=80?CFG.next:(p.auffaelligkeiten.length?"Sieh dir noch einmal an: "+p.auffaelligkeiten.join(", ")+". Danach geht es weiter: "+CFG.next:"Wiederhole die Abschnitte, die dir schwerfielen.");
+ const zeilen=PFLICHT.map(t=>[t.name,S.punkte[t.id]||0]).concat([["Abschlussentscheidung",S.punkte.a1||0],["Begründung",S.punkte.a2||0],["Lerncheck",S.punkte.lerncheck||0]]);
+ $("#analyse").innerHTML=zeilen.map(([n,v])=>"<li><strong>"+n+":<\/strong> "+(v>=1?"vollständig":v>0?"teilweise":"noch offen")+" ("+v+" P.)<\/li>").join("");
+ $("#summary").textContent=zusammenfassung(p);
+ S.built=true;fortschritt();speichern();if(!still)location.hash="ergebnis";
+ return p;
+}
+$("#buildBtn").addEventListener("click",()=>ergebnisBauen(false));
+$("#printBtn").addEventListener("click",()=>window.print());
+$("#copyBtn").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText($("#summary").textContent);fb("#sendFb","Die Zusammenfassung wurde kopiert.","ok");}
+ catch(e){fb("#sendFb","Kopieren war nicht möglich. Markiere den Text bitte von Hand.","hint");}
+});
+async function senden(){
+ const p=ergebnisBauen(true)||ergebnisBauen(false);
+ if(!p)return;
+ const live=/(pages\.dev|netlify\.app|edmundbruns\.com)$/.test(location.hostname);
+ if(!live){fb("#sendFb","Vorschau-Modus: Hier wird nichts gesendet. Auf der veröffentlichten Seite geht dein Ergebnis an die Lehrkraft. Dein Stand bleibt auf diesem Gerät gespeichert.","hint");return;}
+ const b=$("#sendBtn");b.disabled=true;
+ fb("#sendFb","Übertragung läuft ...","hint");
+ try{
+  const r=await ebSend(CFG.endpoint,p);
+  if(!r.ok){speichern();$("#retryBtn").hidden=false;fb("#sendFb","Nicht gespeichert: "+r.msg+" Deine Arbeit bleibt auf diesem Gerät. Prüfe deine Angaben und tippe dann auf „Erneut senden“.","bad");return;}
+  S.sent=true;speichern();
+  $("#retryBtn").hidden=true;
+  fb("#sendFb","Gespeichert ✓ Dein Ergebnis ist bei deiner Lehrkraft angekommen. Falls die E-Mail-Rückmeldung freigegeben ist, erhältst du sie an deine Adresse.","ok");
+ }catch(e){
+  $("#retryBtn").hidden=false;
+  fb("#sendFb","Die Übertragung hat nicht geklappt, vermutlich wegen der Internetverbindung. Deine Arbeit ist nicht verloren, sie ist auf diesem Gerät gespeichert. Du kannst es mit „Erneut senden“ noch einmal versuchen oder die Zusammenfassung kopieren und der Lehrkraft schicken.","bad");
+ }finally{b.disabled=false;}
+}
+$("#sendBtn").addEventListener("click",senden);
+$("#retryBtn").addEventListener("click",senden);
+
+/* ---------- Lesehilfen ---------- */
+$("#easyBtn").addEventListener("click",()=>{
+ document.body.classList.toggle("easy");
+ $("#easyBtn").setAttribute("aria-pressed",String(document.body.classList.contains("easy")));
+});
+$("#speakBtn").addEventListener("click",()=>{
+ if(!("speechSynthesis" in window)){alert("Vorlesen wird von diesem Browser nicht unterstützt.");return;}
+ speechSynthesis.cancel();
+ const txt=$$("main section").map(s=>s.innerText).join(". ");
+ const u=new SpeechSynthesisUtterance(txt);u.lang="de-DE";u.rate=.95;speechSynthesis.speak(u);
+});
+$("#stopBtn").addEventListener("click",()=>{if("speechSynthesis" in window)speechSynthesis.cancel();});
+window.addEventListener("beforeunload",()=>{if("speechSynthesis" in window)speechSynthesis.cancel();});
+
+/* ---------- Start ---------- */
+const wieder=laden();
+setLernweg(S.lernweg||"standard");
+TASKS.forEach(t=>{
+ if(t.typ==="mc")initMc(t);else if(t.typ==="multi")initMulti(t);
+ else if(t.typ==="zuord"){initZuord(t);zeichneZ(t);}
+ else if(t.typ==="order")initOrder(t);else if(t.typ==="hot")initHot(t);
+ else if(t.typ==="luecke")initLuecke(t);else if(t.typ==="text")initText(t);
+});
+Object.entries(S.fbs||{}).forEach(([k,v])=>{if(k==="d")fb("#dFb",v.m,v.a);else fb("#"+k+"Fb",v.m,v.a);});
+TASKS.filter(t=>t.typ==="luecke"&&S.done[t.id]).forEach(t=>t.richtig.forEach((w,i)=>{const s=$("#"+t.id+"_"+i);if(s&&s.value===w)s.classList.add("ok");}));
+fortschritt();
+if(S.built)ergebnisBauen(true);
+if(wieder&&SCHRITTE.some(k=>S.done[k])){
+ fb("#startFb","Willkommen zurück. Dein gespeicherter Stand wurde geladen. Du kannst dort weitermachen, wo du aufgehört hast.","ok");
+}
+</script>
+</body>
+</html>
