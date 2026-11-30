@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interaktives Schach-Arbeitsheft für Klasse 2: Sonderregeln, Notation, Taktik, Mattbilder und Eröffnung. 20 Arbeitsblätter in drei Stufen mit anklickbarem Schachbrett, Vorlesefunktion und A4-Druck.">
+<link rel="canonical" href="https://www.edmundbruns.com/schach/einsteiger/arbeitsheft-klasse-2/">
+<title>Schach Klasse 2 · Arbeitsheft</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dr. Edmund Bruns">
+  <meta property="og:title" content="Schach Klasse 2 · Arbeitsheft">
+  <meta property="og:description" content="Interaktives Schach-Arbeitsheft für Klasse 2: Sonderregeln, Notation, Taktik, Mattbilder und Eröffnung. 20 Arbeitsblätter in drei Stufen mit anklickbarem Schachbrett, Vorlesefunktion und A4-Druck.">
+  <meta property="og:image" content="https://www.edmundbruns.com/assets/og/og-schach.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Schach lernen, lehren, erleben">
+  <meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#2c3e50;--bg:#f0f7ff;--ok:#27ae60;--bad:#e74c3c;--line:#e3e9f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika","Comic Sans MS","Chalkboard SE","Trebuchet MS",system-ui,sans-serif;font-size:18px;line-height:1.45}
+.wrap{max-width:960px;margin:0 auto}
+header{background:#fff;border-bottom:4px solid #3498db;padding:16px}
+h1{margin:0;color:#e74c3c;font-size:1.8rem;line-height:1.2}
+.sub{color:#6b7c8c;font-size:.95rem}
+.btabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.btab{font:inherit;font-size:.95rem;background:#f4f7fb;border:2px solid var(--c);border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:8px}
+.btab .bdot{width:12px;height:12px;border-radius:50%;background:var(--c);flex-shrink:0}
+.btab .cnt{font-size:.75rem;background:#fff;border-radius:999px;padding:0 7px;color:#555;border:1px solid var(--line)}
+.btab.on{background:var(--c);color:#fff;font-weight:bold}
+.btab.on .bdot{background:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px;padding:12px;border-radius:14px;background:#f7f9fc;border:2px solid var(--c)}
+.tile{font:inherit;font-size:.95rem;text-align:left;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--ink);line-height:1.2}
+.tile:hover{border-color:var(--c)}
+.tile.on{border-color:var(--c);background:var(--c);color:#fff;font-weight:bold}
+.tnr{min-width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:.85rem;flex-shrink:0}
+.tile.on .tnr{background:#fff;color:var(--c)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;padding-top:12px;border-top:2px dashed var(--line)}
+.tgroup{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tl{font-size:.85rem;color:#555}
+.btn{font:inherit;font-size:.95rem;border:none;border-radius:10px;padding:8px 14px;cursor:pointer;color:#fff;background:var(--c,#3498db);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid #cfd8e3;box-shadow:none}
+.seg{display:inline-flex;border:2px solid var(--c);border-radius:12px;overflow:hidden;background:#fff}
+.seg button{font:inherit;border:none;background:#fff;padding:3px 12px;cursor:pointer;color:var(--c);display:flex;flex-direction:column;align-items:center;line-height:1.15;font-size:1rem}
+.seg button small{font-size:.7rem;color:#555}
+.seg button+button{border-left:2px solid var(--c)}
+.seg button.on{background:var(--c);color:#fff}
+.seg button.on small{color:#fff}
+#allLv{--c:#34495e}
+main{padding:16px}
+.sheet{display:none;background:#fff;border:4px solid var(--c);border-radius:20px;padding:22px;margin-bottom:24px;box-shadow:0 8px 16px rgba(0,0,0,.08)}
+.sheet.active{display:block}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.sheet h2{margin:0;color:var(--c);font-size:1.5rem;display:flex;align-items:center;gap:10px;line-height:1.2}
+.bnr{min-width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.tag{display:inline-block;font-size:.72rem;background:var(--c);color:#fff;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.pstufe,.pfoot,.ponly{display:none}
+.namezeile{display:flex;gap:20px;flex-wrap:wrap;font-size:.95rem;margin:12px 0;color:#666}
+.namezeile span{flex:1;min-width:170px;border-bottom:2px dotted #aaa;padding-bottom:2px}
+.intro{background:#f7f9fc;border-left:6px solid var(--c);border-radius:8px;padding:8px 12px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.pre{margin-bottom:14px;text-align:center}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.items.wide{grid-template-columns:1fr}
+.item{border:2px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:8px;align-items:center;align-content:center;flex-wrap:wrap;font-size:1.15rem;cursor:pointer;transition:background .2s}
+.item.speaking,.intro.speaking{background:#fff8dc;border-color:#f1c40f}
+.nr{font-weight:bold;color:#fff;background:var(--c);border-radius:50%;width:1.6em;height:1.6em;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.say{flex-shrink:0;width:34px;height:34px;border-radius:50%;border:2px solid var(--c);background:#fff;color:var(--c);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.say svg{width:18px;height:18px}
+.say:hover{background:var(--c);color:#fff}
+body.no-tts .say{display:none}
+.big{font-size:1.35rem;font-weight:bold}
+.op{font-size:1.4rem;margin:0 4px}
+input.a{font:inherit;font-size:1.2rem;width:3em;text-align:center;border:3px solid var(--c);border-radius:10px;padding:2px;outline:none;cursor:text}
+input.a.dg{width:1.6em!important;padding:0;border-radius:6px}
+input.a.dg::placeholder{color:transparent}
+body.show-sol input.a.dg::placeholder{color:#c0392b}
+input.a:focus{border-color:#f1c40f}
+select.a{font:inherit;font-size:1.05rem;border:3px solid var(--c);border-radius:10px;padding:2px 4px;background:#fff;max-width:100%}
+.a.ok{border-color:var(--ok)!important;background:#eafaf1}
+.a.bad{border-color:var(--bad)!important;background:#fdecea}
+.po{display:none}
+.sol{display:none;font-size:.85rem;color:#c0392b;font-weight:bold}
+body.show-sol .sol{display:inline}
+.wline{display:inline-block;width:60%;border-bottom:2px dotted #999;height:1.2em}
+.foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.fb{font-weight:bold;font-size:1.1rem}
+.fb.good{color:var(--ok)}.fb.try{color:#d35400}
+.pn{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
+.pn button{font:inherit;font-size:.9rem;background:none;border:none;color:var(--c);cursor:pointer;padding:4px}
+.note{font-size:.8rem;color:#7f8c8d;text-align:center;padding:0 16px 24px}
+/* Bausteine */
+.box{width:100%}
+.vis{max-width:100%;height:auto;vertical-align:middle}
+.emo{font-size:1.5rem;letter-spacing:2px;word-break:break-all}
+.m{display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:.72rem;margin:2px;vertical-align:middle;font-family:Arial,sans-serif;color:#2c3e50}
+.k{border-radius:50%}
+.k1,.k2,.k5{background:radial-gradient(#f0b27a,#a04000);color:#fff}
+.k1{width:30px;height:30px}.k2{width:33px;height:33px}.k5{width:36px;height:36px}
+.k10,.k20,.k50{background:radial-gradient(#f9e79f,#c9a227)}
+.k10{width:34px;height:34px}.k20{width:38px;height:38px}.k50{width:42px;height:42px}
+.k100{width:42px;height:42px;background:radial-gradient(#f7dc6f,#c9a227);border:4px solid #bdc3c7}
+.k200{width:46px;height:46px;background:radial-gradient(#ecf0f1,#95a5a6);border:5px solid #d4a017}
+.s{border-radius:5px;height:38px}
+.s500{width:70px;background:#c8d1d6;border:2px solid #7f8c8d}
+.s1000{width:74px;background:#f5b7b1;border:2px solid #c0392b}
+.s2000{width:78px;background:#aed6f1;border:2px solid #2e86c1}
+.s5000{width:82px;background:#f5cba7;border:2px solid #ca6f1e}
+.sr{border-collapse:collapse;font-size:1.3rem;font-family:"Courier New",monospace;margin:0 auto}
+.sr td{width:1.7em;height:1.7em;text-align:center;padding:0}
+.sr tr.res td{border-top:3px solid var(--ink);padding-top:3px}
+.mauer{display:inline-flex;flex-direction:column;align-items:center;gap:3px;margin:0 auto}
+.mr{display:flex;gap:3px}
+.st{min-width:3.3em;min-height:2.2em;border:2px solid #a04000;background:#fdf2e9;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;padding:2px 4px}
+.st input.a{width:2.8em}
+table.bp{border-collapse:collapse;margin:0 auto}
+table.bp td{width:2em;height:2em;border:2px solid #7f8c8d;text-align:center;font-weight:bold;background:#fdfefe}
+table.tab{border-collapse:collapse;margin:0 auto;font-size:1rem}
+table.tab td,table.tab th{border:2px solid #cfd8e3;padding:3px 10px;text-align:left}
+table.tab th{background:#f7f9fc}
+@media (max-width:560px){.sheet{padding:14px}main{padding:10px}h1{font-size:1.45rem}.tiles{grid-template-columns:1fr 1fr;padding:8px}.tile{font-size:.85rem;padding:6px}.btab{font-size:.85rem;padding:5px 10px}}
+/* Druck: jedes Blatt füllt genau eine A4-Seite */
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#fff!important;margin:0;padding:0}
+  body{font-size:16px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header,.noprint,.note,.say{display:none!important}
+  main{padding:0}.wrap{max-width:none;margin:0}
+  .sheet{display:none!important;width:210mm;height:296mm;padding:9mm 10mm;margin:0;border:none!important;border-radius:0;box-shadow:none!important;break-before:page;page-break-before:always;overflow:hidden;background:#fff}
+  .sheet.active{display:block!important}
+  body.printall #main .sheet{display:block!important}
+  body.p3 #main{display:none!important}
+  body.p3 #printbox .sheet{display:block!important}
+  #printbox .sheet:first-child{break-before:auto;page-break-before:auto}
+  .paper{height:100%;display:flex;flex-direction:column;border:2.5px solid var(--c);border-radius:14px;padding:6mm 7mm 4mm}
+  .pstufe{display:block;text-align:right;color:var(--c);font-weight:bold;font-size:1.2rem;line-height:1.1}
+  .pstufe small{font-size:.7rem;color:#555}
+  .ponly{display:block}
+  .namezeile{margin:3mm 0}
+  .intro{cursor:default;margin-bottom:3mm;padding:5px 10px}
+  .pre{margin-bottom:3mm}
+  .items{flex:1 1 0;min-height:0;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:3mm}
+  .items.wide{grid-template-columns:1fr}
+  .items.pc3{grid-template-columns:1fr 1fr 1fr}
+  .item{padding:2mm 4mm;border-width:1.5px;cursor:default;font-size:1.05rem}
+  input.a{height:10mm;border:2px solid #555!important;background:#fff!important;color:#000}
+  input.a.dg{height:8mm}
+  select.a{display:none!important}
+  .po{display:inline-block;font-size:.9rem;border:2px dashed #999;border-radius:8px;padding:1px 6px}
+  .kar{width:100%;height:24mm;margin-top:1mm;background-image:linear-gradient(#cfd8e3 1px,transparent 1px),linear-gradient(90deg,#cfd8e3 1px,transparent 1px);background-size:5mm 5mm;border:1px solid #cfd8e3}
+  .pfoot{display:block;margin-top:3mm;font-size:.7rem;color:#888;text-align:center}
+}
+.tiles>*{min-width:0}.tile{hyphens:auto;overflow-wrap:anywhere}</style>
+</head>
+<body>
+
+<header class="noprint">
+  <div class="wrap">
+    <a href="/schach/einsteiger/index.html" style="display:inline-block;margin-bottom:6px;font-size:.85rem;color:#2b7bd8;text-decoration:none">← Schach für Einsteiger</a>
+    <h1>🎈 Schach Klasse 2 · Mein Arbeitsheft</h1>
+    <div class="sub">Sonderregeln · Notation · Taktik · Mattbilder · Eröffnung · 20 Blätter in 3 Stufen · Tippe auf eine Aufgabe, dann wird sie vorgelesen.</div>
+    <nav>
+      <div class="btabs" id="btabs"></div>
+      <div class="tiles" id="tiles"></div>
+    </nav>
+    <div class="toolbar">
+      <div class="tgroup"><span class="tl">Stufe für alle Blätter:</span><div class="seg" id="allLv"></div></div>
+      <div class="tgroup">
+        <button class="btn ghost" id="solBtn">Lösungen zeigen</button>
+        <button class="btn ghost" id="allNew">Alle neu mischen</button>
+        <button class="btn" id="printAll">Ganzes Heft drucken</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main><div class="wrap" id="main"></div></main>
+<div id="printbox"></div>
+<div class="note">Schach für Klasse 2, aufbauend auf Klasse 1. Bei jedem Laden entstehen neue Aufgaben. Alle Eröffnungszüge sind mit python-chess geprüft. © Dr. Edmund Bruns · CC BY-NC 4.0 · Schachfiguren: Cburnett / jurgenwesterhof, <a href="https://commons.wikimedia.org/wiki/File:Chess_Pieces_Sprite.svg" target="_blank" rel="noopener">Chess Pieces Sprite.svg</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+
