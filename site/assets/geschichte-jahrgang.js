@@ -92,6 +92,14 @@
   document.querySelector('#year').textContent = n;
   document.querySelector('#summary').textContent = y.summary;
   document.querySelector('#count').textContent = y.modules.length;
+  const avail = y.modules.filter((_, i) => LIVE[`${n}-${i + 1}`]).length;
+  const note = document.querySelector('.progress-note');
+  if (note) {
+    const total = y.modules.length;
+    if (avail === total) note.innerHTML = `<strong>Verfügbar:</strong> ${total} aufeinander aufbauende SOL-Module mit drei differenzierten Lernwegen.`;
+    else if (avail > 0) note.innerHTML = `<strong>Verfügbar:</strong> ${avail} von ${total} geplanten SOL-Modulen. Fertige Angebote sind als „verfügbar“ gekennzeichnet, die übrigen Themen folgen.`;
+    else note.innerHTML = `<strong>Geplant:</strong> ${total} aufeinander aufbauende SOL-Module. Sie werden nach und nach freigeschaltet.`;
+  }
 
   for (const [name, start, end] of y.groups) {
     const h = document.createElement('h2');
