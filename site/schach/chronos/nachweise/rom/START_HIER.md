@@ -29,4 +29,4 @@ Importiere die acht STL-Einzeldateien in Millimetern bei 100 % Maßstab. Die Fig
 - Quellen/Imperium_Romanum.blend enthält bearbeitbare Figuren, separat einblendbare Scans und Sockel sowie die beiden Brettteile. Blender-Einheit 1 entspricht 1 mm. Die finalen Figuren sind zur Übersicht nebeneinander angeordnet. Beim selektiven STL-Export gegebenenfalls das Objekt in X zurück auf den Ursprung setzen.
 - Vorschau enthält aus den gelieferten STL-Dreiecken gerenderte Ansichten. Die Farben sind Filamentvorschläge.
 - QUELLEN_UND_LIZENZEN.md dokumentiert Urheber, Modelllizenzen, tatsächliche Downloadadressen und Änderungen. Originaldateien.json enthält zusätzlich maschinenlesbare Prüfsummen.
-- Pruefprotokoll.csv und SLICERPRUEFUNG.md dokumentieren Geometrie und Schichtberechnung. Physische Druck-, Spiel- und Passungsproben stehen aus.
+- Pruefprotokoll.csv und SLICERPRUEFUNG.md dokumentieren Geometrie und Schichtberechnung. 
