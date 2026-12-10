@@ -1,0 +1,9 @@
+﻿Datei;X mm;Y mm;Z mm;Dreiecke;geschlossen;Orientierung konsistent;Komponenten;Volumen mm³;Schwerpunktabstand zur Kippkante mm (homogener Vollkörper);stark abwärts geneigte Fläche mm² (über erster Schicht, >50° von der Vertikalen);Stichprobenschnitte;offene oder fehlende Schnitte;max. geschlossene Kurven pro Schnittebene
+01_Koenig_Amenhotep_III.stl;37.6;37.6;90.0;718360;ja;ja;1;55184.14;18.21;304.76;13;0;1
+02_Dame_Isis.stl;35.6;35.6;82.0;391866;ja;ja;1;16478.42;17.08;182.57;13;0;3
+03_Laeufer_Neith.stl;33.6;33.6;72.0;529394;ja;ja;1;31533.91;15.1;465.55;13;0;2
+04_Springer_Falkenkopf.stl;34.4;34.4;66.0;552488;ja;ja;1;44362.7;16.55;543.07;13;0;1
+05_Turm_Pyramidion.stl;36.0;36.0;58.0;428086;ja;ja;1;29093.28;17.71;482.87;13;0;1
+06_Bauer_Minnefer.stl;28.0;28.0;48.0;234190;ja;ja;1;9238.2;13.46;53.63;13;0;2
+Brett_Feld_49_8mm.stl;49.8;49.8;3.5;12;ja;ja;1;8680.14;24.9;0.0;13;0;1
+Brett_Viertel_220mm.stl;220.0;220.0;9.3;203018;ja;ja;1;273500.0;104.52;0.0;13;0;47

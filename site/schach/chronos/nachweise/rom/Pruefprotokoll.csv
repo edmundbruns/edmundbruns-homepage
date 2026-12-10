@@ -1,0 +1,9 @@
+﻿Datei;X mm;Y mm;Z mm;Dreiecke;geschlossen;Orientierung konsistent;Komponenten;Volumen mm³;Schwerpunktabstand zur Kippkante mm (homogener Vollkörper);stark abwärts geneigte Fläche mm² (über erster Schicht, >50° von der Vertikalen);Stichprobenschnitte;offene oder fehlende Schnitte;max. geschlossene Kurven pro Schnittebene
+01_Koenig_Septime_Severe.stl;37.5965;37.5966;90.0;580952;ja;ja;1;24100.75;18.32;402.39;13;0;3
+02_Dame_Venus.stl;35.9965;35.9965;82.0;515578;ja;ja;1;28307.86;17.12;244.52;13;0;1
+03_Laeufer_Maximian.stl;33.5965;33.5965;72.0;549410;ja;ja;1;34449.71;16.25;282.43;13;0;2
+04_Springer_Roemisches_Pferd.stl;36.1972;34.5965;66.0;464232;ja;ja;1;28683.65;16.83;502.24;13;0;2
+05_Turm_Roemisches_Stadttor.stl;36.0;36.0;58.0;4122;ja;ja;1;45556.66;17.4;688.09;13;0;2
+06_Bauer_Legionaershelm.stl;29.9965;29.9965;48.0;314600;ja;ja;1;18087.31;14.3;365.96;13;0;2
+Brett_Feld_49_8mm.stl;49.8;49.8;3.5;12;ja;ja;1;8680.14;24.9;0.0;13;0;1
+Brett_Viertel_220mm.stl;220.0;220.0;9.3;203978;ja;ja;1;273884.0;104.47;0.0;13;0;83

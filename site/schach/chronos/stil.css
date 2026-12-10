@@ -1,0 +1,32 @@
+:root{color-scheme:light;--papier:#f4efe5;--tinte:#1b2827;--akzent:#87512f;--linie:#d7cbbb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--papier);color:var(--tinte);font:17px/1.58 system-ui,sans-serif}
+body.rom{--akzent:#88443d}body.aegypten{--akzent:#32645f}
+a{color:inherit;text-underline-offset:.2em}a:focus-visible,button:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #aa5a25;outline-offset:4px}
+header,footer{padding:1.15rem max(5vw,1.2rem);background:#192726;color:#fff4df;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header a{text-decoration:none}nav a{margin-right:1rem}main{width:min(1200px,90vw);margin:auto}section{margin:3.5rem 0}h1,h2,h3{font-family:Georgia,serif;line-height:1.07;font-weight:normal;margin:.3em 0}h1{font-size:clamp(3.1rem,8vw,7.8rem);letter-spacing:-.05em}h2{font-size:clamp(2rem,4vw,3.8rem)}h3{font-size:1.7rem}.eyebrow,.role{color:var(--akzent);text-transform:uppercase;letter-spacing:.13em;font-weight:700;font-size:.78rem}
+.hero,.split{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:clamp(1rem,4vw,4rem)}.hero p{max-width:38ch}.hero img{margin:0}.hero figure{margin:0}img{display:block;width:100%;height:auto}figcaption,.muted,small{font-size:.84rem;color:#534943}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.card{background:#fffcf5;border:1px solid var(--linie);padding:1.25rem}.card img{margin-bottom:1rem}.tiles{list-style:none;padding:0}.tiles li,.timeline details{border-top:1px solid var(--linie);padding:.7rem 0}summary{cursor:pointer;font-weight:650}.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.figure-grid p{margin:.65rem 0}.action,button{display:inline-block;background:var(--tinte);color:white;padding:.57rem .85rem;border:0;text-decoration:none;font:inherit;cursor:pointer;border-radius:.2rem}.gallery img{max-height:680px;object-fit:contain;background:#e8dfd0}.gallery figure{margin:0}
+svg{display:block;width:100%;height:auto;background:#e9e3d3;border:1px solid var(--linie)}.map text{font:16px system-ui;fill:#182b28}.map .mark{fill:#934823}.viewer{max-width:730px;background:#1a2829;color:#fff6e3;padding:1rem;margin-top:1rem}.viewer canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}.viewer button{background:#f4e3bf;color:#172222;margin:.2rem}.viewer p{margin:.3rem 0}.viewer[hidden]{display:none}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.45rem;border-bottom:1px solid var(--linie)}form fieldset{margin:0 0 1rem;border:1px solid var(--linie)}fieldset label{display:block;padding:.2rem}code{overflow-wrap:anywhere}
+@media(max-width:720px){.hero,.split,.grid,.figure-grid{grid-template-columns:1fr}section{margin:2.6rem 0}header nav a{margin-right:.5rem}.hero figure{order:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.collection-title { margin-bottom: 1.8rem; }
+.collection-title p { font-size: clamp(1.05rem,2.1vw,1.45rem); }
+.collection-title + section { margin-top: 0; }
+.edition-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; max-width:1100px; }
+.edition-cover { background:#2b2b23; color:#ffebc5; border-radius:.55rem; }
+.edition-cover.rom { background:#33241f; }
+.edition-cover.aegypten { background:#202d29; }
+.edition-cover a { display:block; padding:1rem; text-decoration:none; border-radius:inherit; }
+.edition-cover a:hover h2 { text-decoration:underline; }
+.edition-cover a:focus-visible { outline-color:#b26c35; }
+.edition-number { color:#e8bd74; font-size:.8rem; letter-spacing:.09em; text-transform:uppercase; }
+.edition-cover h2 { font-size:clamp(1.45rem,3.8vw,2.65rem); margin:.35rem 0 .75rem; }
+.edition-cover img { width:100%; aspect-ratio:1 / 1; object-fit:contain; background:#100f0e; }
+.edition-cover p { text-align:center; margin:.6rem 0 0; }
+@media(max-width:600px) { .edition-grid { grid-template-columns:1fr; } }
+.edition-cover.kreuzritter, body.kreuzritter .lesepult { background:#372722; }
+body.kreuzritter .figure-grid img { max-height:350px; object-fit:contain; background:#242220; }
+.edition-cover.gotik, body.gotik .lesepult { background:#292b23; }
+body.gotik .figure-grid img { max-height:350px; object-fit:contain; background:#242521; }
+.edition-credit { font-size:.78rem; padding:0 .8rem 1rem; }

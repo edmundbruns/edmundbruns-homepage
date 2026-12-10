@@ -1,0 +1,24 @@
+.magazin { max-width:1100px; margin:2rem auto; }
+.magazin h1 { font-size:clamp(2rem,6vw,4.4rem); }
+.lesepult { margin-top:1.6rem; padding:clamp(.65rem,2vw,1.3rem); background:#1b2827; color:#fff1d2; border-radius:.6rem; }
+.lesepult:focus-visible { outline:3px solid #aa5a25; outline-offset:4px; }
+.magazinsteuerung { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+.magazinsteuerung button { background:#f6e8cb; color:#172522; font-weight:650; }
+.magazinsteuerung button:disabled { opacity:.48; cursor:default; }
+.magazinsteuerung label { display:flex; align-items:center; gap:.35rem; }
+.magazinsteuerung select { font:inherit; padding:.45rem; color:#172522; background:#fff8e9; border-radius:.2rem; }
+.magazinsteuerung output { min-width:8rem; text-align:center; }
+.buchseiten { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px; justify-items:center; }
+.buchseiten.einzeln { grid-template-columns:minmax(0,1fr); }
+.buchseiten img { max-width:570px; aspect-ratio:148 / 210; object-fit:contain; background:#f6f1e7; }
+.buchseiten img[hidden] { display:none; }
+.magazin-links { display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:1rem; }
+.einbettung header,.einbettung footer { display:none; }
+.einbettung main { width:min(1100px,96vw); }
+.einbettung .magazin { margin:.75rem auto; }
+body.hellas .lesepult { background:#2b2b23; }
+body.rom .lesepult { background:#33241f; }
+body.aegypten .lesepult { background:#202d29; }
+.lesepult { outline:1px solid #b99559; }
+.magazinsteuerung button { background:#e8bd74; }
+.buchseiten img { background:#171a17; }
