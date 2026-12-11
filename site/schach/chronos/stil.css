@@ -33,3 +33,6 @@ body.gotik .figure-grid img { max-height:350px; object-fit:contain; background:#
 
 .edition-cover.renaissance, body.renaissance .lesepult { background:#263032; }
 body.renaissance .figure-grid img { max-height:350px; object-fit:contain; background:#252b2b; }
+
+.edition-cover.samurai, body.samurai .lesepult { background:#382422; }
+body.samurai .figure-grid img { max-height:350px; object-fit:contain; background:#252b2b; }
