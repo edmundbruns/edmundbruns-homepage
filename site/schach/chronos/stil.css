@@ -36,3 +36,10 @@ body.renaissance .figure-grid img { max-height:350px; object-fit:contain; backgr
 
 .edition-cover.samurai, body.samurai .lesepult { background:#382422; }
 body.samurai .figure-grid img { max-height:350px; object-fit:contain; background:#252b2b; }
+
+.edition-cover.china, body.china .lesepult { background:#23342d; }
+body.china .figure-grid img { max-height:350px; object-fit:contain; background:#252b2b; }
+.edition-cover.indien, body.indien .lesepult { background:#392b24; }
+body.indien .figure-grid img { max-height:350px; object-fit:contain; background:#252b2b; }
+.edition-cover.maya, body.maya .lesepult { background:#28382f; }
+body.maya .figure-grid img { max-height:350px; object-fit:contain; background:#252b2b; }
