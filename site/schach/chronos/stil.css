@@ -30,3 +30,6 @@ body.kreuzritter .figure-grid img { max-height:350px; object-fit:contain; backgr
 .edition-cover.gotik, body.gotik .lesepult { background:#292b23; }
 body.gotik .figure-grid img { max-height:350px; object-fit:contain; background:#242521; }
 .edition-credit { font-size:.78rem; padding:0 .8rem 1rem; }
+
+.edition-cover.renaissance, body.renaissance .lesepult { background:#263032; }
+body.renaissance .figure-grid img { max-height:350px; object-fit:contain; background:#252b2b; }
