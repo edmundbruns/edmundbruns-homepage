@@ -11,7 +11,7 @@ Spielbares Büstenschach mit römischen Bildmotiven. Fünf Figuren verwenden dig
 | Läufer | Maximian | 72 mm | 2 |
 | Springer | Römisches Holzpferd aus Valkenburg | 66 mm | 2 |
 | Turm | Römisches Stadttor | 58 mm | 2 |
-| Bauer | Legionärshelm | 48 mm | 8 |
+| Bauer | Römischer Legionär | 48 mm | 8 |
 
 Importiere die acht STL-Einzeldateien in Millimetern bei 100 % Maßstab. Die Figuren stehen bereits aufrecht und haben eine ebene Auflage. Die digitalen Prüfungen verwenden den Bambu Lab P1S mit 0,4-mm-Düse und Bambu PLA Basic. Die geprüften Slicer-Einstellungen und Ergebnisse stehen in SLICERPRUEFUNG.md. Gedruckte Ergebnisse können insbesondere bei Überhängen, feinen Details und der Passung der Einlegefelder abweichen.
 

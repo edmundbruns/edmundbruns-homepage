@@ -11,7 +11,7 @@ Basis für die Figuren: 0.12mm High Quality @BBL X1C, laut Bambu-Profil P1S-komp
 | 03_Laeufer_Maximian | 0.12 mm | Berechnet | 4.6 min | 16.9 g | 90 min | Keine |
 | 04_Springer_Roemisches_Pferd | 0.12 mm | Berechnet | 15.6 min | 16.6 g | 83 min | Keine |
 | 05_Turm_Roemisches_Stadttor | 0.12 mm | Berechnet | 3.5 min | 23.6 g | 102 min | Keine |
-| 06_Bauer_Legionaershelm | 0.12 mm | Berechnet | 14.4 min | 11.1 g | 59 min | Keine |
+| 06_Bauer_Legionaer | 0.12 mm | Berechnet | laut JSON | 8.2 g | 60 min | Keine |
 | Brett_Feld_49_8mm | 0.20 mm | Berechnet | 0.0 min | 6.5 g | 9 min | Keine |
 | Brett_Viertel_220mm | 0.20 mm | Berechnet | 0.0 min | 148.6 g | 172 min | Keine |
 
