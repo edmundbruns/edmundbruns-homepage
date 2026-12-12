@@ -46,3 +46,6 @@ body.maya .figure-grid img { max-height:350px; object-fit:contain; background:#2
 
 .edition-cover.wikinger, body.wikinger .lesepult { background:#24333a; }
 body.wikinger .figure-grid img { max-height:350px; object-fit:contain; background:#262c2e; }
+
+.edition-cover.kelten, body.kelten .lesepult { background:#332b23; }
+body.kelten .figure-grid img { max-height:350px; object-fit:contain; background:#2d2925; }
