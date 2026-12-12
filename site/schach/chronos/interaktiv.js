@@ -73,6 +73,24 @@ if (viewer) {
     schedule();
   }
 
+  async function readPreviewBinary(response) {
+    const buffer = await response.arrayBuffer();
+    if (buffer.byteLength === 0 || buffer.byteLength % 18 !== 0) throw new Error('Ungültiges Modell');
+    return new Int16Array(buffer);
+  }
+
+  async function readPreviewCoordinates(response) {
+    const {vertices, triangles} = await response.json();
+    const vector = v => Array.isArray(v) && v.length === 3;
+    if (!Array.isArray(vertices) || vertices.length === 0 || vertices.length > 20000 ||
+        !vertices.every(v => vector(v) && v.every(n => Number.isInteger(n) && Math.abs(n) <= 30000)) ||
+        !Array.isArray(triangles) || triangles.length === 0 || triangles.length > 30000 ||
+        !triangles.every(t => vector(t) && t.every(i => Number.isInteger(i) && i >= 0 && i < vertices.length))) {
+      throw new Error('Ungültige Vorschaukoordinaten');
+    }
+    return Int16Array.from(triangles.flatMap(triangle => triangle.flatMap(index => vertices[index])));
+  }
+
   for (const button of document.querySelectorAll('[data-mesh]')) {
     button.addEventListener('click', async () => {
       const current = ++request;
@@ -85,10 +103,11 @@ if (viewer) {
       try {
         const response = await fetch(button.dataset.mesh);
         if (!response.ok) throw new Error('Modell fehlt');
-        const buffer = await response.arrayBuffer();
-        if (buffer.byteLength === 0 || buffer.byteLength % 18 !== 0) throw new Error('Ungültiges Modell');
+        const model = button.dataset.mesh.endsWith('.json')
+          ? await readPreviewCoordinates(response)
+          : await readPreviewBinary(response);
         if (current !== request) return;
-        mesh = new Int16Array(buffer);
+        mesh = model;
         yaw = 0; pitch = 0.18; zoom = 1;
         message.textContent = button.dataset.credit || 'Vorschau aus der Druckgeometrie';
         viewer.dataset.ready = 'true';
