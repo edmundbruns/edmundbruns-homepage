@@ -43,3 +43,6 @@ body.china .figure-grid img { max-height:350px; object-fit:contain; background:#
 body.indien .figure-grid img { max-height:350px; object-fit:contain; background:#252b2b; }
 .edition-cover.maya, body.maya .lesepult { background:#28382f; }
 body.maya .figure-grid img { max-height:350px; object-fit:contain; background:#252b2b; }
+
+.edition-cover.wikinger, body.wikinger .lesepult { background:#24333a; }
+body.wikinger .figure-grid img { max-height:350px; object-fit:contain; background:#262c2e; }
