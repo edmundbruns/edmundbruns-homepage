@@ -27,12 +27,13 @@ header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px
 .fl{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .fl b{display:grid;place-items:center;font-size:16px;line-height:1;min-height:34px;border-radius:6px;opacity:.75;font-weight:600}
 #feld .an{background:#0f3a44;color:#fff;opacity:1}
+#feld{container-type:inline-size}.fl{margin-left:clamp(20px,5.4cqw,56px)}#bw{--ko:clamp(20px,5.4cqw,56px);display:grid;grid-template-columns:var(--ko) minmax(0,1fr)}#zahlen,#buch{display:grid;font-size:clamp(17px,4.6cqw,46px);line-height:1;font-weight:800;place-items:center}#zahlen{grid-template-rows:repeat(8,minmax(0,1fr));padding-right:18%}#buch{grid-column:2;grid-template-columns:repeat(8,minmax(0,1fr));height:var(--ko);align-items:end}
 #huelle{position:relative}#rahmen{position:absolute;outline:5px solid #0f3a44;pointer-events:none;display:grid;place-items:center}
 #hier{background:#0f3a44;color:#fff;font-size:15px;font-weight:600;line-height:1.2;text-align:center;padding:4px 10px;border-radius:7px;white-space:nowrap}
 .gr{display:flex}.gr button{border-radius:0;margin-left:-2px;padding:6px 12px}.gr button:first-child{border-radius:10px 0 0 10px;margin:0}.gr button:last-child{border-radius:0 10px 10px 0}
 #brett button{all:unset;box-sizing:border-box;aspect-ratio:1;position:relative;background:#fff4c9;cursor:pointer;touch-action:manipulation}
 #brett .k{background:#dda21f}#brett .r{background:#a9d0d2}#brett .r.k{background:#5b979f}
-#brett svg{position:absolute;inset:3%;width:94%;height:94%}#brett i{position:absolute;font:600 14px/1 Gabarito,sans-serif}.z{left:4px;top:4px}.s{right:4px;bottom:3px}
+#brett svg{position:absolute;inset:3%;width:94%;height:94%}
 #brett .dot::after{content:"";position:absolute;inset:30%;border-radius:50%;background:var(--gut);border:3px solid #fff}
 #brett .bez{box-shadow:inset 0 0 0 6px #2457c5}#brett .neu{box-shadow:inset 0 0 0 5px var(--gut)}#brett .gut{background:#3fae66}#brett .falsch{background:#e2492f}#brett .ueber{box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 8px var(--a)}
 #brett button:focus-visible{outline:4px solid #2b7fff;outline-offset:-4px;z-index:1}
@@ -52,7 +53,7 @@ main{padding:8px 10px 20px}header{gap:6px;margin-bottom:6px}h1{font-size:22px}#m
 #auf{order:3;font-size:16px;padding:7px 10px;border-radius:10px;line-height:1.2}#auf span{font-size:14px;margin-top:1px}
 #wahl{order:4}#wahl:not([hidden])+*{display:none}#feld{order:5;justify-self:center;max-width:max(300px,calc(100vh - 254px));max-width:max(300px,calc(100dvh - 254px));gap:4px}#such{order:2;gap:10px}#such[hidden]{display:none}#msg{order:6;font-size:15px;line-height:1.2;min-height:44px;padding-right:90px;display:flex;align-items:center}
 .kn:has(#hilfe){order:8;justify-self:end;margin-top:-50px}details{order:9}
-.fl b{font-size:13px;min-height:20px;border-radius:4px}#brett i{font-size:11px}.z{left:2px!important;top:2px!important}.s{right:2px!important;bottom:1px!important}
+.fl b{font-size:13px;min-height:20px;border-radius:4px}
 #fig{width:46px;height:46px;padding:2px}h2{font-size:18px}#nr{font-size:13px;line-height:1.2}#rahmen{outline-width:3px}#hier{font-size:13px;padding:3px 8px}
 #brett .bez{box-shadow:inset 0 0 0 4px #2457c5}#brett .neu{box-shadow:inset 0 0 0 3px var(--gut)}#geist{width:64px;height:64px}
 #wahl button{flex:1 1 auto;padding:4px 8px;font-size:15px;line-height:1.1}}
@@ -61,12 +62,12 @@ main{padding:8px 10px 20px}header{gap:6px;margin-bottom:6px}h1{font-size:22px}#m
 @media(max-width:380px){h1{font-size:18px}header>button{padding:4px 10px;font-size:15px}}
 /* Handy quer: Brett bleibt stehen, rechts wird gescrollt */
 @media(max-height:500px) and (min-width:601px){main{padding:8px 16px}h1{font-size:22px}header{margin-bottom:6px}header button{padding:2px 12px}#mehr{display:block}#opt{display:none;order:9;width:100%}#opt.auf{display:flex}
-#spiel{grid-template-columns:auto minmax(0,1fr);gap:16px}#feld{width:calc(100vh - 56px);width:calc(100dvh - 56px);max-width:none;position:sticky;top:4px}
-.fl b{font-size:13px;min-height:20px}#brett i{font-size:11px}#auf{font-size:17px}#fig{width:48px;height:48px}aside{gap:8px}h2{font-size:20px}}
+#spiel{grid-template-columns:auto minmax(0,1fr);gap:16px}#hier{font-size:11px;padding:3px 5px}#feld{width:calc(100vh - 86px);width:calc(100dvh - 86px);max-width:none;position:sticky;top:4px}
+.fl b{font-size:13px;min-height:20px}#auf{font-size:17px}#fig{width:48px;height:48px}aside{gap:8px}h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <header><h1>Figuren-Fahndung</h1><button id="mehr" aria-expanded="false" aria-controls="opt">Auswahl</button><div id="opt"><div class="gr" role="group" aria-label="Suchgebiet"><button data-art="v">Viertel</button><button data-art="f">Flügel</button><button data-art="g">Ganzes Brett</button></div><div class="gr" role="group" aria-label="Fehlende Figuren"><button data-st="1">2 Figuren</button><button data-st="2">3 Figuren</button><button data-st="3">4 Figuren</button></div></div><button id="neu" class="go">Neu<span class="lg">es Rätsel</span></button></header>
-<div id="spiel"><div id="feld"><div class="fl"><b id="ld">Damenflügel</b><b id="lk">Königsflügel</b></div><div id="huelle"><div id="brett"></div><div id="rahmen"><p id="hier"></p></div></div></div><aside>
+<div id="spiel"><div id="feld"><div class="fl"><b id="ld">Damenflügel</b><b id="lk">Königsflügel</b></div><div id="bw"><div id="zahlen" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div><div id="huelle"><div id="brett"></div><div id="rahmen"><p id="hier"></p></div></div><div id="buch" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div></div></div><aside>
 <div id="such"><button id="fig" aria-pressed="false"></button><div><p id="nr"></p><h2 id="name"></h2></div></div>
 <p id="auf"></p>
 <p id="msg" role="status"></p>
@@ -103,17 +104,21 @@ function gilt(b,s,h){switch(h.t){
  case'haelfte':return h.w?re(s)>3:re(s)<4;case'fluegel':return h.w?fi(s)>3:fi(s)<4}}
 // eine einzige Frage je Schritt, die Angabe steckt in der Frage
 const neben=t=>t.replace('von der','der').replace('vom','dem');
-function frage(p,h,b){const x=wort(p,0),y=b[h.y],g=y&&ws(y)===ws(p);switch(h.t){
- case'an':return g?`Wo deckt ${x} ${wort(y,1)}?`:`Wo greift ${x} ${wort(y,1)} an?`;
- case'von':return`Wo wird ${x} ${wort(y,2)} ${g?'gedeckt':'angegriffen'}?`;
- case'reihe':return`Wo steht ${x} auf derselben Reihe wie ${wort(y,0)}?`;
- case'linie':return`Wo steht ${x} auf derselben Linie wie ${wort(y,0)}?`;
- case'nachbar':return`Wo steht ${x} direkt neben ${neben(wort(y,2))}?`;
- case'zug':return`Von wo kann ${x} in einem Zug nach ${name(h.y)} ziehen?`}}
+// Das Kind stellt sich die Figur vor, erst danach kommt die Frage
+const nn=p=>N[p.toUpperCase()],kurz=(p,fall)=>{const[n,g]=nn(p);return g==='f'?`die ${n}`:fall?`den ${n==='Bauer'?'Bauern':n}`:`der ${n}`};
+function frage(p,h,b,ort){const y=b[h.y],g=y&&ws(y)===ws(p),w=nn(p)[1]==='f',er=w?'sie':'er',ihn=w?'sie':'ihn',auf=` auf ${name(h.y)}`,a=`Stell dir ${wort(p,1)} ${ort} vor. `;switch(h.t){
+ case'an':return a+(g?`Von welchen Feldern aus schützt ${er} ${kurz(y,1)}${auf}?`:`Von welchen Feldern aus greift ${er} ${wort(y,1)}${auf} an?`);
+ case'von':return a+(g?`Auf welchen Feldern schützt ${ihn} ${kurz(y,0)}${auf}?`:`Auf welchen Feldern greift ${ihn} ${wort(y,0)}${auf} an?`);
+ case'reihe':return a+`Auf welchen Feldern steht ${er} in derselben Reihe wie ${wort(y,0)}${auf}?`;
+ case'linie':return a+`Auf welchen Feldern steht ${er} auf derselben Linie wie ${wort(y,0)}${auf}?`;
+ case'nachbar':return a+`Auf welchen Feldern steht ${er} direkt neben ${neben(wort(y,2))}${auf}?`;
+ case'zug':return a+`Von welchen Feldern aus kann ${er} in einem Zug nach ${name(h.y)} ziehen?`}}
+// Fachwort erst, nachdem die Kinder die Felder gefunden haben
+function fachwort(p,h,b){const y=b[h.y];if(!y||ws(y)!==ws(p)||(h.t!=='an'&&h.t!=='von'))return'';const[x,z]=h.t==='an'?[p,y]:[y,p],k=kurz(x,0);return` Man sagt: ${k[0].toUpperCase()+k.slice(1)} deckt ${kurz(z,1)}.`}
 function streich(p,h,b){const x=wort(p,0),y=b[h.y],g=y&&ws(y)===ws(p),a=`Streiche für ${wort(p,1)} alle `;switch(h.t){
- case'an':return`Streiche alle Felder, auf denen ${x} ${wort(y,1)} nicht ${g?'deckt':'angreift'}.`;
- case'von':return`Streiche alle Felder, auf denen ${x} nicht ${wort(y,2)} ${g?'gedeckt':'angegriffen'} wird.`;
- case'reihe':return a+`Felder, die nicht auf derselben Reihe liegen wie ${wort(y,0)}.`;
+ case'an':return`Streiche alle Felder, auf denen ${x} ${wort(y,1)} nicht ${g?'schützt':'angreift'}.`;
+ case'von':return`Streiche alle Felder, auf denen ${x} nicht ${wort(y,2)} ${g?'geschützt':'angegriffen'} wird.`;
+ case'reihe':return a+`Felder, die nicht in derselben Reihe liegen wie ${wort(y,0)}.`;
  case'linie':return a+`Felder, die nicht auf derselben Linie liegen wie ${wort(y,0)}.`;
  case'nachbar':return a+`Felder, die nicht direkt neben ${neben(wort(y,2))} liegen.`;
  case'zug':return`Streiche alle Felder, von denen ${x} nicht in einem Zug nach ${name(h.y)} kommt.`;
@@ -124,8 +129,8 @@ function streich(p,h,b){const x=wort(p,0),y=b[h.y],g=y&&ws(y)===ws(p),a=`Streich
 // Suchgebiet: v = Viertel, f = Flügel, g = ganzes Brett. d/k = Damen-/Königsflügel, w/s = Seite von Weiß/Schwarz
 function gebiet(art,nr){const k=nr%2===0,s=nr%4>1,alle=[...Array(64).keys()],fl=k?'Königsflügel':'Damenflügel';
  if(art==='g')return{art,d:true,k:true,w:true,s:true,geb:alle,name:'auf dem ganzen Brett'};
- if(art==='f')return{art,d:!k,k,w:true,s:true,geb:alle.filter(q=>fi(q)>3===k),name:'auf dem '+fl};
- return{art,d:!k,k,w:!s,s,geb:alle.filter(q=>fi(q)>3===k&&re(q)>3===s),name:'im markierten Viertel'}}
+ if(art==='f')return{art,d:!k,k,w:true,s:true,geb:alle.filter(q=>fi(q)>3===k),name:'auf dem blauen '+fl};
+ return{art,d:!k,k,w:!s,s,geb:alle.filter(q=>fi(q)>3===k&&re(q)>3===s),name:'im blauen Viertel'}}
 function erzeuge(st,nr,art){let s=(nr*2654435761+st*97+art.charCodeAt(0)*7919)>>>0;const Z=gebiet(art,nr);
  const r=()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
  const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -159,7 +164,7 @@ function erzeuge(st,nr,art){let s=(nr*2654435761+st*97+art.charCodeAt(0)*7919)>>
   if(gut)return{b:g0,teile,ende:will,...Z}}
  return null}
 function legal(b,v,z,p,K,k){b[z]=p;b[v]='';const g=geber(b,ws(p)?K:k,!ws(p)).length;b[v]=p;b[z]='';return!g}
-return{erzeuge,gilt,frage,streich,name,wort,geber,rettung}})();
+return{erzeuge,gilt,fachwort,frage,streich,name,wort,geber,rettung}})();
 
 </script>
 <script>{
@@ -176,7 +181,7 @@ const sag=(t,c,q)=>{K.t=t;K.c=c??null;K.q=q??null};
 function start(st,art,nr,alt){X=null;for(let d=0;!X;d++)X=RF.erzeuge(st,nr+d*10004,art);K=alt||{st,art,nr,f:0,i:0,m:[],stand:'sammeln',t:''};heb=false;male()}
 function male(){const b=brettJetzt(),T=X.teile[K.f],n=X.teile.length,h=T&&T.h[K.i];
  let o='';for(let r=7;r>=0;r--)for(let f=0;f<8;f++){const q=f+8*r,c=b[q],neu=X.teile.slice(0,K.f).some(t=>t.ziel===q),bez=T&&h&&K.stand!=='setzen'&&h.y===q;
-  o+=`<button type="button" data-q="${q}" aria-label="${RF.name(q)}${c?' '+wort(c,0):''}${K.m.includes(q)?' markiert':''}" class="${(f+r)%2?'':'k '}${X.geb.includes(q)?'r ':''}${neu?'neu ':''}${bez?'bez ':''}${K.m.includes(q)?'dot ':''}${K.q===q?K.c?'gut':'falsch':''}">${c?fig(c):''}${f?'':`<i class="z">${r+1}</i>`}${r?'':`<i class="s">${'abcdefgh'[f]}</i>`}</button>`}
+  o+=`<button type="button" data-q="${q}" aria-label="${RF.name(q)}${c?' '+wort(c,0):''}${K.m.includes(q)?' markiert':''}" class="${(f+r)%2?'':'k '}${X.geb.includes(q)?'r ':''}${neu?'neu ':''}${bez?'bez ':''}${K.m.includes(q)?'dot ':''}${K.q===q?K.c?'gut':'falsch':''}">${c?fig(c):''}</button>`}
  $('brett').innerHTML=o;
  document.querySelectorAll('[data-st]').forEach(e=>e.setAttribute('aria-current',+e.dataset.st===K.st));document.querySelectorAll('[data-art]').forEach(e=>e.setAttribute('aria-current',e.dataset.art===K.art));
  for(const c of'dk')$('l'+c).className=X[c]?'an':'';
@@ -186,7 +191,7 @@ function male(){const b=brettJetzt(),T=X.teile[K.f],n=X.teile.length,h=T&&T.h[K.
  $('such').hidden=!T;$('hilfe').hidden=!T;$('wahl').hidden=!!T;$('msg').innerHTML='<span></span>';$('msg').firstChild.textContent=K.t;$('msg').firstChild.className=K.c==null?'':K.c?'gut':'falsch';$('auf').className=K.stand==='ende'?'gut':'';
  if(T){$('nr').textContent=`Gesuchte Figur ${K.f+1} von ${n}`;$('name').textContent=gross(wort(T.p,0));$('fig').innerHTML=fig(T.p);$('fig').setAttribute('aria-label',gross(wort(T.p,0))+' aufs Brett setzen');$('fig').setAttribute('aria-pressed',heb);
   const alle=ziele(b,K.i).length,[art,,nm]=wort(T.p,0).split(' ');
-  $('auf').innerHTML=K.stand==='sammeln'?`${RF.frage(T.p,h,b)}<span>Klicke alle ${alle} Felder ${X.name} an. ${K.m.length} von ${alle} gefunden.</span>`
+  $('auf').innerHTML=K.stand==='sammeln'?`${RF.frage(T.p,h,b,X.name)}<span>Klicke alle ${alle} Felder an. ${K.m.length} von ${alle} gefunden.</span>`
    :K.stand==='streichen'?`${RF.streich(T.p,h,b)}<span>Klicke sie noch einmal an. Noch ${K.m.length-alle}.</span>`
    :`Nur noch ein Feld ist übrig. Setze ${art==='die'?'die':'den'} ${nm}!<span>${nm} auf ${RF.name(T.ziel)} ziehen.</span>`;
  }else{const st1=K.st===1;
@@ -198,8 +203,8 @@ function male(){const b=brettJetzt(),T=X.teile[K.f],n=X.teile.length,h=T&&T.h[K.
 // nach jedem richtigen Schritt weiterschalten
 function weiter(){const b=brettJetzt(),T=X.teile[K.f],z=ziele(b,K.i);
  if(K.stand==='setzen'||K.m.length!==z.length)return;
- if(z.length===1){K.stand='setzen';return}
- const v=K.stand==='sammeln'?'Alle Felder gefunden! Jetzt wird es genauer.':'Alles richtig gestrichen! Es geht noch genauer.';K.i++;K.stand='streichen';sag(v,true,K.q)}
+ const wo=RF.fachwort(T.p,T.h[K.i],b);if(z.length===1){K.stand='setzen';K.t+=wo;return}
+ const v=K.stand==='sammeln'?'Alle Felder gefunden!'+(wo||' Jetzt wird es genauer.'):'Alles richtig gestrichen!'+(wo||' Es geht noch genauer.');K.i++;K.stand='streichen';sag(v,true,K.q)}
 function grund(b,q){const T=X.teile[K.f],j=T.h.findIndex((h,i)=>i<=K.i&&!probe(b,q,h));return j<0?'':`${RF.name(q)} ist falsch. Schau noch einmal genau hin.`}
 function tipp(q){const b=brettJetzt();K.weg=1;if(!X.teile[K.f])return;if(heb){heb=false;setz(q);return}
  if(K.stand==='setzen'){setz(q);return}
