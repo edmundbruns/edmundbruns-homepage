@@ -107,13 +107,13 @@ function frage(p,h,b){const x=wort(p,0),y=b[h.y],g=y&&ws(y)===ws(p);switch(h.t){
  case'linie':return`Wo steht ${x} auf derselben Linie wie ${wort(y,0)}?`;
  case'nachbar':return`Wo steht ${x} direkt neben ${neben(wort(y,2))}?`;
  case'zug':return`Von wo kann ${x} in einem Zug nach ${name(h.y)} ziehen?`}}
-function streich(p,h,b){const x=wort(p,0),y=b[h.y],g=y&&ws(y)===ws(p),a=`Streicht für ${wort(p,1)} alle `;switch(h.t){
- case'an':return`Streicht alle Felder, auf denen ${x} ${wort(y,1)} nicht ${g?'deckt':'angreift'}.`;
- case'von':return`Streicht alle Felder, auf denen ${x} nicht ${wort(y,2)} ${g?'gedeckt':'angegriffen'} wird.`;
+function streich(p,h,b){const x=wort(p,0),y=b[h.y],g=y&&ws(y)===ws(p),a=`Streiche für ${wort(p,1)} alle `;switch(h.t){
+ case'an':return`Streiche alle Felder, auf denen ${x} ${wort(y,1)} nicht ${g?'deckt':'angreift'}.`;
+ case'von':return`Streiche alle Felder, auf denen ${x} nicht ${wort(y,2)} ${g?'gedeckt':'angegriffen'} wird.`;
  case'reihe':return a+`Felder, die nicht auf derselben Reihe liegen wie ${wort(y,0)}.`;
  case'linie':return a+`Felder, die nicht auf derselben Linie liegen wie ${wort(y,0)}.`;
  case'nachbar':return a+`Felder, die nicht direkt neben ${neben(wort(y,2))} liegen.`;
- case'zug':return`Streicht alle Felder, von denen ${x} nicht in einem Zug nach ${name(h.y)} kommt.`;
+ case'zug':return`Streiche alle Felder, von denen ${x} nicht in einem Zug nach ${name(h.y)} kommt.`;
  case'farbe':return a+(h.w?'dunklen':'hellen')+' Felder.';
  case'rand':return a+'Felder, die nicht am Rand liegen.';
  case'haelfte':return a+`Felder auf den Reihen ${h.w?'1 bis 4':'5 bis 8'}.`;
@@ -182,9 +182,9 @@ function male(){const b=brettJetzt(),T=X.teile[K.f],n=X.teile.length,h=T&&T.h[K.
  $('such').hidden=!T;$('hilfe').hidden=!T;$('wahl').hidden=!!T;$('msg').textContent=K.t;
  if(T){$('nr').textContent=`Gesuchte Figur ${K.f+1} von ${n}`;$('name').textContent=gross(wort(T.p,0));$('fig').innerHTML=fig(T.p);$('fig').setAttribute('aria-label',gross(wort(T.p,0))+' aufs Brett setzen');$('fig').setAttribute('aria-pressed',heb);
   const alle=ziele(b,K.i).length,[art,,nm]=wort(T.p,0).split(' ');
-  $('auf').innerHTML=K.stand==='sammeln'?`${RF.frage(T.p,h,b)}<span>Nennt alle ${alle} Felder ${X.name}. ${K.m.length} von ${alle} gefunden.</span>`
-   :K.stand==='streichen'?`${RF.streich(T.p,h,b)}<span>Feld noch einmal antippen. Noch ${K.m.length-alle}.</span>`
-   :`Nur noch ein Feld ist übrig. Setzt ${art==='die'?'die':'den'} ${nm}!<span>${nm} auf ${RF.name(T.ziel)} ziehen.</span>`;
+  $('auf').innerHTML=K.stand==='sammeln'?`${RF.frage(T.p,h,b)}<span>Klicke alle ${alle} Felder ${X.name} an. ${K.m.length} von ${alle} gefunden.</span>`
+   :K.stand==='streichen'?`${RF.streich(T.p,h,b)}<span>Klicke sie noch einmal an. Noch ${K.m.length-alle}.</span>`
+   :`Nur noch ein Feld ist übrig. Setze ${art==='die'?'die':'den'} ${nm}!<span>${nm} auf ${RF.name(T.ziel)} ziehen.</span>`;
  }else{const st1=K.st===1;
   if(K.stand==='frage'){$('auf').innerHTML=`Das Brett ist vollständig! ${st1?'Steht der schwarze König im Schach?':'Schwarz ist am Zug. Wie steht es um den schwarzen König?'}<span>Stimmt erst in der Klasse ab.</span>`;
    $('wahl').innerHTML=(st1?[['schach','Ja, Schach'],['nein','Nein']]:[['nein','Kein Schach'],['schach','Schach, aber nicht matt'],['matt','Schachmatt']]).map(([v,t])=>`<button data-w="${v}">${t}</button>`).join('')}
@@ -196,7 +196,7 @@ function weiter(){const b=brettJetzt(),T=X.teile[K.f],z=ziele(b,K.i);
  if(K.stand==='setzen'||K.m.length!==z.length)return;
  if(z.length===1){K.stand='setzen';return}
  const v=K.stand==='sammeln'?'Alle Felder gefunden! Jetzt wird es genauer.':'Alles richtig gestrichen! Es geht noch genauer.';K.i++;K.stand='streichen';sag(v)}
-function grund(b,q){const T=X.teile[K.f],j=T.h.findIndex((h,i)=>i<=K.i&&!probe(b,q,h));return j<0?'':`${RF.name(q)} passt nicht. Schaut noch einmal genau hin.`}
+function grund(b,q){const T=X.teile[K.f],j=T.h.findIndex((h,i)=>i<=K.i&&!probe(b,q,h));return j<0?'':`${RF.name(q)} passt nicht. Schau noch einmal genau hin.`}
 function tipp(q){const b=brettJetzt();K.weg=1;if(!X.teile[K.f])return;if(heb){heb=false;setz(q);return}
  if(K.stand==='setzen'){setz(q);return}
  if(!X.geb.includes(q)||b[q]){sag(b[q]?'Dieses Feld ist schon besetzt.':`Falsches Gebiet: Gesucht wird nur ${X.name}.`);male();return}
@@ -218,7 +218,7 @@ $('fig').addEventListener('pointermove',e=>{if(!zug)return;if(!zug.g){if(Math.hy
 let gezogen=false;const los2=e=>{const z=zug;zug=null;if(!z?.g)return;z.g.remove();gezogen=true;setTimeout(()=>gezogen=false,50);heb=false;const f=e.type==='pointerup'&&feld(e);setTimeout(()=>f?setz(+f.dataset.q):male(),30)};
 for(const t of['touchmove','touchend'])$('fig').addEventListener(t,e=>{if((zug?.g||gezogen)&&e.cancelable)e.preventDefault()},{passive:false}); // sonst geht danach der erste Tipp verloren
 $('fig').addEventListener('pointerup',los2);$('fig').addEventListener('pointercancel',los2);
-$('fig').addEventListener('click',()=>{if(gezogen)return;heb=!heb;sag(heb?'Jetzt das Feld antippen, auf das die Figur soll.':'');male()});
+$('fig').addEventListener('click',()=>{if(gezogen)return;heb=!heb;sag(heb?'Klicke jetzt das Feld an, auf das die Figur soll.':'');male()});
 $('hilfe').onclick=()=>{const b=brettJetzt(),z=ziele(b,K.i);heb=false;
  if(K.stand==='setzen'){setz(X.teile[K.f].ziel);return}
  if(K.stand==='sammeln'){const q=z.find(x=>!K.m.includes(x));K.m.push(q);sag(`Zum Beispiel ${RF.name(q)}. Warum passt das?`)}
