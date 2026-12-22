@@ -23,9 +23,9 @@ main{max-width:1500px;margin:auto;padding:14px max(16px,2.5vw) 28px}
 header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}header h1{margin-right:auto}
 #spiel{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,520px);gap:28px;align-items:start}
 #brett{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;user-select:none;-webkit-user-select:none}
-#feld{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px;width:100%;max-width:calc(100vh - 86px);max-width:calc(100dvh - 86px);justify-self:end}
-.fl{display:grid;grid-template-columns:1fr 1fr;gap:4px}.se{display:grid;grid-template-rows:1fr 1fr;gap:4px}
-.fl b,.se b{display:grid;place-items:center;font-size:16px;line-height:1;min-height:34px;border-radius:6px;opacity:.75;font-weight:600}.se b{writing-mode:vertical-rl;transform:rotate(180deg)}
+#feld{display:grid;gap:4px;width:100%;max-width:calc(100vh - 118px);max-width:calc(100dvh - 118px);justify-self:end}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.fl b{display:grid;place-items:center;font-size:16px;line-height:1;min-height:34px;border-radius:6px;opacity:.75;font-weight:600}
 #feld .an{background:#0f3a44;color:#fff;opacity:1}
 #huelle{position:relative}#rahmen{position:absolute;outline:5px solid #0f3a44;pointer-events:none;display:grid;place-items:center}
 #hier{background:#0f3a44;color:#fff;font-size:clamp(17px,2vw,26px);font-weight:700;line-height:1.15;text-align:center;padding:12px 16px;border-radius:12px;max-width:92%}
@@ -37,44 +37,39 @@ header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px
 #brett .bez{box-shadow:inset 0 0 0 6px var(--a)}#brett .neu{box-shadow:inset 0 0 0 4px var(--ink)}#brett .ueber{box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 8px var(--a)}
 #brett button:focus-visible{outline:4px solid #2b7fff;outline-offset:-4px;z-index:1}
 aside{display:grid;gap:12px}
-#weg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-#weg li{background:var(--card);padding:8px 6px;text-align:center;font-weight:600;font-size:15px;line-height:1.15;display:grid;place-items:center;min-height:52px}
-#weg li:first-child{border-radius:10px 0 0 10px}#weg li:last-child{border-radius:0 10px 10px 0}#weg .an{background:var(--ink);color:#fff}
 #such{display:flex;gap:14px;align-items:center}#fig{flex:none;width:96px;height:96px;padding:4px;background:#5b979f;border:0;touch-action:none;cursor:grab}#fig svg{display:block;width:100%;height:100%;pointer-events:none}#fig[aria-pressed=true]{background:#fff;box-shadow:0 0 0 5px var(--a)}
 #auf{background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;font-size:21px;font-weight:600;line-height:1.25}#auf b{display:block;font-weight:600;color:#f9cf3f;margin-bottom:4px}#auf i{font-style:normal}#auf span{display:block;font-size:17px;font-weight:400;margin-top:4px}
 #msg{min-height:26px;font-weight:600}.kn{display:flex;flex-wrap:wrap;gap:8px}
 #geist{position:fixed;width:90px;height:90px;pointer-events:none;z-index:9;transform:translate(-50%,-50%)}
 details{font-size:16px}summary{cursor:pointer;min-height:44px;padding-top:10px;font-weight:600}details ul,details ol{margin:0 0 8px;padding-left:22px}small{font-size:13px}
-@media(max-width:820px){#spiel{grid-template-columns:minmax(0,1fr);gap:16px}#feld{max-width:none}#weg li{font-size:14px}}
+@media(max-width:820px){#spiel{grid-template-columns:minmax(0,1fr);gap:16px}#feld{max-width:none}}
 #opt{display:flex;flex-wrap:wrap;gap:8px}#mehr{display:none}
 /* Handy hochkant: Hinweis und Aufgabe, dann Brett, dann Figur in Daumennaehe */
 @media(max-width:600px){
 main{padding:8px 10px 20px}header{gap:6px;margin-bottom:6px}h1{font-size:22px}#mehr{display:block}.lg{display:none}header>button{padding:4px 14px}
 #opt{display:none;order:9;width:100%}#opt.auf{display:flex}#opt .gr{width:100%}#opt .gr button{flex:1;padding:6px 4px}
 #spiel{gap:6px}aside{display:contents}
-#weg{order:1}#weg li{min-height:26px;padding:3px 2px;font-size:13px}#weg li:first-child{border-radius:7px 0 0 7px}#weg li:last-child{border-radius:0 7px 7px 0}
 #auf{order:3;font-size:16px;padding:7px 10px;border-radius:10px;line-height:1.2}#auf span{font-size:14px;margin-top:1px}
-#wahl{order:4}#wahl:not([hidden])+*{display:none}#feld{order:5;justify-self:center;max-width:max(300px,calc(100vh - 290px));max-width:max(300px,calc(100dvh - 290px));grid-template-columns:18px minmax(0,1fr);gap:4px}#such{order:2;gap:10px}#such[hidden]{display:none}#msg{order:6;font-size:15px;line-height:1.2;min-height:44px;padding-right:90px;display:flex;align-items:center}
+#wahl{order:4}#wahl:not([hidden])+*{display:none}#feld{order:5;justify-self:center;max-width:max(300px,calc(100vh - 254px));max-width:max(300px,calc(100dvh - 254px));gap:4px}#such{order:2;gap:10px}#such[hidden]{display:none}#msg{order:6;font-size:15px;line-height:1.2;min-height:44px;padding-right:90px;display:flex;align-items:center}
 .kn:has(#hilfe){order:8;justify-self:end;margin-top:-50px}details{order:9}
-.fl b,.se b{font-size:13px;min-height:20px;border-radius:4px}#brett i{font-size:11px}.z{left:2px!important;top:2px!important}.s{right:2px!important;bottom:1px!important}
+.fl b{font-size:13px;min-height:20px;border-radius:4px}#brett i{font-size:11px}.z{left:2px!important;top:2px!important}.s{right:2px!important;bottom:1px!important}
 #fig{width:58px;height:58px}h2{font-size:18px}#nr,#regel{font-size:13px;line-height:1.2}#rahmen{outline-width:3px}#hier{padding:8px 10px}
 #brett .bez{box-shadow:inset 0 0 0 4px var(--a)}#brett .neu{box-shadow:inset 0 0 0 3px var(--ink)}#geist{width:64px;height:64px}
-#wahl button{flex:1 1 auto;padding:4px 8px;font-size:15px;line-height:1.1}#weg li:not(:last-child){text-transform:capitalize}}
+#wahl button{flex:1 1 auto;padding:4px 8px;font-size:15px;line-height:1.1}}
 /* Handy quer: Brett bleibt stehen, rechts wird gescrollt */
 @media(max-height:500px) and (min-width:601px){main{padding:8px 16px}h1{font-size:22px}header{margin-bottom:6px}header button{padding:2px 12px}#mehr{display:block}#opt{display:none;order:9;width:100%}#opt.auf{display:flex}
-#spiel{grid-template-columns:auto minmax(0,1fr);gap:16px}#feld{width:calc(100vh - 34px);width:calc(100dvh - 34px);max-width:none;grid-template-columns:20px minmax(0,1fr);position:sticky;top:4px}
-.fl b,.se b{font-size:13px;min-height:20px}#brett i{font-size:11px}#auf{font-size:17px}#fig{width:64px;height:64px}#weg li{min-height:28px;font-size:13px;padding:3px}aside{gap:8px}h2{font-size:20px}}
+#spiel{grid-template-columns:auto minmax(0,1fr);gap:16px}#feld{width:calc(100vh - 56px);width:calc(100dvh - 56px);max-width:none;position:sticky;top:4px}
+.fl b{font-size:13px;min-height:20px}#brett i{font-size:11px}#auf{font-size:17px}#fig{width:64px;height:64px}aside{gap:8px}h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <header><h1>Das halbe Brett</h1><button id="mehr" aria-expanded="false" aria-controls="opt">Auswahl</button><div id="opt"><div class="gr" role="group" aria-label="Suchgebiet"><button data-art="v">Viertel</button><button data-art="f">Flügel</button><button data-art="g">Ganzes Brett</button></div><div class="gr" role="group" aria-label="Fehlende Figuren"><button data-st="1">2 Figuren</button><button data-st="2">3 Figuren</button><button data-st="3">4 Figuren</button></div></div><button id="neu" class="go">Neu<span class="lg">es Rätsel</span></button></header>
-<div id="spiel"><div id="feld"><span></span><div class="fl"><b id="ld">Damenflügel</b><b id="lk">Königsflügel</b></div><div class="se"><b id="ls">Seite von Schwarz</b><b id="lw">Seite von Weiß</b></div><div id="huelle"><div id="brett"></div><div id="rahmen"><p id="hier"></p></div></div></div><aside>
-<ol id="weg"><li><span><span class="lg">Felder </span>sammeln</span></li><li><span><span class="lg">Felder </span>streichen</span></li><li><span><span class="lg">Figur </span>setzen</span></li><li><span>Schluss<wbr>frage</span></li></ol>
+<div id="spiel"><div id="feld"><div class="fl"><b id="ld">Damenflügel</b><b id="lk">Königsflügel</b></div><div id="huelle"><div id="brett"></div><div id="rahmen"><p id="hier"></p></div></div></div><aside>
 <div id="such"><button id="fig" aria-pressed="false"></button><div><p id="nr"></p><h2 id="name"></h2><p id="regel"></p></div></div>
 <p id="auf"></p>
 <p id="msg" role="status"></p>
 <div class="kn" id="wahl"></div>
 <div class="kn"><button id="hilfe">Hilfe</button></div>
-<details><summary>Anleitung und Wörter</summary><p><b>Ziel:</b> Im dunkel umrandeten Suchgebiet fehlen Figuren. Findet sie gemeinsam und baut das Brett fertig.</p><ol><li>Aufgabe vorlesen. Die Klasse nennt alle Felder im Suchgebiet, auf denen die Figur stehen könnte. Die Lehrkraft tippt sie an.</li><li>Neue Angabe vorlesen. Felder, die nicht passen, wieder antippen und so streichen.</li><li>Ist nur ein Feld übrig, die Figur dorthin ziehen.</li><li>Sind alle Figuren da, folgt die Schlussfrage.</li></ol><p>Wer die Lösung schon sieht, darf die Figur jederzeit direkt aufs Brett ziehen lassen.</p><ul><li><b>Damenflügel:</b> Linie a bis d, dort steht am Anfang die Dame. <b>Königsflügel:</b> Linie e bis h.</li><li><b>Seite von Weiß:</b> Reihe 1 bis 4. <b>Seite von Schwarz:</b> Reihe 5 bis 8.</li><li><b>Reihe:</b> waagerecht, 1 bis 8. <b>Linie:</b> senkrecht, a bis h.</li><li><b>Angreifen:</b> könnte schlagen, nichts steht dazwischen.</li><li><b>Decken:</b> beschützt eine Figur der eigenen Farbe.</li><li>Weiße Bauern ziehen nach oben, schwarze nach unten.</li></ul><small>Figuren: Colin M. L. Burnett, BSD-Lizenz.</small></details>
+<details><summary>Anleitung und Wörter</summary><p><b>Ziel:</b> Im dunkel umrandeten Suchgebiet fehlen Figuren. Findet sie gemeinsam und baut das Brett fertig.</p><ol><li>Aufgabe vorlesen. Die Klasse nennt alle Felder im Suchgebiet, auf denen die Figur stehen könnte. Die Lehrkraft tippt sie an.</li><li>Neue Angabe vorlesen. Felder, die nicht passen, wieder antippen und so streichen.</li><li>Ist nur ein Feld übrig, die Figur dorthin ziehen.</li><li>Sind alle Figuren da, folgt die Schlussfrage.</li></ol><p>Wer die Lösung schon sieht, darf die Figur jederzeit direkt aufs Brett ziehen lassen.</p><ul><li><b>Damenflügel:</b> Linie a bis d, dort steht am Anfang die Dame. <b>Königsflügel:</b> Linie e bis h.</li><li><b>Reihe:</b> waagerecht, 1 bis 8. <b>Linie:</b> senkrecht, a bis h.</li><li><b>Angreifen:</b> könnte schlagen, nichts steht dazwischen.</li><li><b>Decken:</b> beschützt eine Figur der eigenen Farbe.</li><li>Weiße Bauern ziehen nach oben, schwarze nach unten.</li></ul><small>Figuren: Colin M. L. Burnett, BSD-Lizenz.</small></details>
 </aside></div></main>
 <footer style="padding:16px max(16px,2.5vw) 24px;font-size:15px">© Dr. Edmund Bruns · <a href="../verschiedenes/index.html" style="color:inherit">Mehr Schachrätsel</a> · <a href="../../impressum/index.html" style="color:inherit">Impressum</a> · <a href="../../datenschutz/index.html" style="color:inherit">Datenschutz</a></footer>
 <script>
@@ -111,13 +106,13 @@ function text(p,h,b){const E=N[p.toUpperCase()][1]==='f'?'Sie':'Er',y=b[h.y],auf
  case'nachbar':return`${E} steht direkt neben ${wort(y,2).replace('von der','der').replace('vom','dem')}${auf}, gerade oder schräg.`;
  case'farbe':return`${E} steht auf einem ${h.w?'hellen':'dunklen'} Feld.`;case'rand':return`${E} steht am Rand.`;
  case'zug':return`${E} kann in einem Zug nach ${name(h.y)} ziehen.`;
- case'haelfte':return`${E} steht auf der Seite von ${h.w?'Schwarz (Reihe 5 bis 8)':'Weiß (Reihe 1 bis 4)'}.`;
+ case'haelfte':return`${E} steht in der ${h.w?'oberen Hälfte (Reihe 5 bis 8)':'unteren Hälfte (Reihe 1 bis 4)'}.`;
  case'fluegel':return`${E} steht auf dem ${h.w?'Königsflügel (Linie e bis h)':'Damenflügel (Linie a bis d)'}.`}}
 // Suchgebiet: v = Viertel, f = Flügel, g = ganzes Brett. d/k = Damen-/Königsflügel, w/s = Seite von Weiß/Schwarz
 function gebiet(art,nr){const k=nr%2===0,s=nr%4>1,alle=[...Array(64).keys()],fl=k?'Königsflügel':'Damenflügel';
  if(art==='g')return{art,d:true,k:true,w:true,s:true,geb:alle,name:'auf dem ganzen Brett'};
  if(art==='f')return{art,d:!k,k,w:true,s:true,geb:alle.filter(q=>fi(q)>3===k),name:'auf dem '+fl};
- return{art,d:!k,k,w:!s,s,geb:alle.filter(q=>fi(q)>3===k&&re(q)>3===s),name:`auf dem ${fl}, Seite von ${s?'Schwarz':'Weiß'}`}}
+ return{art,d:!k,k,w:!s,s,geb:alle.filter(q=>fi(q)>3===k&&re(q)>3===s),name:'im markierten Viertel'}}
 function erzeuge(st,nr,art){let s=(nr*2654435761+st*97+art.charCodeAt(0)*7919)>>>0;const Z=gebiet(art,nr);
  const r=()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
  const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -173,10 +168,10 @@ function male(){const b=brettJetzt(),T=X.teile[K.f],n=X.teile.length,h=T&&T.h[K.
   o+=`<button type="button" data-q="${q}" aria-label="${RF.name(q)}${c?' '+wort(c,0):''}${K.m.includes(q)?' markiert':''}" class="${(f+r)%2?'':'k '}${X.geb.includes(q)?'r ':''}${neu?'neu ':''}${bez?'bez ':''}${K.m.includes(q)?'dot':''}">${c?fig(c):''}${f?'':`<i class="z">${r+1}</i>`}${r?'':`<i class="s">${'abcdefgh'[f]}</i>`}</button>`}
  $('brett').innerHTML=o;
  document.querySelectorAll('[data-st]').forEach(e=>e.setAttribute('aria-current',+e.dataset.st===K.st));document.querySelectorAll('[data-art]').forEach(e=>e.setAttribute('aria-current',e.dataset.art===K.art));
- for(const c of'dkws')$('l'+c).className=X[c]?'an':'';
+ for(const c of'dk')$('l'+c).className=X[c]?'an':'';
  $('rahmen').style.cssText=`left:${X.d?0:50}%;right:${X.k?0:50}%;top:${X.s?0:50}%;bottom:${X.w?0:50}%`;
  $('hier').textContent=`Nur hier fehlen ${n}\u00a0Figuren`;$('hier').hidden=X.art==='g'||K.f>0||K.i>0||K.m.length>0||K.stand!=='sammeln'||!!K.weg;
- const ph=['sammeln','streichen','setzen','frage'].indexOf(K.stand);[...$('weg').children].forEach((e,i)=>e.className=i===(ph<0?3:ph)?'an':'');
+ 
  $('such').hidden=!T;$('hilfe').hidden=!T;$('wahl').hidden=!!T;$('msg').textContent=K.t;
  if(T){$('nr').textContent=`Gesuchte Figur ${K.f+1} von ${n}`;$('name').textContent=gross(wort(T.p,0));$('regel').textContent=regel[T.p.toUpperCase()];$('fig').innerHTML=fig(T.p);$('fig').setAttribute('aria-label',gross(wort(T.p,0))+' aufs Brett setzen');$('fig').setAttribute('aria-pressed',heb);
   const alle=ziele(b,K.i).length,[art,,nm]=wort(T.p,0).split(' '),satz=`<b>${aussage(T.p,h,b)}</b>`;
