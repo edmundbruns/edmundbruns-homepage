@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Das halbe Brett · Schachrätsel für die ganze Klasse</title>
-<meta name="description" content="Logikspiel für die ganze Klasse am Smartboard: Im Suchgebiet fehlen Schachfiguren. Hinweise führen Schritt für Schritt zum richtigen Feld, am Ende wartet eine Schachfrage. Auch am Handy.">
+<meta name="description" content="Logikspiel für die ganze Klasse am Smartboard: Im Suchgebiet fehlen Schachfiguren. Kurze Angaben führen Schritt für Schritt zum richtigen Feld, am Ende wartet eine Schachfrage. Auch am Handy.">
 <link rel="canonical" href="https://www.edmundbruns.com/schach/halbes-brett/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dr. Edmund Bruns">
 <meta property="og:title" content="Das halbe Brett · Schachrätsel für die ganze Klasse">
-<meta property="og:description" content="Logikspiel für die ganze Klasse am Smartboard: Im Suchgebiet fehlen Schachfiguren. Hinweise führen Schritt für Schritt zum richtigen Feld, am Ende wartet eine Schachfrage. Auch am Handy.">
+<meta property="og:description" content="Logikspiel für die ganze Klasse am Smartboard: Im Suchgebiet fehlen Schachfiguren. Kurze Angaben führen Schritt für Schritt zum richtigen Feld, am Ende wartet eine Schachfrage. Auch am Handy.">
 <meta property="og:image" content="https://www.edmundbruns.com/assets/og/og-schach.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -41,9 +41,7 @@ aside{display:grid;gap:12px}
 #weg li{background:var(--card);padding:8px 6px;text-align:center;font-weight:600;font-size:15px;line-height:1.15;display:grid;place-items:center;min-height:52px}
 #weg li:first-child{border-radius:10px 0 0 10px}#weg li:last-child{border-radius:0 10px 10px 0}#weg .an{background:var(--ink);color:#fff}
 #such{display:flex;gap:14px;align-items:center}#fig{flex:none;width:96px;height:96px;padding:4px;background:#5b979f;border:0;touch-action:none;cursor:grab}#fig svg{display:block;width:100%;height:100%;pointer-events:none}#fig[aria-pressed=true]{background:#fff;box-shadow:0 0 0 5px var(--a)}
-#hin{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:21px;line-height:1.25}
-#hin li{background:var(--card);border-radius:10px;padding:10px 14px}#hin .alt{padding:4px 14px;font-size:17px;background:none}#hin b{display:block;font-size:15px}
-#auf{background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;font-size:21px;font-weight:600;line-height:1.25}#auf i{font-style:normal}#auf span{display:block;font-size:17px;font-weight:400;margin-top:4px}
+#auf{background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;font-size:21px;font-weight:600;line-height:1.25}#auf b{display:block;font-weight:600;color:#f9cf3f;margin-bottom:4px}#auf i{font-style:normal}#auf span{display:block;font-size:17px;font-weight:400;margin-top:4px}
 #msg{min-height:26px;font-weight:600}.kn{display:flex;flex-wrap:wrap;gap:8px}
 #geist{position:fixed;width:90px;height:90px;pointer-events:none;z-index:9;transform:translate(-50%,-50%)}
 details{font-size:16px}summary{cursor:pointer;min-height:44px;padding-top:10px;font-weight:600}details ul,details ol{margin:0 0 8px;padding-left:22px}small{font-size:13px}
@@ -55,30 +53,28 @@ main{padding:8px 10px 20px}header{gap:6px;margin-bottom:6px}h1{font-size:22px}#m
 #opt{display:none;order:9;width:100%}#opt.auf{display:flex}#opt .gr{width:100%}#opt .gr button{flex:1;padding:6px 4px}
 #spiel{gap:6px}aside{display:contents}
 #weg{order:1}#weg li{min-height:26px;padding:3px 2px;font-size:13px}#weg li:first-child{border-radius:7px 0 0 7px}#weg li:last-child{border-radius:0 7px 7px 0}
-#hin{order:2;font-size:17px;gap:2px}#hin li{padding:6px 10px}#hin .alt{padding:0 10px;font-size:14px}#hin b{font-size:13px;display:inline;margin-right:6px}
 #auf{order:3;font-size:16px;padding:7px 10px;border-radius:10px;line-height:1.2}#auf span{font-size:14px;margin-top:1px}
-#wahl{order:4}#wahl:not([hidden])+*{display:none}#feld{order:5;justify-self:center;max-width:max(300px,calc(100vh - 306px));max-width:max(300px,calc(100dvh - 306px));grid-template-columns:18px minmax(0,1fr);gap:4px}#such{order:7;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding-right:86px;min-height:64px}#msg{order:6;font-size:15px;line-height:1.2;min-height:18px}
-.kn:has(#hilfe){order:8;justify-self:end;margin-top:-62px;height:56px;align-items:center}details{order:9}
+#wahl{order:4}#wahl:not([hidden])+*{display:none}#feld{order:5;justify-self:center;max-width:max(300px,calc(100vh - 290px));max-width:max(300px,calc(100dvh - 290px));grid-template-columns:18px minmax(0,1fr);gap:4px}#such{order:2;gap:10px}#such[hidden]{display:none}#msg{order:6;font-size:15px;line-height:1.2;min-height:44px;padding-right:90px;display:flex;align-items:center}
+.kn:has(#hilfe){order:8;justify-self:end;margin-top:-50px}details{order:9}
 .fl b,.se b{font-size:13px;min-height:20px;border-radius:4px}#brett i{font-size:11px}.z{left:2px!important;top:2px!important}.s{right:2px!important;bottom:1px!important}
-#fig{width:64px;height:64px}h2{font-size:18px}#nr,#regel{font-size:13px;line-height:1.2}#rahmen{outline-width:3px}#hier{padding:8px 10px}
+#fig{width:58px;height:58px}h2{font-size:18px}#nr,#regel{font-size:13px;line-height:1.2}#rahmen{outline-width:3px}#hier{padding:8px 10px}
 #brett .bez{box-shadow:inset 0 0 0 4px var(--a)}#brett .neu{box-shadow:inset 0 0 0 3px var(--ink)}#geist{width:64px;height:64px}
 #wahl button{flex:1 1 auto;padding:4px 8px;font-size:15px;line-height:1.1}#weg li:not(:last-child){text-transform:capitalize}}
 /* Handy quer: Brett bleibt stehen, rechts wird gescrollt */
 @media(max-height:500px) and (min-width:601px){main{padding:8px 16px}h1{font-size:22px}header{margin-bottom:6px}header button{padding:2px 12px}#mehr{display:block}#opt{display:none;order:9;width:100%}#opt.auf{display:flex}
 #spiel{grid-template-columns:auto minmax(0,1fr);gap:16px}#feld{width:calc(100vh - 34px);width:calc(100dvh - 34px);max-width:none;grid-template-columns:20px minmax(0,1fr);position:sticky;top:4px}
-.fl b,.se b{font-size:13px;min-height:20px}#brett i{font-size:11px}#hin,#auf{font-size:17px}#fig{width:64px;height:64px}#weg li{min-height:28px;font-size:13px;padding:3px}aside{gap:8px}h2{font-size:20px}}
+.fl b,.se b{font-size:13px;min-height:20px}#brett i{font-size:11px}#auf{font-size:17px}#fig{width:64px;height:64px}#weg li{min-height:28px;font-size:13px;padding:3px}aside{gap:8px}h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <header><h1>Das halbe Brett</h1><button id="mehr" aria-expanded="false" aria-controls="opt">Auswahl</button><div id="opt"><div class="gr" role="group" aria-label="Suchgebiet"><button data-art="v">Viertel</button><button data-art="f">Flügel</button><button data-art="g">Ganzes Brett</button></div><div class="gr" role="group" aria-label="Fehlende Figuren"><button data-st="1">2 Figuren</button><button data-st="2">3 Figuren</button><button data-st="3">4 Figuren</button></div></div><button id="neu" class="go">Neu<span class="lg">es Rätsel</span></button></header>
 <div id="spiel"><div id="feld"><span></span><div class="fl"><b id="ld">Damenflügel</b><b id="lk">Königsflügel</b></div><div class="se"><b id="ls">Seite von Schwarz</b><b id="lw">Seite von Weiß</b></div><div id="huelle"><div id="brett"></div><div id="rahmen"><p id="hier"></p></div></div></div><aside>
 <ol id="weg"><li><span><span class="lg">Felder </span>sammeln</span></li><li><span><span class="lg">Felder </span>streichen</span></li><li><span><span class="lg">Figur </span>setzen</span></li><li><span>Schluss<wbr>frage</span></li></ol>
 <div id="such"><button id="fig" aria-pressed="false"></button><div><p id="nr"></p><h2 id="name"></h2><p id="regel"></p></div></div>
-<ul id="hin"></ul>
 <p id="auf"></p>
 <p id="msg" role="status"></p>
 <div class="kn" id="wahl"></div>
 <div class="kn"><button id="hilfe">Hilfe</button></div>
-<details><summary>Anleitung und Wörter</summary><p><b>Ziel:</b> Im dunkel umrandeten Suchgebiet fehlen Figuren. Findet sie gemeinsam und baut das Brett fertig.</p><ol><li>Hinweis vorlesen. Die Klasse nennt alle Felder im Suchgebiet, auf denen die Figur stehen könnte. Die Lehrkraft tippt sie an.</li><li>Nächsten Hinweis vorlesen. Felder, die nicht passen, wieder antippen und so streichen.</li><li>Ist nur ein Feld übrig, die Figur dorthin ziehen.</li><li>Sind alle Figuren da, folgt die Schlussfrage.</li></ol><p>Wer die Lösung schon sieht, darf die Figur jederzeit direkt aufs Brett ziehen lassen.</p><ul><li><b>Damenflügel:</b> Linie a bis d, dort steht am Anfang die Dame. <b>Königsflügel:</b> Linie e bis h.</li><li><b>Seite von Weiß:</b> Reihe 1 bis 4. <b>Seite von Schwarz:</b> Reihe 5 bis 8.</li><li><b>Reihe:</b> waagerecht, 1 bis 8. <b>Linie:</b> senkrecht, a bis h.</li><li><b>Angreifen:</b> könnte schlagen, nichts steht dazwischen.</li><li><b>Decken:</b> beschützt eine Figur der eigenen Farbe.</li><li>Weiße Bauern ziehen nach oben, schwarze nach unten.</li></ul><small>Figuren: Colin M. L. Burnett, BSD-Lizenz.</small></details>
+<details><summary>Anleitung und Wörter</summary><p><b>Ziel:</b> Im dunkel umrandeten Suchgebiet fehlen Figuren. Findet sie gemeinsam und baut das Brett fertig.</p><ol><li>Aufgabe vorlesen. Die Klasse nennt alle Felder im Suchgebiet, auf denen die Figur stehen könnte. Die Lehrkraft tippt sie an.</li><li>Neue Angabe vorlesen. Felder, die nicht passen, wieder antippen und so streichen.</li><li>Ist nur ein Feld übrig, die Figur dorthin ziehen.</li><li>Sind alle Figuren da, folgt die Schlussfrage.</li></ol><p>Wer die Lösung schon sieht, darf die Figur jederzeit direkt aufs Brett ziehen lassen.</p><ul><li><b>Damenflügel:</b> Linie a bis d, dort steht am Anfang die Dame. <b>Königsflügel:</b> Linie e bis h.</li><li><b>Seite von Weiß:</b> Reihe 1 bis 4. <b>Seite von Schwarz:</b> Reihe 5 bis 8.</li><li><b>Reihe:</b> waagerecht, 1 bis 8. <b>Linie:</b> senkrecht, a bis h.</li><li><b>Angreifen:</b> könnte schlagen, nichts steht dazwischen.</li><li><b>Decken:</b> beschützt eine Figur der eigenen Farbe.</li><li>Weiße Bauern ziehen nach oben, schwarze nach unten.</li></ul><small>Figuren: Colin M. L. Burnett, BSD-Lizenz.</small></details>
 </aside></div></main>
 <footer style="padding:16px max(16px,2.5vw) 24px;font-size:15px">© Dr. Edmund Bruns · <a href="../verschiedenes/index.html" style="color:inherit">Mehr Schachrätsel</a> · <a href="../../impressum/index.html" style="color:inherit">Impressum</a> · <a href="../../datenschutz/index.html" style="color:inherit">Datenschutz</a></footer>
 <script>
@@ -164,6 +160,8 @@ const regel={Q:'Zieht gerade und schräg, beliebig weit.',R:'Zieht gerade, belie
 const gross=t=>t[0].toUpperCase()+t.slice(1),wort=(p,f)=>RF.wort(p,f);
 // K: f = Figur, i = Hinweis, m = markierte Felder, stand = Phase (sammeln, streichen, setzen, frage, ende)
 let K=null,X=null,heb=false;
+// vollständiger Satz mit Figurenname statt Er/Sie
+const aussage=(p,h,b)=>gross(wort(p,0))+RF.text(p,h,b).replace(/^(Er|Sie)/,'');
 const brettJetzt=()=>{const b=[...X.b];X.teile.slice(0,K.f).forEach(t=>b[t.ziel]=t.p);return b};
 const passt=(b,q,bis)=>X.geb.includes(q)&&!b[q]&&X.teile[K.f].h.slice(0,bis+1).every(h=>probe(b,q,h));
 function probe(b,q,h){const alt=b[q];b[q]=X.teile[K.f].p;const g=RF.gilt(b,q,h);b[q]=alt;return g}
@@ -181,12 +179,11 @@ function male(){const b=brettJetzt(),T=X.teile[K.f],n=X.teile.length,h=T&&T.h[K.
  const ph=['sammeln','streichen','setzen','frage'].indexOf(K.stand);[...$('weg').children].forEach((e,i)=>e.className=i===(ph<0?3:ph)?'an':'');
  $('such').hidden=!T;$('hilfe').hidden=!T;$('wahl').hidden=!!T;$('msg').textContent=K.t;
  if(T){$('nr').textContent=`Gesuchte Figur ${K.f+1} von ${n}`;$('name').textContent=gross(wort(T.p,0));$('regel').textContent=regel[T.p.toUpperCase()];$('fig').innerHTML=fig(T.p);$('fig').setAttribute('aria-label',gross(wort(T.p,0))+' aufs Brett setzen');$('fig').setAttribute('aria-pressed',heb);
-  $('hin').innerHTML=T.h.slice(0,K.i+1).map((x,j)=>`<li class="${j<K.i?'alt':''}">${j<K.i?'':`<b>Hinweis ${j+1} von ${T.h.length}</b>`}${RF.text(T.p,x,b)}</li>`).join('');
-  const alle=ziele(b,K.i).length,sie=wort(T.p,0).startsWith('die')?'sie':'er';
-  $('auf').innerHTML=K.stand==='sammeln'?`Wo könnte ${sie} stehen? Nennt alle ${alle} Felder<i class="lg"> ${X.name}</i>.<span>${K.m.length} von ${alle} gefunden. Felder auf dem Brett antippen.</span>`
-   :K.stand==='streichen'?`Welche Felder passen jetzt nicht mehr?<span>Antippen und so streichen. Noch ${K.m.length-alle}.</span>`
-   :`Nur noch ein Feld ist übrig. Setzt die Figur!<span>Figur auf ${RF.name(T.ziel)} ziehen.</span>`;
- }else{$('hin').innerHTML='';const st1=K.st===1;
+  const alle=ziele(b,K.i).length,[art,,nm]=wort(T.p,0).split(' '),satz=`<b>${aussage(T.p,h,b)}</b>`;
+  $('auf').innerHTML=K.stand==='sammeln'?`${satz}Wo könnte ${art} ${nm} stehen? Nennt alle ${alle} Felder<i class="lg"> ${X.name}</i>.<span>${K.m.length} von ${alle} gefunden. Felder auf dem Brett antippen.</span>`
+   :K.stand==='streichen'?`${satz}Welche Felder passen nicht mehr für ${art==='die'?'die':'den'} ${nm}?<span>Antippen und so streichen. Noch ${K.m.length-alle}.</span>`
+   :`Nur noch ein Feld ist übrig. Setzt ${art==='die'?'die':'den'} ${nm}!<span>${nm} auf ${RF.name(T.ziel)} ziehen.</span>`;
+ }else{const st1=K.st===1;
   if(K.stand==='frage'){$('auf').innerHTML=`Das Brett ist vollständig! ${st1?'Steht der schwarze König im Schach?':'Schwarz ist am Zug. Wie steht es um den schwarzen König?'}<span>Stimmt erst in der Klasse ab.</span>`;
    $('wahl').innerHTML=(st1?[['schach','Ja, Schach'],['nein','Nein']]:[['nein','Kein Schach'],['schach','Schach, aber nicht matt'],['matt','Schachmatt']]).map(([v,t])=>`<button data-w="${v}">${t}</button>`).join('')}
   else{const g=RF.geber(b,b.indexOf('k'),true)[0],e=RF.rettung(b);let t='Keine weiße Figur greift den schwarzen König an.';
@@ -196,19 +193,19 @@ function male(){const b=brettJetzt(),T=X.teile[K.f],n=X.teile.length,h=T&&T.h[K.
 function weiter(){const b=brettJetzt(),T=X.teile[K.f],z=ziele(b,K.i);
  if(K.stand==='setzen'||K.m.length!==z.length)return;
  if(z.length===1){K.stand='setzen';return}
- const v=K.stand==='sammeln'?'Alle Felder gefunden!':'Alles richtig gestrichen!';K.i++;K.stand='streichen';sag(v+' Lest den nächsten Hinweis vor.')}
-function grund(b,q){const T=X.teile[K.f],j=T.h.findIndex((h,i)=>i<=K.i&&!probe(b,q,h));return j<0?'':`${RF.name(q)} passt nicht zu Hinweis ${j+1}. Schaut noch einmal genau hin.`}
+ const v=K.stand==='sammeln'?'Alle Felder gefunden! Jetzt wird es genauer.':'Alles richtig gestrichen! Es geht noch genauer.';K.i++;K.stand='streichen';sag(v)}
+function grund(b,q){const T=X.teile[K.f],j=T.h.findIndex((h,i)=>i<=K.i&&!probe(b,q,h));return j<0?'':`${RF.name(q)} passt nicht. Denkt daran: ${aussage(T.p,T.h[j],b)}`}
 function tipp(q){const b=brettJetzt();K.weg=1;if(!X.teile[K.f])return;if(heb){heb=false;setz(q);return}
  if(K.stand==='setzen'){setz(q);return}
  if(!X.geb.includes(q)||b[q]){sag(b[q]?'Dieses Feld ist schon besetzt.':`Falsches Gebiet: Gesucht wird nur ${X.name}.`);male();return}
  const da=K.m.includes(q),ok=passt(b,q,K.i);
  if(K.stand==='sammeln'){if(da)K.m=K.m.filter(x=>x!==q),sag('');else if(ok)K.m.push(q),sag(`${RF.name(q)} passt.`);else sag(grund(b,q))}
- else if(!da)sag(`${RF.name(q)} ist schon ausgeschlossen.`);else if(ok)sag(`${RF.name(q)} passt noch zu allen Hinweisen. Das Feld bleibt.`);else{K.m=K.m.filter(x=>x!==q);sag(`Stimmt, ${RF.name(q)} fällt weg.`)}
+ else if(!da)sag(`${RF.name(q)} ist schon ausgeschlossen.`);else if(ok)sag(`${RF.name(q)} passt weiterhin. Das Feld bleibt.`);else{K.m=K.m.filter(x=>x!==q);sag(`Stimmt, ${RF.name(q)} fällt weg.`)}
  weiter();male()}
 function setz(q){const T=X.teile[K.f],b=brettJetzt(),n=RF.name(q);if(!T)return;
  if(q===T.ziel){const frueh=K.stand!=='setzen';K.f++;K.i=0;K.m=[];K.stand=K.f<X.teile.length?'sammeln':'frage';sag(`${gross(wort(T.p,0))} steht richtig auf ${n}.${frueh?' Wer kann erklären, warum?':''}`)}
  else if(!X.geb.includes(q)||b[q])sag(b[q]?'Dieses Feld ist schon besetzt.':`Falsches Gebiet: Gesucht wird nur ${X.name}.`);
- else sag(passt(b,q,K.i)?`${n} passt bisher, ist aber noch nicht sicher. Es gibt weitere Hinweise.`:grund(b,q));
+ else sag(passt(b,q,K.i)?`${n} passt bisher, ist aber noch nicht sicher. Es folgt noch eine Angabe.`:grund(b,q));
  male()}
 $('brett').onclick=e=>{const f=e.target.closest('[data-q]');if(f){const q=+f.dataset.q;tipp(q);$('brett').querySelector(`[data-q="${q}"]`).focus({preventScroll:true})}};
 // Figur ziehen oder erst Figur, dann Feld antippen
