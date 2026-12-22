@@ -60,7 +60,7 @@ const MATERIALS=[
  ,{t:'Schach-Escape-Room: Die Rache des Schachtürken',topic:'Schach',aud:['Schüler:innen','Lehrkräfte'],year:'',type:'Projekt',format:'Online',time:'25–45 Min.',d:'Escape-Room für Vereinsspieler um DWZ 2000: Lichess-Kombinationen, Bauernendspiel, Eröffnungstheorie, FIDE-Regeln, Schachgeschichte und ein Matt in vier.',u:'/schach/escape-room-schachtuerke/'}
  ,{t:'Schach-Escape-Room NEMESIS: Der Schach-Hack',topic:'Schach',aud:['Schüler:innen','Lehrkräfte'],year:'8–10',type:'Projekt',format:'Online',time:'25–45 Min.',d:'Escape-Room für Klasse 8 bis 10 (ca. 1000 bis 1600 Elo): Gabel, Doppelangriff, Endspiel, Regel-Check, Elo-Rechnung, Acht-Damen-Problem, Schachlegenden, Matt in drei. Online oder als QR-Rallye.',u:'/schach/escape-room-nemesis/'}
  ,{t:'Schach-Escape-Room: Der Fluch des Grafen Zugzwang',topic:'Schach',aud:['Schüler:innen','Lehrkräfte'],year:'3–6',type:'Projekt',format:'Online',time:'25–45 Min.',d:'Escape-Room mit acht Stationen: Schachaufgaben, Schachgeschichte, Fakt oder Fake und Fragen zur Ludgerusschule. Online oder als QR-Rallye mit druckfertigen Plakaten.',u:'/schach/escape-room/'}
- ,{t:'Das halbe Brett',topic:'Schach',aud:['Schüler:innen','Lehrkräfte'],year:'4–10',type:'Projekt',format:'Online',time:'variabel',d:'Logikspiel für die ganze Klasse am Smartboard: Im Suchgebiet fehlen Schachfiguren. Hinweise führen Schritt für Schritt zum richtigen Feld, am Ende wartet eine Schachfrage. Auch am Handy.',u:'/schach/halbes-brett/'}
+ ,{t:'Figuren-Fahndung',topic:'Schach',aud:['Schüler:innen','Lehrkräfte'],year:'4–10',type:'Projekt',format:'Online',time:'variabel',d:'Logikspiel für die ganze Klasse am Smartboard: Im Suchgebiet fehlen Schachfiguren. Hinweise führen Schritt für Schritt zum richtigen Feld, am Ende wartet eine Schachfrage. Auch am Handy.',u:'/schach/figuren-fahndung/'}
  ,{t:'Schach-Detektive',topic:'Schach',aud:['Schüler:innen','Lehrkräfte'],year:'4–6',type:'Projekt',format:'Online',time:'variabel',d:'30 Logikrätsel mit Schachfiguren in fünf Stufen bis 8×8: Figuren nach Hinweisen aufstellen und Detektivfragen lösen. Auch als Arbeitshefte zum Ausdrucken.',u:'/schach/schach-detektive/'}
  ,{t:'Schacharbeitsheft zum Ausdrucken',topic:'Schach',aud:['Schüler:innen','Lehrkräfte'],year:'',type:'Sammlung',format:'Download',time:'variabel',d:'Arbeitsblätter zu Grundregeln und ersten Schachaufgaben.',u:'https://ludgerusschule-rhede.de/wp-content/uploads/2025/01/Schach-lernen-Grundregeln-1-ausgabe.pdf'}
  ,{t:'Schiffe versenken mit Schachfiguren',topic:'Schach',aud:['Schüler:innen','Lehrkräfte'],year:'',type:'Projekt',format:'Download',time:'30–45 Min.',d:'PDF-Arbeitsblatt zum spielerischen Lernen der Schachbrettkoordinaten.',u:'https://schachkicker.de/wp-content/uploads/2025/10/Schiffe-versenken-mit-Schachfiguren.pdf'}
@@ -264,7 +264,7 @@ const MERKMALE={
  'Schach-Escape-Room: Die Rache des Schachtürken':{neu:'2026-11-15',i:1,oa:1,img:1},
  'Schach-Escape-Room NEMESIS: Der Schach-Hack':{neu:'2026-11-15',i:1,oa:1,img:1},
  'Schach-Escape-Room: Der Fluch des Grafen Zugzwang':{neu:'2026-11-15',i:1,oa:1,img:1},
- 'Das halbe Brett':{neu:'2026-12-22',i:1,oa:1,img:1},
+ 'Figuren-Fahndung':{neu:'2026-12-22',i:1,oa:1,img:1},
  'Schach-Detektive':{neu:'2026-11-03',i:1,oa:1,druck:1,img:1,tafel:'/downloads/tafelbilder/schach-detektive-tafelbilder.zip'},
  'Schacharbeitsheft zum Ausdrucken':{bf:1},
  'Schiffe versenken mit Schachfiguren':{fremd:1,bf:1},
