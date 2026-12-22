@@ -45,7 +45,7 @@ details{font-size:16px}summary{cursor:pointer;min-height:44px;padding-top:10px;f
 @media(max-width:820px){#spiel{grid-template-columns:minmax(0,1fr);gap:16px}#feld{max-width:none}}
 #opt{display:flex;flex-wrap:wrap;gap:8px}#mehr{display:none}
 /* Handy hochkant: Hinweis und Aufgabe, dann Brett, dann Figur in Daumennaehe */
-@media(max-width:600px){
+@media(max-width:600px),(max-width:820px) and (min-height:501px){
 main{padding:8px 10px 20px}header{gap:6px;margin-bottom:6px}h1{font-size:22px}#mehr{display:block}.lg{display:none}header>button{padding:4px 14px}
 #opt{display:none;order:9;width:100%}#opt.auf{display:flex}#opt .gr{width:100%}#opt .gr button{flex:1;padding:6px 4px}
 #spiel{gap:6px}aside{display:contents}
@@ -232,5 +232,9 @@ $('mehr').onclick=()=>$('mehr').setAttribute('aria-expanded',$('opt').classList.
 $('neu').onclick=()=>zufall(K.st,K.art);document.querySelector('header').addEventListener('click',e=>{const s=e.target.closest('[data-st],[data-art]');if(s)$('opt').classList.remove('auf'),$('mehr').setAttribute('aria-expanded',false);if(s)zufall(+(s.dataset.st||K.st),s.dataset.art||K.art)});
 function lies(alt){const m=/^#raetsel-([123])([vfg])-(\d{1,4})$/.exec(location.hash),st=m?+m[1]:1,art=m?m[2]:'f',nr=m?+m[3]||1:2;start(st,art,nr,alt&&alt.st===st&&alt.art===art&&alt.nr===nr?alt:null)}
 addEventListener('hashchange',()=>{lies();scrollTo(0,0)});
+// Aufgabenbereich beginnt auf Höhe der 7. Reihe (nur wenn er neben dem Brett steht)
+const breit=matchMedia('(min-width:821px) and (min-height:501px)');
+const platz=()=>{const f=document.querySelector('#brett [data-q="48"]');document.querySelector('aside').style.marginTop=breit.matches&&f?f.getBoundingClientRect().top-$('spiel').getBoundingClientRect().top+'px':''};
+const groesse=new ResizeObserver(platz);groesse.observe($('brett'));breit.addEventListener('change',platz);
 const hot=window.claude?.hot;hot?.snapshot(()=>K);hot?.ready?hot.ready(d=>lies(d)):lies(hot?.data);
 }</script></body></html>
