@@ -135,10 +135,9 @@ dialog h2{font-size:22px;margin-bottom:12px}.um{display:grid;grid-template-colum
 @media(min-width:600px){.rahmen{--r:38px}.rei,.lin{font-size:23px}}
 .kachel{border-top:1px solid var(--line)}.kachel .feld{width:92px;height:92px}.kachel .feld .pc{width:80%;height:80%}.kachel span.t{color:var(--mut)}
 .sq.ring::before{box-shadow:inset 0 0 0 4px #e4713a}
-/* Markierungen lassen das Schachbrettmuster sichtbar: Feldrand bleibt frei, dunkle Felder bekommen den dunkleren Ton */
-.sq:is(.hl,.sel,.soft,.zug,.gut,.falsch)::before{inset:7%;border-radius:2px}
-.sq:is(.hl,.sel)::before{background:#f7cf68}.sq.d:is(.hl,.sel)::before{background:#d99e2b}
-.sq.d.gut::before{background:#36936a}.sq.d.falsch::before{background:#c95a2a}
+/* Markierungen: ganzes Feld, durchscheinend, damit helle und dunkle Felder erkennbar bleiben */
+.sq:is(.hl,.sel,.soft,.zug,.gut,.falsch)::before,.sq.d:is(.hl,.sel,.soft,.zug,.gut,.falsch)::before{background:rgb(var(--m)/var(--a,.58))}
+.sq:is(.hl,.sel){--m:255 183 20}.sq:is(.soft,.zug){--m:255 183 20;--a:.32}.sq.gut{--m:32 170 104}.sq.falsch{--m:232 84 28}
 /* Zugpunkte kleiner; auf Sternfeldern ein Ring statt Punkt, damit der Stern frei bleibt */
 .sq.dot:not(.voll)::after{inset:39%}
 .sq .st{inset:15%}.sq.dot.voll:has(.st)::after{inset:3%;border-width:3px}
