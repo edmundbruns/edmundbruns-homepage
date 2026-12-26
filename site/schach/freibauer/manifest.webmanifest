@@ -1,0 +1,35 @@
+{
+ "id": "./",
+ "name": "Freibauer: Schach lernen",
+ "short_name": "Freibauer",
+ "description": "Freibauer ist eine kostenlose Lern-App für Schach. In zehn Stationen geht es vom Brett über die Zugweisen bis zu Matt, Rochade und erster Partie. Dazu gibt es Übungen, einen Niveau-Check mit Urkunde und ein Spiel gegen den Computer.",
+ "lang": "de",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#2c3246",
+ "theme_color": "#2c3246",
+ "categories": [
+  "education",
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maske-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
