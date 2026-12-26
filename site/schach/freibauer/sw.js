@@ -1,5 +1,5 @@
 // Offline-Speicher für Freibauer. Neue Fassung: zuerst Netz, sonst Speicher.
-const N='freibauer-08519e25';
+const N='freibauer-60b0ba2d';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(N).then(c=>c.addAll(['./','manifest.webmanifest','icon-192.png','icon-512.png'])));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('freibauer-')&&x!==N).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
