@@ -134,7 +134,7 @@
   function ensureIndex(){
     if(INDEX||loading) return;
     loading=true; render('');
-    fetch('/assets/search-index.json?v=20260728-6').then(function(r){ return r.json(); }).then(function(data){
+    fetch('/assets/search-index.json?v=20261226').then(function(r){ return r.json(); }).then(function(data){
       INDEX=data.concat(HISTORY_SEARCH); loading=false; render(input.value);
     }).catch(function(){ loading=false; loadErr=true; render(input.value); });
   }

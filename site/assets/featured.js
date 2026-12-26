@@ -1,11 +1,11 @@
 /* Zentral gepflegtes Material des Monats. Nur diesen Block austauschen. */
 window.EB_FEATURED = {
-  label: 'Material des Monats · Oktober 2026',
-  title: 'Der Klassenrat von Klasse 1 bis 10',
-  description: 'Praxisheft für Niedersachsen: Ablauf, Rollen, klare Grenzen bei schwierigen Themen, Kopiervorlagen und Material für die Grundschule.',
-  updated: 'Stand: 4. Oktober 2026',
-  url: '/schulsozialarbeit/klassenrat/',
-  linkText: 'Zum Praxisheft →'
+  label: 'Material des Monats · Januar 2027',
+  title: 'Freibauer: Schach lernen am Handy',
+  description: 'Kostenlose Schach-App in drei Niveaus, von den Grundregeln bis zum eigenen Plan. Mit Sonderspielen und Computergegner, ohne Anmeldung.',
+  updated: 'Stand: 26. Dezember 2026',
+  url: '/schach/einsteiger/#freibauer',
+  linkText: 'App ansehen →'
 };
 
 /* Zwei weitere kuratierte Startseiten-Empfehlungen. */
