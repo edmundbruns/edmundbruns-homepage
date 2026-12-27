@@ -2,8 +2,10 @@
 
 Prüft alle HTML-Seiten in site/:
 1. Interne Links: Gibt es die Zielseite oder Datei?
-2. Externe Links: Ist das Ziel erreichbar? Dienste, die automatische
-   Abfragen sperren (YouTube, Lichess, GitHub), gelten bei 403 oder 429 als in Ordnung.
+2. Externe Links: Ist das Ziel erreichbar? Weist ein Server die automatische
+   Abfrage ab (401, 403, 429), ist das nur ein Hinweis. Bekannte Dienste, die immer
+   sperren (YouTube, Lichess, GitHub), gelten dabei als in Ordnung. Tote Links
+   (404, 410) und andere Fehlercodes bleiben Fehler.
 3. Datenschutz-Wächter: Keine Google Fonts und keine Webador-Bilder mehr.
 
 Aufruf: python3 tools/linkcheck_site.py
@@ -19,6 +21,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 HREF = re.compile(r'(?:href|src)="([^"]+)"', re.I)
+ABGEWIESEN = (401, 403, 429)
 BOT_SPERRE = ("youtube.com", "youtu.be", "lichess.org", "github.com", "fonts.gstatic.com")
 VERBOTEN = {
     "fonts.googleapis.com": "Google Fonts direkt eingebunden (Datenschutz)",
@@ -88,12 +91,15 @@ def main():
             if not code:
                 warnungen.append(f"keine Antwort (Server blockt evtl. automatische Abfragen)  {extern[u]} -> {u}")
                 continue
+            if code in ABGEWIESEN:
+                warnungen.append(f"abgewiesen ({code}), im Browser meist erreichbar  {extern[u]} -> {u}")
+                continue
             fehler.append(f"EXTERN {code}  {extern[u]} -> {u}")
     print(f"{len(seiten)} Seiten, {len(extern)} externe Links geprüft, {len(fehler)} Fehler.")
     for f in fehler:
         print(" -", f)
     if warnungen:
-        print(f"{len(warnungen)} Warnungen (kein Fehler, bei Gelegenheit von Hand prüfen):")
+        print(f"{len(warnungen)} Hinweise (kein Fehler, bei Gelegenheit von Hand prüfen):")
         for w in warnungen:
             print(" ~", w)
     return 1 if fehler else 0
