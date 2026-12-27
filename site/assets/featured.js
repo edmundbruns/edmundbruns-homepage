@@ -2,8 +2,8 @@
 window.EB_FEATURED = {
   label: 'Material des Monats · Januar 2027',
   title: 'Freibauer: Schach lernen am Handy',
-  description: 'Kostenlose Schach-App in drei Niveaus, von den Grundregeln bis zum eigenen Plan. Mit Sonderspielen und Computergegner, ohne Anmeldung.',
-  updated: 'Stand: 26. Dezember 2026',
+  description: 'Kostenlose Schach-App in vier Niveaus, von den Grundregeln bis zu berühmten Meisterpartien. Mit Sonderspielen und Computergegner, ohne Anmeldung.',
+  updated: 'Stand: 27. Dezember 2026',
   url: '/schach/einsteiger/#freibauer',
   linkText: 'App ansehen →'
 };

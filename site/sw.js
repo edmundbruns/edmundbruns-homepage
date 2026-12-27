@@ -1,5 +1,5 @@
 /* Service Worker: Offline-Cache fuer bruns-homepage */
-const VERSION = 'eb-v89-2026-11-28';
+const VERSION = 'eb-v90-2026-12-27';
 const CORE = [
   '/',
   '/materialfinder/',
