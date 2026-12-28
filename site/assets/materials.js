@@ -240,7 +240,7 @@ const MERKMALE={
  'Bedürfnisse verstehen, ohne alles zu rechtfertigen':{i:1,abgabe:1},
  'SOL Soziales Lernen – Übersicht':{neu:'2026-10-12',oa:1,img:1},
  'Kooperative Kurzimpulse für soziales Lernen':{oa:1,img:1},
- 'Gedankenlabor':{neu:'2026-12-27',i:1,oa:1,druck:1,img:1},
+ 'Gedankenlabor':{neu:'2026-12-28',i:1,oa:1,druck:1,img:1},
  'Spuren im Moor':{i:1,oa:1,img:1},
  'Ein Mönch widerspricht':{i:1,abgabe:1,img:1},
  'Gedanken gehen auf Reisen':{i:1,abgabe:1},

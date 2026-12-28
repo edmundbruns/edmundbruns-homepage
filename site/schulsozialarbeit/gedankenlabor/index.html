@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gedankenlabor | Dr. Edmund Bruns</title>
-<meta name="version" content="1.2">
+<meta name="version" content="1.3">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="description" content="Zehn Gedankenexperimente ab Klasse 5: entscheiden, die Rolle wechseln, neu denken. Allein am Gerät oder mit der ganzen Klasse am Smartboard. Ohne Anmeldung.">
@@ -92,6 +92,7 @@ textarea{width:100%;min-height:110px;border:1.5px solid #b9c8c4;border-radius:14
 .tabs{display:flex;flex-wrap:wrap;gap:.5rem}.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .timer{font-size:1.5em;font-weight:800;font-variant-numeric:tabular-nums;min-width:4ch}
 details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:.8rem}summary{cursor:pointer;padding:1rem 1.2rem;font-weight:750;min-height:48px}details>div{padding:0 1.2rem 1.1rem}
+details.write{border:0;background:none;margin:1.2rem 0}details.write summary{display:inline-flex;align-items:center;gap:.6rem;list-style:none;border:1.5px solid #b9ccc6;border-radius:14px;background:#fff;color:var(--deep);padding:.6rem 1.1rem}details.write summary::-webkit-details-marker{display:none}details.write summary::before{content:"+";font-size:1.3em;line-height:1}details.write[open] summary::before{content:"−"}details.write summary:hover{background:var(--wash)}details.write>div{padding:1rem 0 0}
 .prose{max-width:46em}.prose li{margin-bottom:.4rem}
 footer{border-top:1px solid var(--line);margin-top:4rem;padding:1.6rem 0 2.4rem;font-size:.97rem;color:var(--soft)}footer .row{gap:.5rem 1.3rem}
 dialog{border:0;border-radius:24px;padding:1.6rem;max-width:min(540px,calc(100vw - 2rem));color:inherit}dialog::backdrop{background:#172d37b3}
@@ -102,7 +103,7 @@ dialog{border:0;border-radius:24px;padding:1.6rem;max-width:min(540px,calc(100vw
 .btn:disabled,.cnt button:disabled{opacity:.55;cursor:not-allowed}
 .storage-warning{background:#fff3d6;border:1px solid #ddbd77;padding:.75rem 1rem;border-radius:12px}
 .cmp{display:grid;gap:1rem;margin:1.2rem 0}.cmp p{margin:0 0 .3rem;font-weight:650}
-.cap-input{width:4.2em;font:inherit;min-height:44px;border:1px solid #849b94;border-radius:8px;padding:.3rem .5rem;background:white;color:var(--ink)}
+.cnt input{width:3.4ch;box-sizing:content-box;height:52px;padding:0 .35rem;border:1.5px solid #849b94;border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:1.5em;font-weight:800;text-align:center;appearance:textfield;-moz-appearance:textfield}.cnt input::-webkit-inner-spin-button,.cnt input::-webkit-outer-spin-button{appearance:none;margin:0}
 .board .steps{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:760px){.board .steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps.six button,.steps.six .now button{font-size:.82rem;white-space:normal;overflow-wrap:anywhere;direction:ltr!important;min-height:46px}.ehead{min-width:0}.ehead>div{min-width:0;overflow-wrap:anywhere}.actions .btn{min-width:0}.top nav.main{width:100%}.top nav.main a{flex:1 1 auto;text-align:center}}
 @media(max-width:380px){.wrap{width:calc(100% - 1rem)}.ehead .art{flex-basis:60px}.ehead .art svg{height:60px}.steps button{font-size:.74rem;word-break:normal}.panel{padding:1rem}}
@@ -130,7 +131,7 @@ dialog{border:0;border-radius:24px;padding:1.6rem;max-width:min(540px,calc(100vw
 <main id="main" class="wrap" tabindex="-1"><noscript><p class="panel">Das Gedankenlabor braucht JavaScript. Bitte schalte es im Browser ein.</p></noscript></main>
 <footer><div class="wrap">
   <div class="row"><button class="btn sec say" id="about" type="button">Über das Labor</button><a href="https://www.edmundbruns.com/schulsozialarbeit/">Zur Schulsozialarbeit</a><a href="https://www.edmundbruns.com/impressum/">Impressum</a><a href="https://www.edmundbruns.com/datenschutz/">Datenschutz</a></div>
-  <p style="margin:1rem 0 0">Version 1.2 · © Dr. Edmund Bruns. Inhalte unter CC BY-NC 4.0: Nutzung und Bearbeitung mit Namensnennung, nicht kommerziell.</p>
+  <p style="margin:1rem 0 0">Version 1.3 · © Dr. Edmund Bruns. Inhalte unter CC BY-NC 4.0: Nutzung und Bearbeitung mit Namensnennung, nicht kommerziell.</p>
 </div></footer>
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
 <div id="print" aria-hidden="true"></div>
@@ -673,7 +674,6 @@ knopf:'<ellipse class="sh" cx="150" cy="112" rx="66" ry="22"/><ellipse class="li
 foto:'<rect class="sh" x="88" y="26" width="98" height="78" rx="6" transform="rotate(-8 137 65)"/><rect class="li" x="106" y="38" width="100" height="82" rx="6"/><circle class="so" cx="182" cy="60" r="8"/><path class="ln" d="M116 108l27-34 18 21 13-13 22 26"/>'};
 const art=(x,big)=>`<span class="art" style="--bg:${x.bg};--fg:${x.fg}"><svg viewBox="0 0 300 150" ${big?'preserveAspectRatio="xMidYMid slice"':""} aria-hidden="true"><g class="dec"><circle cx="102" cy="105" r="63"/><circle cx="202" cy="60" r="75"/></g>${ART[x.id]}</svg></span>`;
 const VIEW=["Ich bleibe bei meiner ursprünglichen Sicht.","Ich sehe die Frage jetzt anders.","Ich bin unsicher und möchte weiter darüber nachdenken."];
-const STEPS=["Entscheiden","Perspektive","Neu denken","Reflektieren"];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const by=id=>X.find(x=>x.id===id);
@@ -702,10 +702,10 @@ function writeStore(st){const newTime=Math.max(Date.now(),lastSaved+1);const val
  try{window[st].setItem(KEY,value);if(window[st].getItem(KEY)!==value)return false;lastSaved=newTime;return true}catch{return false}}
 function announce(t){$("#status-live").textContent=t;}
 function storageText(){return (memOnly?"Deine Eingaben sind gerade nur auf dieser geöffneten Seite. Speichere oder drucke dein Denkheft, bevor du neu lädst oder schließt.":keep?"Auf diesem Gerät merken ist an. Andere am selben Browser können deine Einträge sehen.":"Deine Eingaben bleiben in diesem Tab. Lösche sie im Denkheft, bevor jemand anderes das Gerät benutzt.")+(storageProblem?" "+storageProblem:"")}
-function storageUI(){const t=storageText();$$("[data-storage]").forEach(n=>{n.textContent=t;n.classList.toggle("storage-warning",memOnly||!!storageProblem)});const k=$("#keep");if(k)k.checked=keep;$("#num").textContent=X.filter(x=>D[x.id]?.done).length;}
+function storageUI(){const t=storageText();$$("[data-storage]").forEach(n=>{n.textContent=t;n.classList.toggle("storage-warning",memOnly||!!storageProblem);if(n.dataset.storage==="warn")n.hidden=!(memOnly||storageProblem)});const k=$("#keep");if(k)k.checked=keep;$("#num").textContent=X.filter(x=>D[x.id]?.done).length;}
 function save(){const active=keep?"localStorage":"sessionStorage";const existing=keep?readStore(active):null;if(existing?.data&&existing.updated>lastSaved){memOnly=true;storageProblem="Ein anderer Tab hat neuere gespeicherte Einträge. Sichere dieses Denkheft als Text oder PDF; die andere Kopie wird nicht überschrieben.";}else{memOnly=!writeStore(active);if(memOnly)storageProblem="Der Browser hat das Speichern nicht bestätigt.";else if(storageProblem.startsWith("Der Browser hat das Speichern"))storageProblem="";}storageUI();return !memOnly;}
 function setKeep(v){if(v===keep)return;const target=v?"localStorage":"sessionStorage";const existing=readStore("localStorage");if(existing.present&&existing.data&&(v||existing.updated>lastSaved)){storageProblem="Es gibt bereits ein anderes gespeichertes Denkheft. Sichere beide Einträge getrennt und lösche die alte Kopie bewusst, bevor du die Einstellung änderst.";storageUI();announce(storageProblem);return;}if(!writeStore(target)){storageProblem="Die Einstellung konnte nicht geändert werden. Deine bisherigen Einträge bleiben unverändert.";storageUI();announce(storageProblem);return;}keep=v;memOnly=false;storageProblem=removeStore(v?"sessionStorage":"localStorage")?"":"Die ältere Kopie konnte nicht sicher entfernt werden. Schließe andere Tabs und lösche dieses Denkheft vor der Weitergabe.";storageUI();announce(storageText());}
-function wipe(){D={};keep=false;memOnly=false;loadNotice="";note="";votes={};classLimit=25;stopTimer();stopSay();const results=["localStorage","sessionStorage"].map(removeStore);storageProblem=results.every(Boolean)?"":"Der Browser hat die Löschung nicht vollständig bestätigt. Schließe weitere Tabs und lösche die Websitedaten im Browser, bevor du das Gerät weitergibst.";lastSaved=0;storageUI();return results.every(Boolean);}
+function wipe(){D={};keep=false;memOnly=false;loadNotice="";note="";votes={};stopTimer();stopSay();const results=["localStorage","sessionStorage"].map(removeStore);storageProblem=results.every(Boolean)?"":"Der Browser hat die Löschung nicht vollständig bestätigt. Schließe weitere Tabs und lösche die Websitedaten im Browser, bevor du das Gerät weitergibst.";lastSaved=0;storageUI();return results.every(Boolean);}
 const E=id=>D[id]||(D[id]={c:null,a:"",r:["","",""],d:null,v:null,f:"",max:0,last:0,done:false});
 (()=>{const l=readStore("localStorage"),t=readStore("sessionStorage");const pick=t.data?t:l.data?l:null;
  if(pick){keep=pick===l;D=pick.data;lastSaved=pick.updated;}
@@ -738,20 +738,19 @@ function vStart(){
   ${loadNotice?`<p class="msg">${esc(loadNotice)} <a href="#heft">Denkheft öffnen</a></p>`:""}<div class="grid">${X.map(x=>{const e=D[x.id];return`<a class="exp" href="#experiment/${x.id}">${art(x)}<div class="in"><p class="theme">${x.th}</p><h3>${x.t}</h3><p>${x.k}</p><div class="foot"><span class="state">${e?.done?"Noch einmal denken":used(e)?"Weiterdenken":"Experiment öffnen"}</span><span class="hint">Ab Kl. ${x.ab} · ${x.min} Min.</span></div></div></a>`}).join("")}<aside class="howbox"><h3>So funktioniert’s</h3><ol><li><b>Entscheide</b>Wähle, was für dich sinnvoll ist.</li><li><b>Wechsle die Perspektive</b>Schau durch die Augen einer anderen Person.</li><li><b>Denk neu</b>Eine Wendung fordert deine Idee heraus.</li><li><b>Halte fest</b>Schreibe auf, was sich verändert hat.</li></ol></aside></div></section>`,"","start")}
 
 const opts=(name,list,val,q)=>`<fieldset><legend data-say>${q}</legend>${list.map((o,i)=>`<label class="opt"><input type="radio" name="${name}" value="${i}" ${val===i?"checked":""}><span data-say>${o}</span></label>`).join("")}</fieldset>`;
-const area=(f,label,val)=>`<label class="q" for="ta-${f}" data-say>${label}</label><p class="hint" id="h-${f}">Freiwillig. Ein Gedanke genügt. Schreibe keine Namen auf.</p><textarea id="ta-${f}" data-f="${f}" maxlength="4000" aria-describedby="h-${f}" placeholder="Ich denke das, weil …">${esc(val)}</textarea>`;
+const area=(f,label,val,shown)=>`${shown?`<p class="q" id="q-${f}" data-say>${label}</p>`:""}<details class="write" ${val?"open":""}><summary>Gedanken aufschreiben</summary><div>${shown?"":`<label class="q" for="ta-${f}" data-say>${label}</label>`}<textarea id="ta-${f}" data-f="${f}" maxlength="4000" ${shown?`aria-labelledby="q-${f}"`:""} placeholder="Ich denke das, weil …">${esc(val)}</textarea></div></details>`;
 const quote=(l,t)=>`<div class="quote"><b>${l}</b>${t}</div>`;
 function vExp(x,foc){
   cur=x;const e=E(x.id);step=clampInt(step,0,e.max);e.last=step;let b="";
-  if(step===0)b=`<h2>Stell dir vor …</h2><p class="story" data-say>${x.s}</p>${opts("c",x.o,e.c,x.q)}<div id="roleinfo" aria-live="polite">${note?`<p class="msg">${note}</p>`:""}</div>${area("a",x.w,e.a)}<p class="hint">Die Geschichte ist erfunden. Du darfst jederzeit aufhören oder ein anderes Experiment wählen.</p>`;
-  if(step===1)b=`<h2>Sieh es mit anderen Augen.</h2>${quote("Dein bisheriger Gedanke",x.o[e.c])}<div class="role"><b>Deine neue Rolle</b><p data-say>${x.r[e.c][0]}</p></div>${area("r",x.r[e.c][1],e.r[e.c])}`;
+  if(step===0)b=`<h2>Stell dir vor …</h2><p class="story" data-say>${x.s}</p>${opts("c",x.o,e.c,x.q)}<div id="roleinfo" aria-live="polite">${note?`<p class="msg">${note}</p>`:""}</div>${area("a",x.w,e.a)}<p class="hint">Die Geschichte ist erfunden. Schreiben ist freiwillig, bitte ohne Namen.</p>`;
+  if(step===1)b=`<h2>Sieh es mit anderen Augen.</h2>${quote("Dein bisheriger Gedanke",x.o[e.c])}<div class="role"><b>Deine neue Rolle</b><p data-say>${x.r[e.c][0]}</p></div>${area("r",x.r[e.c][1],e.r[e.c],1)}`;
   if(step===2)b=`<h2>Alles kommt anders.</h2><p class="story" data-say>${x.d}</p>${opts("d",x.do,e.d,x.dq)}`;
-  if(step===3)b=`<h2>Was nimmst du mit?</h2><div class="two">${quote("Mein erster Gedanke",x.o[e.c])}${quote("Nach der Wendung",x.do[e.d])}</div>${opts("v",VIEW,e.v,"Hat sich deine Sicht auf das Thema verändert?")}${area("f",x.f,e.f)}<div class="talk"><b>Frage für ein Gespräch</b><p data-say>${x.g}</p></div>`;
+  if(step===3)b=`<h2>Was nimmst du mit?</h2><div class="two">${quote("Mein erster Gedanke",x.o[e.c])}${quote("Nach der Wendung",x.do[e.d])}</div>${opts("v",VIEW,e.v,"Hat sich deine Sicht auf das Thema verändert?")}${area("f",x.f,e.f)}`;
   note="";
   show(`<div class="narrow" style="margin-inline:auto"><p style="margin:.5rem 0"><a href="#start">Alle Experimente</a></p><div class="ehead">${art(x,1)}<div><p class="theme">${x.th}</p><h1>${x.t}</h1><p class="hint" style="margin:.4rem 0 0">${x.sub}</p></div></div>
-  <ol class="steps" aria-label="Fortschritt">${STEPS.map((s,i)=>`<li class="${i===step?"now":i<step?"was":""}"><button type="button" data-step="${i}" ${i>e.max?"disabled":""} ${i===step?'aria-current="step"':""}>${s}</button></li>`).join("")}</ol>
   <section class="panel"><div class="row between" style="flex-direction:row-reverse">${sayBtn()}</div>${b}<div id="err" role="alert"></div>
-  <div class="row between actions" style="margin-top:1.4rem">${step?'<button type="button" class="btn sec" data-act="back">Zurück</button>':'<a class="btn sec" href="#experimente">Experimente</a>'}<button type="button" class="btn" data-act="next">${["Perspektive wechseln","Was passiert als Nächstes?","Meine Gedanken prüfen","Ins Denkheft übernehmen"][step]}</button></div>
-  <p class="hint" data-storage style="margin:1.1rem 0 0">${esc(storageText())}</p></section></div>`,x.t,"start");
+  <div class="row between actions" style="margin-top:1.4rem">${step?'<button type="button" class="btn sec" data-act="back">Zurück</button>':"<span></span>"}<button type="button" class="btn" data-act="next">${step===3?"Ins Denkheft":"Weiter"}</button></div>
+  <p class="storage-warning" data-storage="warn" style="margin:1.1rem 0 0" hidden></p></section></div>`,x.t,"start");
   if(foc!==false)focusTop(foc)}
 
 function next(){const x=cur,e=E(x.id);
@@ -775,9 +774,8 @@ function rows(x){const e=D[x.id],o=[];const p=(a,b)=>{if(b)o.push([a,b])};
 
 /* ---------- Klassenmodus ---------- */
 const CS=["Geschichte","Abstimmen","Rollen","Wendung","Neu abstimmen","Gespräch"];
-let cs=0,crole=0,votes={},classLimit=25,tm={left:0,id:0,end:0};
+let cs=0,crole=0,votes={},tm={left:0,id:0,end:0};
 const V=id=>votes[id]||(votes[id]=[[0,0,0],[0,0,0]]);
-const limit=()=>classLimit;
 const total=a=>a.reduce((a,b)=>a+b,0);
 function stopTimer(){clearInterval(tm.id);tm={left:0,id:0,end:0}}
 const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
@@ -785,10 +783,14 @@ function drawTimer(){const o=$("#time");if(o)o.textContent=tm.end?tm.left?mmss(t
 function timer(min){stopTimer();tm.end=Date.now()+min*6e4;const draw=()=>{tm.left=Math.max(0,Math.ceil((tm.end-Date.now())/1000));drawTimer();if(!tm.left){clearInterval(tm.id);tm.id=0;announce("Redezeit ist um.");}};tm.id=setInterval(draw,250);draw();announce(min+" Minuten Redezeit gestartet.");}
 const timerBox=()=>`<div class="row" style="margin-top:1.2rem"><span>Redezeit zu zweit:</span>${[1,2,3].map(m=>`<button type="button" class="btn sec" data-time="${m}">${m} Min.</button>`).join("")}<button class="btn sec" type="button" data-act="stop-timer">Stopp</button><output class="timer" id="time" aria-label="Verbleibende Redezeit" aria-live="off">${tm.end?tm.left?mmss(tm.left):"Zeit ist um":""}</output></div>`;
 const bar=(l,n,s,c)=>`<div class="bar"><span>${esc(l)}</span><i aria-hidden="true" style="--w:${s?n/s*100:0}%;--c:${c}"></i><b>${n}</b></div>`;
-function compare(x){const v=V(x.id),c=limit();return `<div class="cmp">${x.o.map((o,i)=>`<div><p>${o}</p>${bar("Vorher",v[0][i],c,"#8fb8ad")}${bar("Jetzt",v[1][i],c,"#14685d")}</div>`).join("")}</div><p class="hint">Vorher ${total(v[0])} Stimmen, jetzt ${total(v[1])} Stimmen. Die Balken zeigen die Verteilung in der Klasse, nicht, wer seine Meinung geändert hat.</p>`}
-function voteBox(x,r){const v=V(x.id),sum=total(v[r]),cap=limit();
- return`${r?'<p class="msg">Dieselbe Frage wie am Anfang. Was denkt ihr jetzt, nach den Rollen und der Wendung?</p>':""}<h2 data-say>${x.q}</h2><div class="row" style="margin-bottom:1rem"><label for="class-cap">Anwesende:</label><input id="class-cap" class="cap-input" type="number" inputmode="numeric" min="1" max="99" step="1" value="${cap}"><span id="vote-status" class="hint">${sum} von ${cap} Stimmen. Enthalten ist erlaubt.</span></div>
- ${x.o.map((o,i)=>`<div class="vote"><span data-say>${o}</span><span class="cnt"><button type="button" data-v="${i},-1" aria-label="Eine Stimme weniger für: ${esc(o)}" ${v[r][i]===0?"disabled":""}>−</button><output aria-label="Stimmen für Antwort ${i+1}">${v[r][i]}</output><button type="button" class="plus" data-v="${i},1" aria-label="Eine Stimme mehr für: ${esc(o)}" ${sum>=cap?"disabled":""}>+</button></span><div class="bars">${bar(r?"Vorher":"Stimmen",v[0][i],cap,"#8fb8ad")}${r?bar("Jetzt",v[1][i],cap,"#14685d"):""}</div></div>`).join("")}`}
+const scale=v=>Math.max(1,total(v[0]),total(v[1]));
+function compare(x){const v=V(x.id),c=scale(v);return `<div class="cmp">${x.o.map((o,i)=>`<div><p>${o}</p>${bar("Vorher",v[0][i],c,"#8fb8ad")}${bar("Jetzt",v[1][i],c,"#14685d")}</div>`).join("")}</div>`}
+const voteBars=(v,r,i)=>bar(r?"Vorher":"Stimmen",v[0][i],scale(v),"#8fb8ad")+(r?bar("Jetzt",v[1][i],scale(v),"#14685d"):"");
+const voteSum=n=>n===1?"1 Stimme":n+" Stimmen";
+function voteBox(x,r){const v=V(x.id);
+ return`${r?'<p class="msg">Dieselbe Frage wie am Anfang. Was denkt ihr jetzt?</p>':""}<h2 data-say>${x.q}</h2>
+ ${x.o.map((o,i)=>`<div class="vote"><span data-say>${o}</span><span class="cnt"><button type="button" data-v="${i},-1" aria-label="Eine Stimme weniger für: ${esc(o)}">−</button><input type="number" inputmode="numeric" min="0" max="99" step="1" data-n="${i}" value="${v[r][i]}" aria-label="Stimmen für: ${esc(o)}"><button type="button" class="plus" data-v="${i},1" aria-label="Eine Stimme mehr für: ${esc(o)}">+</button></span><div class="bars" data-bars="${i}">${voteBars(v,r,i)}</div></div>`).join("")}<p class="hint" id="vote-status">${voteSum(total(v[r]))}</p>`}
+function setVote(i,n,typed){const v=V(cur.id),r=cs===4?1:0;v[r][i]=clampInt(n,0,99);const f=$(`[data-n="${i}"]`);if(!typed)f.value=v[r][i];$$("[data-bars]").forEach(b=>b.innerHTML=voteBars(v,r,+b.dataset.bars));$("#vote-status").textContent=voteSum(total(v[r]))}
 
 function vClassList(){show(`<h1>Mit der ganzen Klasse</h1><p class="prose">Für Smartboard oder Beamer: Geschichte vorlesen, abstimmen, Rollen besprechen, Wendung zeigen und noch einmal abstimmen. Am Ende seht ihr, ob sich etwas verändert hat. Die Stimmen bleiben nur in der geöffneten Seite.</p>
   <div class="grid">${X.map(x=>`<a class="exp" href="#klasse/${x.id}">${art(x)}<div class="in"><p class="theme">${x.th}</p><h3>${x.t}</h3><p>${x.k}</p><div class="foot"><span>Ab Klasse ${x.ab}, 20 bis 30 Min.</span></div></div></a>`).join("")}</div>`,"Mit der Klasse","klasse");focusTop()}
@@ -825,22 +827,21 @@ function ask(t,b,btns){dlg.innerHTML=`<h2 id="dlgT">${t}</h2>${b}<div class="row
 $("#about").onclick=()=>ask("Hier darfst du zweifeln.",`<p>Das Gedankenlabor ist für junge Menschen und alle, die gerne Fragen stellen. Es gibt keine Punkte, keine richtige Meinung und keine Bewertung deiner Person.</p><p>Du entscheidest, begründest und prüfst deine Gedanken. Das Denkheft bleibt in diesem Browser oder, wenn der Speicher blockiert ist, nur auf der geöffneten Seite. Du brauchst keine Anmeldung. Notiere keine Namen oder persönlichen Geheimnisse. Vor der Weitergabe: im Denkheft löschen, weitere Tabs schließen.</p><p>Beschäftigt dich ein Thema, sprich mit einem Menschen, dem du vertraust, zum Beispiel aus der Schulsozialarbeit. Die Nummer gegen Kummer erreichst du kostenlos unter <a href="tel:116111">116 111</a>.</p>`,'<button type="button" class="btn" data-act="close">Verstanden</button>');
 
 /* ---------- Ereignisse ---------- */
-document.addEventListener("input",ev=>{const t=ev.target,f=t.dataset?.f;if(!f||!cur)return;const e=E(cur.id);if(f==="r"&&e.c!==null)e.r[e.c]=t.value;else if(["a","f"].includes(f))e[f]=t.value;else return;save()});
+document.addEventListener("input",ev=>{const t=ev.target,f=t.dataset?.f;if(t.dataset?.n!==undefined&&cur)return setVote(+t.dataset.n,t.value,true);if(!f||!cur)return;const e=E(cur.id);if(f==="r"&&e.c!==null)e.r[e.c]=t.value;else if(["a","f"].includes(f))e[f]=t.value;else return;save()});
 document.addEventListener("change",ev=>{const t=ev.target;
  if(t.id==="keep"){setKeep(t.checked);return}
- if(t.id==="class-cap"&&cur){let n=clampInt(t.value,1,99),used=Math.max(total(V(cur.id)[0]),total(V(cur.id)[1]));classLimit=Math.max(n,used,1);vClass(cur,false);$("#class-cap").focus();announce("Anwesende: "+limit(cur.id)+". Bereits erfasste Stimmen bleiben erhalten.");return}
+ if(t.dataset.n!==undefined&&cur)return setVote(+t.dataset.n,t.value);
  if(t.type==="radio"&&cur&&["c","d","v"].includes(t.name)){const e=E(cur.id),old=e[t.name],v=validChoice(Number(t.value));if(v===null)return;e[t.name]=v;const er=$("#err");if(er)er.innerHTML="";
  if(old!==v){if(t.name!=="v")e.done=false;if(t.name==="c"&&old!==null){e.max=0;note="Andere erste Antwort: Bitte gehe die folgenden Schritte erneut durch. Deine bisherigen Notizen und Antworten bleiben erhalten und können angepasst werden.";const ri=$("#roleinfo");if(ri)ri.innerHTML='<p class="msg">'+esc(note)+'</p>';}
  if(t.name==="d"&&old!==null)e.max=Math.min(e.max,2);
- $$("[data-step]",main).forEach(b=>b.disabled=Number(b.dataset.step)>e.max);save();}}});
+save();}}});
 
 document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const d=b.dataset;
   if(b.classList.contains("js-say"))return say(b);
-  if(d.step!==undefined){const e=E(cur.id),n=Number(d.step);if(n>e.max)return;step=n;e.last=step;save();return vExp(cur,"h2")}
   if(d.cs!==undefined)return goCs(+d.cs);
   if(d.role!==undefined){crole=+d.role;vClass(cur,false);$(`[data-role="${crole}"]`).focus();return}
   if(d.time)return timer(+d.time);
-  if(d.v){if(cs!==1&&cs!==4)return;const[i,n]=d.v.split(",").map(Number),v=V(cur.id)[cs===4?1:0];if(n>0&&total(v)>=limit(cur.id))return;v[i]=Math.max(0,Math.min(99,v[i]+n));const y=scrollY;vClass(cur,false);scrollTo(0,y);const btn=$(`[data-v="${d.v}"]`);if(btn&&!btn.disabled)btn.focus({preventScroll:true});else $(`[data-v="${i},${-n}"]`)?.focus({preventScroll:true});announce(total(v)+" von "+limit(cur.id)+" Stimmen.");return}
+  if(d.v){const[i,n]=d.v.split(",").map(Number);return setVote(i,V(cur.id)[cs===4?1:0][i]+n)}
   if(d.print)return doPrint(d.print==="alle"?X.map(sheet).join(""):sheet(by(d.print)));
   switch(d.act){
     case"next":return next();
@@ -853,11 +854,12 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
     case"close":return dlg.close();
     case"handover":return ask("Alles löschen und weitergeben?","<p>Alle Antworten und Notizen im Denkheft dieses Browsers sowie die Stimmen in diesem Tab werden gelöscht. Andere geöffnete Tabs, exportierte Dateien und Ausdrucke bleiben unberührt. Das lässt sich nicht rückgängig machen. Möchtest du etwas behalten, drucke oder speichere es vorher.</p>",'<button type="button" class="btn sec" data-act="close">Noch nicht</button><button type="button" class="btn danger" data-act="wipe">Alles löschen</button>');
     case"wipe":{const ok=wipe();cur=null;step=0;clearPrint();dlg.close();history.replaceState(null,"","#start");vStart();focusTop();return ask(ok?"Fertig":"Löschung nicht vollständig bestätigt",ok?"<p>Das Denkheft dieses Tabs und die zugänglichen gespeicherten Kopien wurden gelöscht. Schließe weitere Tabs und entferne bei Bedarf exportierte Dateien.</p>":"<p>"+esc(storageProblem)+"</p>",'<button type="button" class="btn" data-act="close">Neu anfangen</button>')}}});
+document.addEventListener("focusin",ev=>{if(ev.target.dataset?.n!==undefined)ev.target.select()});
 document.addEventListener("keydown",ev=>{if(!location.hash.startsWith("#klasse/")||!cur||dlg.open||ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.target.closest?.("input,textarea,select,button,a,[contenteditable=true]"))return;if(ev.key==="ArrowRight"||ev.key==="PageDown"){ev.preventDefault();goCs(cs+1)}if(ev.key==="ArrowLeft"||ev.key==="PageUp"){ev.preventDefault();goCs(cs-1)}});
 function route(){stopTimer();if(dlg.open)dlg.close();const[h,id]=location.hash.slice(1).split("/"),x=by(id);
   if(h==="main"){main.focus();return}
   cur=null;note="";
-  if(h==="experiment"&&x){const e=D[x.id];step=e?(e.done?3:e.last):0;return vExp(x)}
+  if(h==="experiment"&&x){const e=D[x.id];step=e?(e.done?0:e.last):0;return vExp(x)}
   if(h==="klasse"){if(x){cs=0;crole=0;return vClass(x)}return vClassList()}
   if(h==="heft")return vHeft();if(h==="lehrkraefte")return vTeach();
   vStart();if(h==="experimente")$("#experimente").scrollIntoView();else if(h==="start")focusTop()}
