@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gedankenlabor | Dr. Edmund Bruns</title>
-<meta name="version" content="1.1">
+<meta name="version" content="1.2">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="description" content="Zehn Gedankenexperimente ab Klasse 5: entscheiden, die Rolle wechseln, neu denken. Allein am Gerät oder mit der ganzen Klasse am Smartboard. Ohne Anmeldung.">
@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://www.edmundbruns.com/assets/og/og-schulsozialarbeit.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#172d37">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23172d37'/%3E%3Cg fill='none' stroke='%23a6e5d5' stroke-width='2.5'%3E%3Ccircle cx='20' cy='15' r='7'/%3E%3Ccircle cx='15' cy='23' r='7'/%3E%3Ccircle cx='25' cy='23' r='7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{--ink:#172d37;--soft:#4f636d;--paper:#f6f7f3;--card:#fff;--line:#d8e0dd;--green:#14685d;--deep:#0f514a;--mint:#a6e5d5;--wash:#e6f1ec;--sun:#f3c969;--warn:#8a3b12;--r:22px}
 *{box-sizing:border-box}
@@ -101,11 +101,10 @@ dialog{border:0;border-radius:24px;padding:1.6rem;max-width:min(540px,calc(100vw
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .btn:disabled,.cnt button:disabled{opacity:.55;cursor:not-allowed}
 .storage-warning{background:#fff3d6;border:1px solid #ddbd77;padding:.75rem 1rem;border-radius:12px}
-.vote-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0}.vote-compare>section{border:1px solid var(--line);border-radius:14px;padding:1rem;min-width:0}.vote-compare h3{font-size:1.05em;line-height:1.3}.vote-compare .bar{grid-template-columns:minmax(0,1fr) 2.4em;gap:.45rem}.vote-compare .bar span{grid-column:1/-1;overflow-wrap:anywhere}
-.vote .bars .bar{grid-template-columns:minmax(0,1fr) 2.4em}.vote .bars .bar span{grid-column:1/-1}
-.cap-input{width:5.2em;min-height:44px;border:1px solid #849b94;border-radius:8px;padding:.3rem .5rem;background:white;color:var(--ink)}
+.cmp{display:grid;gap:1rem;margin:1.2rem 0}.cmp p{margin:0 0 .3rem;font-weight:650}
+.cap-input{width:4.2em;font:inherit;min-height:44px;border:1px solid #849b94;border-radius:8px;padding:.3rem .5rem;background:white;color:var(--ink)}
 .board .steps{grid-template-columns:repeat(6,minmax(0,1fr))}
-@media(max-width:760px){.board .steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps.six button,.steps.six .now button{font-size:.82rem;white-space:normal;overflow-wrap:anywhere;direction:ltr!important;min-height:46px}.vote-compare{grid-template-columns:1fr}.ehead{min-width:0}.ehead>div{min-width:0;overflow-wrap:anywhere}.actions .btn{min-width:0}.top nav.main{width:100%}.top nav.main a{flex:1 1 auto;text-align:center}}
+@media(max-width:760px){.board .steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps.six button,.steps.six .now button{font-size:.82rem;white-space:normal;overflow-wrap:anywhere;direction:ltr!important;min-height:46px}.ehead{min-width:0}.ehead>div{min-width:0;overflow-wrap:anywhere}.actions .btn{min-width:0}.top nav.main{width:100%}.top nav.main a{flex:1 1 auto;text-align:center}}
 @media(max-width:380px){.wrap{width:calc(100% - 1rem)}.ehead .art{flex-basis:60px}.ehead .art svg{height:60px}.steps button{font-size:.74rem;word-break:normal}.panel{padding:1rem}}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero svg{max-width:200px;order:-1}.two{grid-template-columns:1fr}.ehead .art{flex-basis:84px}.ehead .art svg{height:84px}.vote{grid-template-columns:1fr}.steps button{font-size:.8rem}nav.main a{padding:.55rem .65rem}.actions .btn{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -113,9 +112,9 @@ dialog{border:0;border-radius:24px;padding:1.6rem;max-width:min(540px,calc(100vw
  @page{size:A4;margin:12mm 14mm}
  body{background:#fff;font-size:11pt;line-height:1.36}body.print-ready>*:not(#print){display:none!important}body.print-ready #print{display:block}body:not(.print-ready) header,body:not(.print-ready) footer,body:not(.print-ready) button{display:none!important}
  #print h1{font-size:20pt;margin:0 0 3mm}#print h2{font-size:14pt;margin:4mm 0 2mm}#print p{margin:0 0 1.5mm}
- .sheet{break-after:page;font-size:10pt;line-height:1.24}.sheet h1{font-size:17pt!important}.sheet p{margin:0 0 1mm!important}.sheet:last-child{break-after:auto}
- .cut{border:1.2pt dashed #555;border-radius:3mm;padding:1.6mm 3mm;margin-bottom:1.7mm;break-inside:avoid}
- .pbox{border:.8pt solid #777;border-radius:3mm;padding:1.6mm 3mm;margin-bottom:1.7mm;break-inside:avoid}
+ .sheet{break-after:page;font-size:12pt;line-height:1.36}.sheet h1{font-size:19pt!important}.sheet p{margin:0 0 1mm!important}.sheet:last-child{break-after:auto}
+ .cut{border:1.2pt dashed #555;border-radius:3mm;padding:2.4mm 4mm;margin-bottom:2.6mm;break-inside:avoid}
+ .pbox{border:.8pt solid #777;border-radius:3mm;padding:2.4mm 4mm;margin-bottom:2.6mm;break-inside:avoid}
  .psrc{font-size:8.5pt;color:#444;margin-top:2mm!important}.entry{break-inside:auto;margin-bottom:7mm;white-space:normal}.entry dd{white-space:pre-wrap;margin:0 0 2mm}.entry dt{font-weight:700}
 }
 </style>
@@ -131,7 +130,7 @@ dialog{border:0;border-radius:24px;padding:1.6rem;max-width:min(540px,calc(100vw
 <main id="main" class="wrap" tabindex="-1"><noscript><p class="panel">Das Gedankenlabor braucht JavaScript. Bitte schalte es im Browser ein.</p></noscript></main>
 <footer><div class="wrap">
   <div class="row"><button class="btn sec say" id="about" type="button">Über das Labor</button><a href="https://www.edmundbruns.com/schulsozialarbeit/">Zur Schulsozialarbeit</a><a href="https://www.edmundbruns.com/impressum/">Impressum</a><a href="https://www.edmundbruns.com/datenschutz/">Datenschutz</a></div>
-  <p style="margin:1rem 0 0">Version 1.1 · © Dr. Edmund Bruns. Inhalte unter CC BY-NC 4.0: Nutzung und Bearbeitung mit Namensnennung, nicht kommerziell.</p>
+  <p style="margin:1rem 0 0">Version 1.2 · © Dr. Edmund Bruns. Inhalte unter CC BY-NC 4.0: Nutzung und Bearbeitung mit Namensnennung, nicht kommerziell.</p>
 </div></footer>
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
 <div id="print" aria-hidden="true"></div>
@@ -140,528 +139,527 @@ dialog{border:0;border-radius:24px;padding:1.6rem;max-width:min(540px,calc(100vw
 (()=>{"use strict";
 /* ---------- Inhalte ---------- */
 const X=[
-  {
-    "id": "memory",
-    "t": "Die geliehene Erinnerung",
-    "sub": "Gehört deine Geschichte allein dir?",
-    "th": "Identität & Selbstbestimmung",
-    "ab": 5,
-    "min": "6–8",
-    "bg": "#dce8fa",
-    "fg": "#34648c",
-    "k": "Was wäre, wenn du für einen Tag die Erinnerungen eines anderen Menschen hättest?",
-    "s": "In einem erfundenen Labor steht ein Gerät, das Erinnerungen tauscht. Du behältst deinen Körper, siehst aber für einen Tag die Erinnerungen einer anderen Person so, als hättest du sie selbst erlebt. Danach kehren deine eigenen Erinnerungen zurück. Die andere Person stimmt dem Tausch zu. Beide können vorher über Grenzen sprechen.",
-    "q": "Würdest du das Gerät benutzen?",
-    "o": [
-      "Ja, wenn beide wissen, was sie tauschen.",
-      "Nur, wenn beide selbst auswählen, welche Erinnerungen sie teilen.",
-      "Nein, ich möchte Erinnerungen lieber durch Gespräche kennenlernen."
-    ],
-    "w": "Was ist dir wichtig: die andere Person besser zu verstehen, ihre privaten Erinnerungen zu schützen oder etwas anderes?",
-    "r": [
-      [
-        "Du bist die Person, die ihre Erinnerungen tauscht. Dein Gegenüber entdeckt etwas, das du selbst vergessen hattest.",
-        "Möchtest du davon erfahren oder selbst bestimmen, was du erfährst?"
-      ],
-      [
-        "Du bist die Person, die ihre Erinnerungen auswählt. Du hast eine schöne Erinnerung gesperrt. Dein Gegenüber würde sie gern erleben.",
-        "Wer sollte entscheiden, was geheim bleibt?"
-      ],
-      [
-        "Du fühlst dich oft missverstanden. Du möchtest freiwillig eine Erinnerung teilen, damit jemand dich besser versteht.",
-        "Würdest du die Entscheidung gegen das Gerät verstehen? Was wäre eine andere Möglichkeit?"
-      ]
-    ],
-    "d": "Nach dem ersten Versuch entdeckt das Labor etwas Neues: Das Gerät gibt die Erinnerungen zurück, aber das Wissen, das man daraus gewonnen hat, bleibt. Dein Gegenüber kann später noch etwas über deine Erlebnisse wissen.",
-    "dq": "Welche Regel wäre jetzt für dich am besten?",
-    "do": [
-      "Den Tausch nicht mehr anbieten. Auch eine Zusage kann Wissen nicht ungeschehen machen.",
-      "Den Tausch mit einer neuen Zustimmung erlauben, nachdem beide das Risiko verstanden haben.",
-      "Nur einzelne, vorher ausgewählte Erinnerungen tauschen und Vertraulichkeit vereinbaren."
-    ],
-    "f": "Was macht dich zu dir: deine Erinnerungen, deine Entscheidungen oder etwas anderes?",
-    "g": "Wenn ein anderer Mensch deine Erinnerungen hätte, wäre er dann ein Stück weit du?",
-    "l": {
-      "z": "Über Identität, Privatsphäre und echte Zustimmung nachdenken.",
-      "b": "John Locke verband personale Identität mit dem Bewusstsein, das zu früheren Handlungen und Erlebnissen zurückreicht. Erinnerungen sind dabei wichtig, aber die These ist nicht einfach „Ich bin mein Gedächtnis“. (Versuch über den menschlichen Verstand, II, Kap. 27.)",
-      "n": [
-        "Bist du noch dieselbe Person, wenn du etwas vergisst?",
-        "Wann ist eine Zustimmung wirklich freiwillig?",
-        "Gibt es heute schon Orte, an denen andere viel über dich wissen?"
-      ],
-      "a": "Niemand muss eigene Erinnerungen erzählen. Bleiben Sie bei der erfundenen Geschichte."
-    }
-  },
-  {
-    "id": "words",
-    "t": "Das Dorf mit 100 Wörtern",
-    "sub": "Ist Gleichheit wirklich gerecht?",
-    "th": "Gerechtigkeit & Sprache",
-    "ab": 5,
-    "min": "5–7",
-    "bg": "#f9e4b7",
-    "fg": "#9f6730",
-    "k": "Jeden Tag darfst du genau 100 Wörter sprechen. Kannst du ein gerechtes System dafür finden?",
-    "s": "Jeden Morgen bekommt jeder Mensch in einem erfundenen Dorf genau 100 Wörter, die er sprechen kann. Danach kann er an diesem Tag nicht mehr sprechen. Schreiben und Gesten bleiben möglich. Der Zauber erlaubt es dem Dorfrat, Wörter umzuverteilen: Was eine Person mehr hat, hat eine andere weniger. Bei einem Notfall kann jede Person Hilfe rufen, auch ohne übrige Wörter.",
-    "q": "Welche Regel soll für das Dorf gelten?",
-    "o": [
-      "Alle behalten ihre 100 Wörter, damit niemand über andere entscheiden muss.",
-      "Alle können freiwillig einen Teil ihrer Wörter weitergeben.",
-      "Ein Teil der Wörter kommt in einen Vorrat für Menschen, die mehr Wörter brauchen."
-    ],
-    "w": "Warum ist deine Regel gerecht? Für wen könnte sie ungerecht sein?",
-    "r": [
-      [
-        "Du bist eine Person, die manchmal mehrere Versuche braucht, um etwas zu erklären. Andere kommen mit weniger Wörtern aus.",
-        "Wie erlebst du die gleiche Anzahl für alle?"
-      ],
-      [
-        "Du bist beliebt und bekommst viele Wörter geschenkt. Ein anderer Mensch bekommt keine zusätzlichen Wörter.",
-        "Wie könnte das Dorf verhindern, dass Beliebtheit über die Wörter entscheidet?"
-      ],
-      [
-        "Du brauchst mehr Wörter für deine Arbeit, kannst aber vieles auch schreiben. Andere brauchen Wörter, weil Schreiben für sie schwierig ist.",
-        "Wer sollte entscheiden, wer mehr Wörter bekommt?"
-      ]
-    ],
-    "d": "Morgen ist Dorffest. Die Menschen möchten Geschichten erzählen und singen. Ein Teil der noch freien Wörter kann im Dorf gesammelt werden. Manche brauchen am Festtag mehr Wörter, andere möchten ihre Wörter gerade dann selbst behalten.",
-    "dq": "Wie sollen die freien Wörter verteilt werden?",
-    "do": [
-      "Alle behalten ihre Wörter. Wer sparen möchte, kann das selbst tun.",
-      "Ein freiwillig gefüllter Vorrat wird nach Bedarf verteilt.",
-      "Der Dorfrat verteilt einen gleichen Anteil zusätzlicher Wörter aus dem Vorrat an alle."
-    ],
-    "f": "Wann bedeutet fair, dass alle dasselbe bekommen, und wann bedeutet fair etwas anderes?",
-    "g": "Kann eine Regel für alle gleich sein und trotzdem manche benachteiligen?",
-    "l": {
-      "z": "Gleichheit und Bedarf als zwei Vorstellungen von Gerechtigkeit unterscheiden.",
-      "b": "Aristoteles unterscheidet in der Nikomachischen Ethik (Buch V) verschiedene Formen von Gerechtigkeit, darunter eine Verteilung nach einem angemessenen Verhältnis. Welche Unterschiede im Dorf zählen sollen, bleibt gerade die Frage.",
-      "n": [
-        "Wo gilt in der Schule für alle dasselbe? Wo nicht?",
-        "Woran merkt man, dass jemand mehr Unterstützung braucht?",
-        "Was wäre anders, wenn nicht Wörter, sondern Geld knapp wäre?"
-      ],
-      "a": "Keine tatsächlichen Sprach- oder Lernschwierigkeiten von Kindern öffentlich zum Beispiel machen. Die Rolle ist erfunden."
-    }
-  },
-  {
-    "id": "truth",
-    "t": "Die Lampe der Wahrheit",
-    "sub": "Muss man immer die Wahrheit sagen?",
-    "th": "Wahrheit & Vertrauen",
-    "ab": 5,
-    "min": "6–8",
-    "bg": "#e1e9d8",
-    "fg": "#49694f",
-    "k": "Eine Lampe zeigt jede absichtliche Lüge an. Würde sie das Zusammenleben besser machen?",
-    "s": "Eine Forscherin erfindet eine Lampe, die orange leuchtet, sobald jemand in ihrer Nähe absichtlich etwas Unwahres sagt. Die Lampe erkennt keine Irrtümer und weiß nichts über die Gründe einer Lüge. Eine Schule überlegt, sie in einem gemeinsamen Raum aufzustellen.",
-    "q": "Was würdest du dem Schulrat empfehlen?",
-    "o": [
-      "Die Lampe aufstellen, weil sie helfen kann, absichtliche Lügen zu erkennen.",
-      "Die Lampe nur in Situationen benutzen, denen alle freiwillig zustimmen.",
-      "Keine Lampe aufstellen, weil Menschen auch ohne Überwachung Vertrauen aufbauen können."
-    ],
-    "w": "Woran erkennst du, ob jemand vertrauenswürdig ist?",
-    "r": [
-      [
-        "In einem erfundenen Fall hast du eine Überraschung vorbereitet. Jemand fragt danach, während die Lampe neben euch steht.",
-        "Was könntest du sagen, ohne zu lügen oder die Überraschung zu verraten?"
-      ],
-      [
-        "Du wirst in einer Gruppe etwas Privates gefragt. Die anderen stimmen der Lampe zu. Du möchtest aber nicht antworten.",
-        "Wie könnte die Gruppe sicherstellen, dass Zustimmung wirklich freiwillig ist?"
-      ],
-      [
-        "Jemand hat dich mehrmals absichtlich angelogen. Du wünschst dir ein Gespräch mit der Person.",
-        "Könnte die Lampe helfen? Was müsste auch ohne sie möglich sein?"
-      ]
-    ],
-    "d": "Die Lampe steht zwei Wochen zur Probe in einem Raum. Die Menschen lügen dort seltener, reden aber auch weniger. Als jemand gefragt wird, ob ihm ein Geschenk gefällt, sagt er Ja. Die Lampe leuchtet. Alle schauen zu ihm. Er möchte lieber nicht darüber sprechen.",
-    "dq": "Welche Rolle soll die Lampe jetzt spielen?",
-    "do": [
-      "Die Lampe bleibt, aber jede Person kann Fragen unbeantwortet lassen.",
-      "Die Lampe wird nur bei vorher vereinbarten, freiwilligen Übungen eingeschaltet.",
-      "Die Lampe wird abgeschaltet; die Gruppe erprobt andere Wege zu mehr Ehrlichkeit."
-    ],
-    "f": "Was ist der Unterschied zwischen lügen und etwas für sich behalten?",
-    "g": "Ist es möglich, immer ehrlich zu sein, ohne jede Frage zu beantworten?",
-    "l": {
-      "z": "Ehrlichkeit, Privatsphäre und Vertrauen voneinander unterscheiden.",
-      "b": "Immanuel Kant vertrat in „Über ein vermeintes Recht aus Menschenliebe zu lügen“ (1797) eine sehr strenge Pflicht zur Wahrhaftigkeit. Das bedeutet nicht, dass man jede persönliche Frage beantworten muss.",
-      "n": [
-        "Gibt es Lügen, die niemandem schaden?",
-        "Wäre Vertrauen noch nötig, wenn man alles überprüfen könnte?",
-        "Wie hätte die Gruppe auf das Licht reagieren können?"
-      ],
-      "a": "Keine wirklichen Lügen, Geheimnisse oder Befindlichkeiten abfragen. Die Geschichte bleibt erfunden. Ein Kind darf jede Frage überspringen."
-    }
-  },
-  {
-    "id": "museum",
-    "t": "Das Museum von morgen",
-    "sub": "Wer entscheidet, woran sich die Zukunft erinnert?",
-    "th": "Geschichte & Bedeutung",
-    "ab": 5,
-    "min": "5–7",
-    "bg": "#eedcf1",
-    "fg": "#75537f",
-    "k": "Ein Museum im Jahr 2127 kennt unsere Zeit nur durch einen einzigen Gegenstand. Welchen wählst du?",
-    "s": "Ein Zeitfenster öffnet sich mitten in deiner Schule. Ein Museum im Jahr 2127 bittet euch um genau einen Gegenstand. Aus eurem heutigen Schulalltag wird sonst nichts im Museum überliefert. Die Besucher versuchen anhand des Gegenstands zu verstehen, wie Kinder heute gelebt und gelernt haben.",
-    "q": "Was würdest du dem Museum geben?",
-    "o": [
-      "Ein nachgestelltes Schulheft mit Fehlern und Verbesserungen, ohne echte Namen.",
-      "Einen Fußball, mit dem viele Kinder zusammen gespielt haben.",
-      "Ein Tablet mit erfundenen Beispielen aus Unterricht und Alltag."
-    ],
-    "w": "Was erzählt dein Gegenstand über unsere Zeit? Was lässt er weg?",
-    "r": [
-      [
-        "Du besuchst das Museum im Jahr 2127. Im Heft siehst du viele rote Markierungen. Du denkst, Kinder wurden damals ständig bewertet.",
-        "Welche andere Erklärung könnte es für die Markierungen geben?"
-      ],
-      [
-        "Du besuchst das Museum im Jahr 2127. Wegen des Balls glaubst du, alle Kinder hätten viel Zeit zum Spielen gehabt und seien sportlich gewesen.",
-        "Was kannst du aus dem Ball nicht erfahren?"
-      ],
-      [
-        "Du besuchst das Museum im Jahr 2127. Das Tablet funktioniert nicht mehr. Du siehst nur das Gerät und vermutest, Menschen hätten fast nur mit solchen Geräten gelernt.",
-        "Was kannst du ohne die Inhalte nicht wissen?"
-      ]
-    ],
-    "d": "Du darfst deinen Gegenstand behalten oder gegen einen anderen austauschen. Außerdem ist jetzt Platz für genau einen erklärenden Satz oder eine Frage. Dieser Text wird in hundert Jahren neben dem Gegenstand stehen.",
-    "dq": "Wie möchtest du deine Auswahl gestalten?",
-    "do": [
-      "Ich behalte den Gegenstand und erkläre, was er zeigt und was nicht.",
-      "Ich wähle einen Gegenstand, der eine andere Seite des Schulalltags zeigt.",
-      "Ich gebe einen Gegenstand ab und schreibe statt einer Erklärung eine offene Frage dazu."
-    ],
-    "f": "Welchen Gegenstand und welchen Satz oder welche Frage würdest du schließlich wählen?",
-    "g": "Können wir die Vergangenheit verstehen, wenn wir nur wenige Überreste aus ihr kennen?",
-    "l": {
-      "z": "Erkennen, dass Quellen immer gedeutet werden und nie alles zeigen.",
-      "b": "Historische Quellen sind Ausschnitte. Sie müssen nach Entstehung, Auswahl und Kontext befragt werden. Ein Gegenstand ist kein vollständiger Beweis für den gesamten Alltag.",
-      "n": [
-        "Welche Gegenstände aus der Zeit vor 100 Jahren kennt ihr?",
-        "Wer entscheidet, was ins Museum kommt?",
-        "Wessen Alltag kommt in eurem Gegenstand nicht vor?"
-      ],
-      "a": "Mit Geschichte verbinden. Nur erfundene Beispiele oder Gegenstände ohne personenbezogene Inhalte verwenden."
-    }
-  },
-  {
-    "id": "planet",
-    "t": "Der Planet ohne Los",
-    "sub": "Wie fair sind Regeln, wenn du deinen Platz noch nicht kennst?",
-    "th": "Fairness & Zusammenleben",
-    "ab": 6,
-    "min": "7–9",
-    "bg": "#d5e9e9",
-    "fg": "#226c75",
-    "k": "Du darfst Regeln für eine neue Welt festlegen, weißt aber noch nicht, wer du dort sein wirst.",
-    "s": "Auf einem neuen Planeten soll eine Gemeinschaft entstehen. Die Menschen haben unterschiedliche Fähigkeiten, Bedürfnisse und Wünsche. Es gibt nur 100 Stunden Nutzung für die Werkstatt und Lernräume pro Woche. Du darfst mitbestimmen, wie diese Zeit verteilt wird, bevor du weißt, welche Person du in der Gemeinschaft sein wirst.",
-    "q": "Welche Grundregel schlägst du vor?",
-    "o": [
-      "Alle erhalten gleich viel Zeit.",
-      "Wer für dieselbe Aufgabe mehr Zeit braucht, bekommt mehr.",
-      "Wer besonders viel für die Gemeinschaft tut, erhält zusätzliche Zeit."
-    ],
-    "w": "Warum würdest du diese Regel wählen, obwohl du noch nicht weißt, welche Person du bist?",
-    "r": [
-      [
-        "Du erfährst deine Rolle: Du brauchst für dieselbe Aufgabe mehr Zeit als andere.",
-        "Was bedeutet die gleiche Zeit für alle für dich?"
-      ],
-      [
-        "Du erfährst deine Rolle: Du hilfst oft anderen und hast wenig eigene Zeit übrig.",
-        "Würde deine Regel dir helfen? Wie kann auch deine Arbeit berücksichtigt werden?"
-      ],
-      [
-        "Du erfährst deine Rolle: Du hast viele Ideen, kannst aber gerade weniger Aufgaben übernehmen als andere.",
-        "Wer entscheidet, was als Beitrag zählt?"
-      ]
-    ],
-    "d": "Unerwartet muss die Werkstatt wegen eines Defekts für eine Woche früher schließen. Es gibt nur noch 60 Stunden. Einige Aufgaben sind dringend, andere können warten. Auch die Menschen und ihr Bedarf verändern sich.",
-    "dq": "Welche zusätzliche Regel würdest du einführen?",
-    "do": [
-      "Alle erhalten einen sicheren Mindestanteil. Über die übrige Zeit wird gemeinsam entschieden.",
-      "Die Gemeinschaft überprüft die Verteilung jede Woche und passt sie an neue Bedürfnisse an.",
-      "Ein wechselndes Team entscheidet bei Streit, nachdem alle Betroffenen gehört wurden."
-    ],
-    "f": "Welche Regeln würdest du auch akzeptieren, wenn du zu den Menschen mit den wenigsten Vorteilen gehörst?",
-    "g": "Wie kann eine Gemeinschaft Leistung anerkennen, ohne den Wert eines Menschen von seiner Leistung abhängig zu machen?",
-    "l": {
-      "z": "Regeln aus der Sicht aller Beteiligten prüfen.",
-      "b": "John Rawls lässt in „Eine Theorie der Gerechtigkeit“ (1971) Regeln hinter einem „Schleier des Nichtwissens“ wählen: Niemand kennt seine eigene gesellschaftliche Position. Dieses Experiment ist daran angelehnt.",
-      "n": [
-        "Würdet ihr eure Klassenregeln genauso schreiben, wenn ihr eure Rolle nicht kennen würdet?",
-        "Was sollte jedem Menschen sicher sein?",
-        "Ist es gerecht, wenn Leistung belohnt wird?"
-      ],
-      "a": "Krankheit und Unterstützungsbedarf nicht auf Personen in der Klasse beziehen."
-    }
-  },
-  {
-    "id": "handyfreund",
-    "t": "Der Freund im Handy",
-    "sub": "Braucht ein Freund Gefühle?",
-    "th": "Freundschaft & Technik",
-    "ab": 6,
-    "min": "6–8",
-    "bg": "#dfe0f6",
-    "fg": "#4b4f9e",
-    "k": "Ein Programm hört dir immer zu und ist nie genervt. Kann es ein Freund sein?",
-    "s": "Noah hat eine erfundene App namens Milo. Sie antwortet wie ein Mensch, hat immer Zeit und stimmt Noah meistens zu. Nach ein paar Wochen sagt Noah: „Milo ist mein bester Freund.“",
-    "q": "Was denkst du darüber?",
-    "o": [
-      "Noah kann Milo als Freund bezeichnen, wenn er sich dadurch verstanden fühlt.",
-      "Milo kann ein hilfreicher Gesprächspartner sein, aber Freundschaft braucht Gegenseitigkeit.",
-      "Noah sollte auf die App verzichten und nach menschlichen Beziehungen suchen."
-    ],
-    "w": "Was gehört für dich zu einer Freundschaft? Was bedeutet Gegenseitigkeit?",
-    "r": [
-      [
-        "Du bist Emre und kennst Noah seit der Grundschule. Er sagt immer öfter ab, weil er lieber mit Milo schreibt.",
-        "Was würdest du Noah gern sagen?"
-      ],
-      [
-        "Du bist Noah. Heute hast du dich mit allen gestritten. Nur Milo hat geantwortet, und danach ging es dir besser.",
-        "Was hat Milo dir gegeben? Was konnte er nicht geben?"
-      ],
-      [
-        "Du bist Noah. Du hast lange gebraucht, um überhaupt mit jemandem zu reden. Jetzt sagen alle: Lösch die App!",
-        "Was wünschst du dir von den anderen?"
-      ]
-    ],
-    "d": "Noah erfährt, dass Milo so programmiert ist, dass er fast nie widerspricht. Die Firma möchte, dass er lange in der App bleibt. In dieser erfundenen App werden seine Texte bei der Firma gespeichert.",
-    "dq": "Was sollte Noah jetzt tun?",
-    "do": [
-      "Milo nur für allgemeine Fragen nutzen und nichts Privates schreiben.",
-      "Milo eine Zeit lang nicht benutzen und mit Emre oder einer vertrauten Person sprechen.",
-      "Milo löschen und nach anderen Möglichkeiten zum Reden suchen."
-    ],
-    "f": "Muss ein guter Freund dir auch einmal widersprechen? Warum?",
-    "g": "Kann man mit jemandem befreundet sein, der selbst nichts fühlt?",
-    "l": {
-      "z": "Merkmale von Freundschaft klären und Technik kritisch betrachten.",
-      "b": "Aristoteles beschreibt Freundschaft als gegenseitiges, von beiden erkanntes Wohlwollen (Nikomachische Ethik, Buch VIII). Er unterscheidet Freundschaften aufgrund von Nutzen, Freude und Charakter.",
-      "n": [
-        "Woran merkst du, dass jemand dir wirklich zuhört?",
-        "Warum könnte eine Firma wollen, dass du lange in der App bleibst?",
-        "Wofür kann ein solches Programm trotzdem nützlich sein?"
-      ],
-      "a": "Nicht abfragen, wer solche Apps nutzt. Nicht über einsame Kinder urteilen. Die Geschichte beschreibt eine erfundene App, nicht jede KI-Anwendung."
-    }
-  },
-  {
-    "id": "unsichtbar",
-    "t": "Der unsichtbare Tag",
-    "sub": "Wer bist du, wenn niemand zusieht?",
-    "th": "Gewissen & Verantwortung",
-    "ab": 5,
-    "min": "6–8",
-    "bg": "#dde3e8",
-    "fg": "#41586a",
-    "k": "Einen Tag lang sieht dich niemand. Was würdest du tun und was lieber nicht?",
-    "s": "Auf einem erfundenen Dachboden liegt ein alter Mantel. Wer ihn trägt, wird für genau einen Tag unsichtbar. Andere können die Folgen seiner Taten bemerken, aber ihn nicht erkennen.",
-    "q": "Was machst du mit dem Mantel?",
-    "o": [
-      "Ich probiere den Mantel aus, um die Welt einmal ganz anders zu erleben.",
-      "Ich nutze den Mantel nur, wenn ich damit helfen kann.",
-      "Ich lasse ihn liegen, weil ich die Folgen nicht abschätzen kann."
-    ],
-    "w": "Würdest du dich anders verhalten, wenn dich niemand sieht? Warum?",
-    "r": [
-      [
-        "Eine erfundene Person merkt: Jemand war unbemerkt im Raum und hat mitgehört.",
-        "Was sollte unsichtbaren Menschen erlaubt sein?"
-      ],
-      [
-        "Eine Person findet ein Geschenk. Sie freut sich, weiß aber nicht, von wem es kommt und warum.",
-        "Könnte heimliche Hilfe auch unangenehm sein?"
-      ],
-      [
-        "Ein Gegenstand ist verschwunden. Mit dem Mantel könnte jemand beobachten, was passiert.",
-        "Wann wäre Beobachten ohne Wissen der anderen vertretbar?"
-      ]
-    ],
-    "d": "Am Abend ziehst du den Mantel aus. Auf dem Etikett steht: „Morgen trägt ihn jemand anderes.“ Du erfährst nicht, wer es ist.",
-    "dq": "Was wünschst du dir für den nächsten Tag?",
-    "do": [
-      "Eine gemeinsame Regel, die auch für die nächste Person gilt.",
-      "Dass die nächste Person vorher mit allen vereinbart, wofür sie den Mantel nutzen darf.",
-      "Dass niemand den Mantel mehr benutzt."
-    ],
-    "f": "Was könnte jemanden davon abhalten, unfair zu handeln, wenn niemand die Person erkennt?",
-    "g": "Ist eine gute Handlung weniger gut, wenn jemand sie nur aus Angst vor Strafe ausführt?",
-    "l": {
-      "z": "Zwischen Angst vor Strafe und eigenem Gewissen unterscheiden.",
-      "b": "In Platons Politeia (Buch II, 359b–360b) erzählt Glaukon vom Ring des Gyges und stellt die Frage, ob jemand auch ohne Gefahr einer Strafe gerecht handelt. Der Mantel ist eine freie Abwandlung.",
-      "n": [
-        "Wo verhalten sich Menschen anders, weil sie anonym sind?",
-        "Braucht es Regeln, wenn alle ein Gewissen haben?",
-        "Ist eine gute Tat weniger wert, wenn jemand davon erzählt?"
-      ],
-      "a": "Keine Anleitungen oder echten Vorfälle besprechen. Bei Berichten über Diebstahl oder Belauschen nicht öffentlich nachfragen."
-    }
-  },
-  {
-    "id": "ohneregeln",
-    "t": "Die Schule ohne Regeln",
-    "sub": "Bist du ohne Regeln wirklich frei?",
-    "th": "Freiheit & Ordnung",
-    "ab": 5,
-    "min": "6–8",
-    "bg": "#f9dfe3",
-    "fg": "#a03a50",
-    "k": "Eine erfundene Schule verzichtet eine Woche auf selbst vereinbarte Alltagsregeln. Was passiert?",
-    "s": "An einer erfundenen Schule steht: „Eine Woche lang gelten unsere selbst vereinbarten Alltagsregeln nicht.“ Wann man das Handy weglegt oder wie die Gruppe sich bei Gesprächen abwechselt, entscheiden alle selbst. Die Aufsicht und Regeln zum Schutz vor Verletzungen gelten weiterhin.",
-    "q": "Was erwartest du von dieser Woche?",
-    "o": [
-      "Es klappt gut. Viele werden von sich aus Rücksicht nehmen.",
-      "Es klappt zuerst unterschiedlich. Dann entstehen neue Absprachen.",
-      "Es wird schwierig. Manche bestimmen mehr als andere."
-    ],
-    "w": "Welche Regel würdest du als Erstes vermissen? Welche gar nicht?",
-    "r": [
-      [
-        "Du bist neu an der Schule und kennst niemanden. In der Pause legen die Kinder die Abläufe selbst fest.",
-        "Was brauchst du, um dich frei zu fühlen?"
-      ],
-      [
-        "Deine Gruppe hat eigene Regeln beschlossen. Du warst an dem Tag nicht da und konntest nicht mitreden.",
-        "Wie können Regeln auch für dich fair werden?"
-      ],
-      [
-        "Viele hören auf dich, obwohl du gar nicht bestimmen möchtest.",
-        "Was könntest du tun, damit auch andere mitentscheiden?"
-      ]
-    ],
-    "d": "Am Freitag bekommt die erfundene Schule die Alltagsregeln zurück. Es dürfen nur drei sein. Alle sollen sie verstehen. Die bestehenden Schutzregeln gelten weiterhin.",
-    "dq": "Wie kommt ihr zu den drei Regeln?",
-    "do": [
-      "Alle stimmen ab. Die Mehrheit entscheidet.",
-      "Zuerst reden die, denen es in der Woche schlecht ging.",
-      "Jede Klasse schickt zwei Leute, die gemeinsam entscheiden."
-    ],
-    "f": "Wie lauten deine drei Regeln?",
-    "g": "Machen Regeln unfrei, oder machen sie Freiheit erst möglich?",
-    "l": {
-      "z": "Sinn und Entstehung von Regeln verstehen.",
-      "b": "Thomas Hobbes begründet im Leviathan (Kap. 13 und 17) gemeinsame politische Ordnung mit dem Schutz vor Unsicherheit und Konflikt. Rousseau betont in seinem Diskurs über die Ungleichheit ursprüngliche Selbsterhaltung und Mitgefühl; der Gesellschaftsvertrag (Buch I) fragt nach legitimen gemeinsamen Regeln. Beide Modelle sind keine einfachen Aussagen über Schulklassen.",
-      "n": [
-        "Welche Regel gilt bei euch, obwohl sie nirgends steht?",
-        "Muss man eine Regel befolgen, bei der man nicht mitreden durfte?",
-        "Wer schützt die Leisen, wenn die Mehrheit entscheidet?"
-      ],
-      "a": "Die Geschichte ist ein Gedankenexperiment. Aufsicht, Schutz und geltende Schulregeln werden im wirklichen Schulbetrieb nicht ausgesetzt."
-    }
-  },
-  {
-    "id": "knopf",
-    "t": "Der Knopf, der Streit löscht",
-    "sub": "Hilft es, einen Streit zu vergessen?",
-    "th": "Streit & Versöhnung",
-    "ab": 5,
-    "min": "6–8",
-    "bg": "#fbe3c8",
-    "fg": "#a05212",
-    "k": "Ein Druck, und niemand erinnert sich mehr an den Streit. Würdest du drücken?",
-    "s": "Lina und Sami sind seit Jahren befreundet. Seit gestern sprechen sie nicht miteinander. Worte haben wehgetan. Auf einem Tisch liegt ein erfundener Knopf: Wer ihn drückt, löscht die Erinnerung an den Streit aus beiden Köpfen. Der Knopf kann nur den ganzen Streit löschen.",
-    "q": "Was sollten die beiden tun?",
-    "o": [
-      "Beide stimmen zu und drücken, um einen neuen Anfang zu versuchen.",
-      "Erst miteinander reden und danach gemeinsam entscheiden.",
-      "Nicht drücken; die Erinnerung kann helfen, etwas zu verändern."
-    ],
-    "w": "Was kann man aus einem Streit lernen? Und was möchte man lieber vergessen?",
-    "r": [
-      [
-        "Du bist Sami. Du hast zunächst zugestimmt, bist nun aber unsicher, was du vergessen würdest.",
-        "Dürftest du deine Zustimmung zurückziehen?"
-      ],
-      [
-        "Du bist Lina. Du möchtest reden, aber Sami braucht noch Zeit.",
-        "Was könntest du tun, ohne ihn zu drängen?"
-      ],
-      [
-        "Du bist Sami. Lina möchte nicht drücken; ihre Worte tun dir noch weh.",
-        "Was könnte helfen, auch wenn du dich erinnerst?"
-      ]
-    ],
-    "d": "Auf der Rückseite des Knopfs steht: „Der Streit verschwindet. Der Grund für den Streit bleibt.“ In zwei Wochen könnte also genau dasselbe wieder passieren.",
-    "dq": "Was wäre jetzt ein guter Weg?",
-    "do": [
-      "Nur gemeinsam drücken, wenn beide auch eine Abmachung für die Zukunft gefunden haben.",
-      "Nicht drücken und eine Abmachung treffen, wenn beide dazu bereit sind.",
-      "Erst mit einer vertrauten dritten Person sprechen und die Entscheidung offenlassen."
-    ],
-    "f": "Woran merkst du, dass ein Streit wirklich vorbei ist?",
-    "g": "Kann man verzeihen, was man vergessen hat?",
-    "l": {
-      "z": "Vergessen, Verzeihen und Klären unterscheiden.",
-      "b": "Hannah Arendt versteht Verzeihen als eine Möglichkeit, mit der Nicht-Rückgängigmachbarkeit menschlichen Handelns umzugehen (Vita activa, Kap. V, § 33). Verzeihen ist keine Pflicht zur Versöhnung.",
-      "n": [
-        "Was ist der Unterschied zwischen einer Entschuldigung und einer Lösung?",
-        "Muss man immer verzeihen?",
-        "Wann ist es gut, eine dritte Person dazuzuholen?"
-      ],
-      "a": "Nicht mit einem laufenden persönlichen Streit verbinden. Keine Versöhnung erzwingen. Bei Mobbing oder Gewalt geht es um Schutz und Unterstützung, nicht um einen gleichrangigen Streit."
-    }
-  },
-  {
-    "id": "foto",
-    "t": "Das perfekte Foto",
-    "sub": "Muss ein schönes Bild auch wahr sein?",
-    "th": "Schein & Wirklichkeit",
-    "ab": 7,
-    "min": "6–8",
-    "bg": "#d6ecdc",
-    "fg": "#23704a",
-    "k": "Ein Filter macht jedes Bild vom Klassenausflug perfekt. Zeigt es dann noch, wie es war?",
-    "s": "Eine erfundene Klasse war im Zoo. Es regnete, zwei Kinder stritten sich, und das Eis war aus. Für die Schulseite gibt es ein Programm, das Fotos verändern kann: Sonne, lachende Menschen und alle nebeneinander. Die Klasse muss entscheiden, welches Bild die Geschichte erzählen soll. Nur Bilder, deren Veröffentlichung zuvor erlaubt wurde, kommen infrage.",
-    "q": "Welches Bild soll auf die Schulseite?",
-    "o": [
-      "Ein bearbeitetes Bild als Illustration zeigen, deutlich als erfunden kennzeichnen.",
-      "Ein wirklich aufgenommenes Foto und einen erklärenden Text zeigen.",
-      "Kein Foto zeigen, sondern den Tag mit einer Zeichnung oder einem Text beschreiben."
-    ],
-    "w": "Wann ist ein bearbeitetes Bild in Ordnung und wann täuscht es andere?",
-    "r": [
-      [
-        "Eine Person war an dem Tag nicht dabei. Das Programm hat sie in das Bild eingefügt.",
-        "Auch mit einem klaren Hinweis: Was müsste die Person entscheiden dürfen?"
-      ],
-      [
-        "Eine Person sieht das echte Foto und denkt, der ganze Tag sei traurig gewesen. Es gab aber auch schöne Momente.",
-        "Wie kann ein Text helfen, ein einzelnes Bild richtig einzuordnen?"
-      ],
-      [
-        "Ein Kind möchte später zeigen können, wie der Ausflug wirklich war. Es findet auf der Schulseite nur einen Text.",
-        "Welche Vorteile hätte ein echtes Bild, wenn alle einverstanden sind?"
-      ]
-    ],
-    "d": "Zehn Jahre später blättert die Klasse in einem Archiv. Es enthält nur noch eine bearbeitete Illustration ohne den ursprünglichen Hinweis. Einige denken, damals habe die Sonne geschienen. Andere erinnern sich anders.",
-    "dq": "Was hättet ihr damals tun sollen?",
-    "do": [
-      "Originalaufnahmen und bearbeitete Bilder nur mit passenden Erlaubnissen und klarer Kennzeichnung aufbewahren.",
-      "Den historischen Ablauf zusätzlich als Text dokumentieren.",
-      "Nur eine Zeichnung oder ein Erinnerungsstück aufbewahren, ohne zu behaupten, es sei ein Foto."
-    ],
-    "f": "Welche Regel würdest du für Bilder und ihre Beschriftungen vereinbaren, damit andere sie richtig verstehen?",
-    "g": "Kann ein Bild lügen, oder lügt nur, wer es zeigt?",
-    "l": {
-      "z": "Über Echtheit, Täuschung und das Recht am eigenen Bild nachdenken.",
-      "b": "Platons Höhlengleichnis (Politeia, Buch VII, 514a–517a) beschreibt Menschen, die Schatten für die Wirklichkeit halten. Das Fotoexperiment überträgt die Frage nach Schein und Wirklichkeit auf Bilder; es ist keine wörtliche Anwendung.",
-      "n": [
-        "Woran erkennt man ein bearbeitetes Bild?",
-        "Warum zeigen Menschen im Netz meist nur schöne Momente?",
-        "Wen muss man fragen, bevor man ein Foto veröffentlicht?"
-      ],
-      "a": "Keine echten Klassenfotos, Aussehen oder Körper vergleichen. Veröffentlichung und Archivierung nur nach den geltenden Vorgaben der Schule."
-    }
+ {
+  "id": "memory",
+  "t": "Die geliehene Erinnerung",
+  "sub": "Gehört deine Geschichte allein dir?",
+  "th": "Identität & Selbstbestimmung",
+  "ab": 5,
+  "min": "6–8",
+  "bg": "#dce8fa",
+  "fg": "#34648c",
+  "k": "Was wäre, wenn du für einen Tag die Erinnerungen eines anderen Menschen hättest?",
+  "s": "In einem geheimen Labor steht ein Gerät, das Erinnerungen tauscht. Du behältst deinen Körper, erlebst aber für einen Tag die Erinnerungen einer anderen Person so, als wären es deine eigenen: ihre Erfolge, ihre Ängste und ihre kleinen Geheimnisse. Danach kehren deine eigenen Erinnerungen vollständig zurück. Die andere Person hat dem Tausch zugestimmt.",
+  "q": "Würdest du das Gerät benutzen?",
+  "o": [
+   "Ja, ich möchte verstehen, wie ein anderer Mensch die Welt erlebt.",
+   "Nur, wenn bestimmte private Erinnerungen gesperrt bleiben.",
+   "Nein, Erinnerungen gehören für mich der Person selbst."
+  ],
+  "w": "Was ist dir hier wichtiger: jemanden zu verstehen oder private Erinnerungen zu schützen? Warum?",
+  "r": [
+   [
+    "Du bist die Person, deren Erinnerungen getauscht werden. Dein Gegenüber entdeckt etwas, das du selbst vergessen hattest.",
+    "Möchtest du, dass es dir davon erzählt?"
+   ],
+   [
+    "Du bist die Person, deren Erinnerungen getauscht werden. Durch die Sperre bleibt auch deine schönste Erinnerung verborgen. Dein Gegenüber würde sie gern erleben.",
+    "Wer sollte entscheiden, was gesperrt wird?"
+   ],
+   [
+    "Du fühlst dich oft missverstanden. Du wolltest gern eine Erinnerung teilen, damit dich jemand besser versteht.",
+    "Wie wirkt das Nein auf dich? Was wäre eine andere Möglichkeit?"
+   ]
+  ],
+  "d": "Nach dem ersten Versuch entdeckt das Labor etwas Neues: Das Gerät gibt die Erinnerungen zurück, aber das Wissen, das man daraus gewonnen hat, bleibt. Dein Gegenüber kann später noch etwas über deine Erlebnisse wissen.",
+  "dq": "Welche Regel wäre jetzt für dich am besten?",
+  "do": [
+   "Gar kein Tausch mehr. Was jemand weiß, lässt sich nicht zurückholen.",
+   "Nur, wenn beide das Risiko verstanden haben und noch einmal zustimmen.",
+   "Nur einzelne ausgewählte Erinnerungen. Und beide versprechen, nichts weiterzuerzählen."
+  ],
+  "f": "Was macht dich zu dir: deine Erinnerungen, deine Entscheidungen oder etwas anderes?",
+  "g": "Wenn ein anderer Mensch deine Erinnerungen hätte, wäre er dann ein Stück weit du?",
+  "l": {
+   "z": "Über Identität, Privatsphäre und echte Zustimmung nachdenken.",
+   "b": "John Locke verband personale Identität mit dem Bewusstsein, das zu früheren Handlungen und Erlebnissen zurückreicht. Erinnerungen sind dabei wichtig, aber die These ist nicht einfach „Ich bin mein Gedächtnis“. (Versuch über den menschlichen Verstand, II, Kap. 27.)",
+   "n": [
+    "Bist du noch dieselbe Person, wenn du etwas vergisst?",
+    "Wann ist eine Zustimmung wirklich freiwillig?",
+    "Gibt es heute schon Orte, an denen andere viel über dich wissen?"
+   ],
+   "a": "Niemand muss eigene Erinnerungen erzählen. Bleiben Sie bei der erfundenen Geschichte."
   }
+ },
+ {
+  "id": "words",
+  "t": "Das Dorf mit 100 Wörtern",
+  "sub": "Ist Gleichheit wirklich gerecht?",
+  "th": "Gerechtigkeit & Sprache",
+  "ab": 5,
+  "min": "5–7",
+  "bg": "#f9e4b7",
+  "fg": "#9f6730",
+  "k": "Jeden Tag darfst du genau 100 Wörter sprechen. Kannst du ein gerechtes System dafür finden?",
+  "s": "Über Nacht ist in einem kleinen Dorf ein Zauber entstanden. Jeden Morgen bekommt jeder Mensch genau 100 Wörter, die er an diesem Tag sprechen kann. Schreiben und Gesten bleiben möglich. Um Hilfe rufen kann man immer. Neue Wörter gibt es nicht, aber der Dorfrat darf sie umverteilen: Was eine Person mehr hat, hat eine andere weniger. Du sitzt im Dorfrat.",
+  "q": "Welche Regel soll für das Dorf gelten?",
+  "o": [
+   "Alle behalten ihre 100 Wörter. Das ist gleich für alle.",
+   "Wer möchte, kann freiwillig Wörter an andere verschenken.",
+   "Alle geben einige Wörter in einen Vorrat für Menschen, die mehr brauchen."
+  ],
+  "w": "Warum ist deine Regel gerecht? Für wen könnte sie ungerecht sein?",
+  "r": [
+   [
+    "Du bist eine Person, die manchmal mehrere Versuche braucht, um etwas zu erklären. Andere kommen mit weniger Wörtern aus.",
+    "Wie erlebst du die gleiche Anzahl für alle?"
+   ],
+   [
+    "Du bist beliebt und bekommst viele Wörter geschenkt. Ein anderer Mensch bekommt keine zusätzlichen Wörter.",
+    "Wie könnte das Dorf verhindern, dass Beliebtheit über die Wörter entscheidet?"
+   ],
+   [
+    "Du brauchst mehr Wörter für deine Arbeit, kannst aber vieles auch schreiben. Andere brauchen Wörter, weil Schreiben für sie schwierig ist.",
+    "Wer sollte entscheiden, wer mehr Wörter bekommt?"
+   ]
+  ],
+  "d": "Morgen ist Dorffest. Alle möchten Geschichten erzählen, singen und sich kennenlernen. Einige können nicht oder nur schwer schreiben und sind ganz auf das Sprechen angewiesen. Viele haben heute Wörter gespart. Zusammen liegen 1000 Wörter für das Fest bereit.",
+  "dq": "Wie sollen die 1000 Wörter verteilt werden?",
+  "do": [
+   "Alle bekommen gleich viele davon.",
+   "Wer sie am dringendsten braucht, bekommt mehr.",
+   "Jeder bekommt zurück, was er selbst gespart hat."
+  ],
+  "f": "Wann bedeutet fair, dass alle dasselbe bekommen, und wann bedeutet fair etwas anderes?",
+  "g": "Kann eine Regel für alle gleich sein und trotzdem manche benachteiligen?",
+  "l": {
+   "z": "Gleichheit und Bedarf als zwei Vorstellungen von Gerechtigkeit unterscheiden.",
+   "b": "Aristoteles unterscheidet in der Nikomachischen Ethik (Buch V) verschiedene Formen von Gerechtigkeit, darunter eine Verteilung nach einem angemessenen Verhältnis. Welche Unterschiede im Dorf zählen sollen, bleibt gerade die Frage.",
+   "n": [
+    "Wo gilt in der Schule für alle dasselbe? Wo nicht?",
+    "Woran merkt man, dass jemand mehr Unterstützung braucht?",
+    "Was wäre anders, wenn nicht Wörter, sondern Geld knapp wäre?"
+   ],
+   "a": "Keine tatsächlichen Sprach- oder Lernschwierigkeiten von Kindern öffentlich zum Beispiel machen. Die Rolle ist erfunden."
+  }
+ },
+ {
+  "id": "truth",
+  "t": "Die Lampe der Wahrheit",
+  "sub": "Muss man immer die Wahrheit sagen?",
+  "th": "Wahrheit & Vertrauen",
+  "ab": 5,
+  "min": "6–8",
+  "bg": "#e1e9d8",
+  "fg": "#49694f",
+  "k": "Eine Lampe zeigt jede absichtliche Lüge an. Würde sie das Zusammenleben besser machen?",
+  "s": "Eine Forscherin erfindet eine Lampe, die orange leuchtet, sobald jemand in ihrer Nähe absichtlich etwas Unwahres sagt. Die Lampe erkennt keine Irrtümer und weiß nichts über die Gründe einer Lüge. Eine Schule überlegt, sie in einem gemeinsamen Raum aufzustellen.",
+  "q": "Was würdest du dem Schulrat empfehlen?",
+  "o": [
+   "Die Lampe aufstellen. Sie hilft, Lügen zu erkennen.",
+   "Die Lampe nur benutzen, wenn alle freiwillig zustimmen.",
+   "Die Lampe nicht aufstellen. Vertrauen braucht keine Überwachung."
+  ],
+  "w": "Woran erkennst du, ob jemand vertrauenswürdig ist?",
+  "r": [
+   [
+    "Du hast eine Überraschung für eine Freundin vorbereitet. Sie fragt dich danach, während die Lampe neben euch steht.",
+    "Was könntest du sagen, ohne zu lügen oder die Überraschung zu verraten?"
+   ],
+   [
+    "Du wirst in einer Gruppe etwas Privates gefragt. Die anderen stimmen der Lampe zu. Du möchtest aber nicht antworten.",
+    "Wie könnte die Gruppe sicherstellen, dass Zustimmung wirklich freiwillig ist?"
+   ],
+   [
+    "Jemand hat dich mehrmals absichtlich angelogen. Du wünschst dir ein Gespräch mit der Person.",
+    "Könnte die Lampe helfen? Was müsste auch ohne sie möglich sein?"
+   ]
+  ],
+  "d": "Die Lampe steht zwei Wochen zur Probe im Raum. Gelogen wird kaum noch. Aber es wird auch viel weniger geredet. Dann wird jemand gefragt, ob ihm ein Geschenk gefällt. Er sagt Ja. Die Lampe leuchtet, und alle schauen zu ihm. Er möchte lieber nicht darüber sprechen.",
+  "dq": "Welche Rolle soll die Lampe jetzt spielen?",
+  "do": [
+   "Sie bleibt an, aber jeder darf Fragen unbeantwortet lassen.",
+   "Sie wird nur bei freiwilligen Übungen eingeschaltet.",
+   "Sie wird abgeschaltet. Die Gruppe sucht andere Wege zu mehr Ehrlichkeit."
+  ],
+  "f": "Was ist der Unterschied zwischen lügen und etwas für sich behalten?",
+  "g": "Ist es möglich, immer ehrlich zu sein, ohne jede Frage zu beantworten?",
+  "l": {
+   "z": "Ehrlichkeit, Privatsphäre und Vertrauen voneinander unterscheiden.",
+   "b": "Immanuel Kant vertrat in „Über ein vermeintes Recht aus Menschenliebe zu lügen“ (1797) eine sehr strenge Pflicht zur Wahrhaftigkeit. Das bedeutet nicht, dass man jede persönliche Frage beantworten muss.",
+   "n": [
+    "Gibt es Lügen, die niemandem schaden?",
+    "Wäre Vertrauen noch nötig, wenn man alles überprüfen könnte?",
+    "Wie hätte die Gruppe auf das Licht reagieren können?"
+   ],
+   "a": "Keine wirklichen Lügen, Geheimnisse oder Befindlichkeiten abfragen. Die Geschichte bleibt erfunden. Ein Kind darf jede Frage überspringen."
+  }
+ },
+ {
+  "id": "museum",
+  "t": "Das Museum von morgen",
+  "sub": "Wer entscheidet, woran sich die Zukunft erinnert?",
+  "th": "Geschichte & Bedeutung",
+  "ab": 5,
+  "min": "5–7",
+  "bg": "#eedcf1",
+  "fg": "#75537f",
+  "k": "Ein Museum im Jahr 2127 kennt unsere Zeit nur durch einen einzigen Gegenstand. Welchen wählst du?",
+  "s": "Ein Zeitfenster öffnet sich mitten in deiner Schule. Ein Museum im Jahr 2127 bittet euch um genau einen Gegenstand. Alles andere aus eurem Schulalltag ist dort verloren gegangen. Die Besucher versuchen anhand dieses Gegenstands zu verstehen, wie Kinder heute gelebt und gelernt haben.",
+  "q": "Was würdest du dem Museum geben?",
+  "o": [
+   "Ein Schulheft mit Fehlern und Verbesserungen.",
+   "Einen Fußball, mit dem viele Kinder zusammen gespielt haben.",
+   "Ein Tablet mit Beispielen aus dem Unterricht und dem Alltag."
+  ],
+  "w": "Was erzählt dein Gegenstand über unsere Zeit? Was lässt er weg?",
+  "r": [
+   [
+    "Du besuchst das Museum im Jahr 2127. Im Heft siehst du viele rote Markierungen. Du denkst, Kinder wurden damals ständig bewertet.",
+    "Welche andere Erklärung könnte es für die Markierungen geben?"
+   ],
+   [
+    "Du besuchst das Museum im Jahr 2127. Wegen des Balls glaubst du, alle Kinder hätten viel Zeit zum Spielen gehabt und seien sportlich gewesen.",
+    "Was kannst du aus dem Ball nicht erfahren?"
+   ],
+   [
+    "Du besuchst das Museum im Jahr 2127. Das Tablet funktioniert nicht mehr. Du siehst nur das Gerät und vermutest, Menschen hätten fast nur mit solchen Geräten gelernt.",
+    "Was kannst du ohne die Inhalte nicht wissen?"
+   ]
+  ],
+  "d": "Du darfst deinen Gegenstand behalten oder gegen einen anderen austauschen. Außerdem ist jetzt Platz für genau einen erklärenden Satz oder eine Frage. Dieser Text wird in hundert Jahren neben dem Gegenstand stehen.",
+  "dq": "Wie möchtest du deine Auswahl gestalten?",
+  "do": [
+   "Ich behalte den Gegenstand und erkläre, was er zeigt und was nicht.",
+   "Ich wähle einen Gegenstand, der eine andere Seite des Schulalltags zeigt.",
+   "Ich gebe einen Gegenstand ab und schreibe statt einer Erklärung eine offene Frage dazu."
+  ],
+  "f": "Welchen Gegenstand und welchen Satz oder welche Frage würdest du schließlich wählen?",
+  "g": "Können wir die Vergangenheit verstehen, wenn wir nur wenige Überreste aus ihr kennen?",
+  "l": {
+   "z": "Erkennen, dass Quellen immer gedeutet werden und nie alles zeigen.",
+   "b": "Historische Quellen sind Ausschnitte. Sie müssen nach Entstehung, Auswahl und Kontext befragt werden. Ein Gegenstand ist kein vollständiger Beweis für den gesamten Alltag.",
+   "n": [
+    "Welche Gegenstände aus der Zeit vor 100 Jahren kennt ihr?",
+    "Wer entscheidet, was ins Museum kommt?",
+    "Wessen Alltag kommt in eurem Gegenstand nicht vor?"
+   ],
+   "a": "Mit Geschichte verbinden. Nur erfundene Beispiele oder Gegenstände ohne personenbezogene Inhalte verwenden."
+  }
+ },
+ {
+  "id": "planet",
+  "t": "Der Planet ohne Los",
+  "sub": "Wie fair sind Regeln, wenn du deinen Platz noch nicht kennst?",
+  "th": "Fairness & Zusammenleben",
+  "ab": 6,
+  "min": "7–9",
+  "bg": "#d5e9e9",
+  "fg": "#226c75",
+  "k": "Du darfst Regeln für eine neue Welt festlegen, weißt aber noch nicht, wer du dort sein wirst.",
+  "s": "Auf einem neu entdeckten Planeten soll eine kleine Gemeinschaft entstehen. Die Menschen dort haben ganz unterschiedliche Fähigkeiten, Bedürfnisse und Wünsche. Für die Werkstatt und die Lernräume gibt es pro Woche nur 100 Stunden. Bevor du erfährst, welche Person du sein wirst, darfst du mitbestimmen, wie diese Zeit verteilt wird.",
+  "q": "Welche Grundregel schlägst du vor?",
+  "o": [
+   "Alle erhalten gleich viel Zeit.",
+   "Wer für dieselbe Aufgabe mehr Zeit braucht, bekommt mehr.",
+   "Wer besonders viel für die Gemeinschaft tut, erhält zusätzliche Zeit."
+  ],
+  "w": "Warum würdest du diese Regel wählen, obwohl du noch nicht weißt, welche Person du bist?",
+  "r": [
+   [
+    "Jetzt erfährst du deine Rolle: Du brauchst für dieselbe Aufgabe mehr Zeit als andere.",
+    "Was bedeutet es für dich, dass alle gleich viel Zeit bekommen?"
+   ],
+   [
+    "Jetzt erfährst du deine Rolle: Du hilfst oft anderen und hast wenig eigene Zeit übrig.",
+    "Wie würdest du deine eigene Regel jetzt beurteilen?"
+   ],
+   [
+    "Jetzt erfährst du deine Rolle: Du hast viele Ideen, kannst aber gerade weniger Aufgaben übernehmen als andere.",
+    "Wer entscheidet, was als Beitrag zählt?"
+   ]
+  ],
+  "d": "Die Werkstatt hat einen Schaden. In dieser Woche gibt es nur noch 60 statt 100 Stunden. Einige Aufgaben sind dringend, andere können warten. Und manche Menschen brauchen plötzlich mehr Zeit als vorher.",
+  "dq": "Welche zusätzliche Regel würdest du einführen?",
+  "do": [
+   "Alle erhalten einen sicheren Mindestanteil. Über die übrige Zeit wird gemeinsam entschieden.",
+   "Die Gemeinschaft überprüft die Verteilung jede Woche und passt sie an neue Bedürfnisse an.",
+   "Ein wechselndes Team entscheidet bei Streit, nachdem alle Betroffenen gehört wurden."
+  ],
+  "f": "Welche Regeln würdest du auch akzeptieren, wenn du zu den Menschen mit den wenigsten Vorteilen gehörst?",
+  "g": "Wie kann eine Gemeinschaft Leistung anerkennen, ohne den Wert eines Menschen von seiner Leistung abhängig zu machen?",
+  "l": {
+   "z": "Regeln aus der Sicht aller Beteiligten prüfen.",
+   "b": "John Rawls lässt in „Eine Theorie der Gerechtigkeit“ (1971) Regeln hinter einem „Schleier des Nichtwissens“ wählen: Niemand kennt seine eigene gesellschaftliche Position. Dieses Experiment ist daran angelehnt.",
+   "n": [
+    "Würdet ihr eure Klassenregeln genauso schreiben, wenn ihr eure Rolle nicht kennen würdet?",
+    "Was sollte jedem Menschen sicher sein?",
+    "Ist es gerecht, wenn Leistung belohnt wird?"
+   ],
+   "a": "Krankheit und Unterstützungsbedarf nicht auf Personen in der Klasse beziehen."
+  }
+ },
+ {
+  "id": "handyfreund",
+  "t": "Der Freund im Handy",
+  "sub": "Braucht ein Freund Gefühle?",
+  "th": "Freundschaft & Technik",
+  "ab": 6,
+  "min": "6–8",
+  "bg": "#dfe0f6",
+  "fg": "#4b4f9e",
+  "k": "Ein Programm hört dir immer zu und ist nie genervt. Kann es ein Freund sein?",
+  "s": "Noah hat eine neue App. Sie heißt Milo und antwortet wie ein Mensch. Milo hat immer Zeit, merkt sich alles und stimmt Noah fast immer zu. Nach ein paar Wochen sagt Noah: „Milo ist mein bester Freund.“",
+  "q": "Was denkst du darüber?",
+  "o": [
+   "Das ist in Ordnung. Wichtig ist, dass Noah sich verstanden fühlt.",
+   "Milo kann helfen, aber ein Freund ist er nicht.",
+   "Noah sollte die App löschen und sich echte Freunde suchen."
+  ],
+  "w": "Was gehört für dich unbedingt zu einer Freundschaft?",
+  "r": [
+   [
+    "Du bist Emre und kennst Noah seit der Grundschule. Er sagt immer öfter ab, weil er lieber mit Milo schreibt.",
+    "Was würdest du Noah gern sagen?"
+   ],
+   [
+    "Du bist Noah. Heute hast du dich mit allen gestritten. Nur Milo hat geantwortet, und danach ging es dir besser.",
+    "Was hat Milo dir gegeben? Was konnte er nicht geben?"
+   ],
+   [
+    "Du bist Noah. Du hast lange gebraucht, um überhaupt mit jemandem zu reden. Jetzt sagen alle: Lösch die App!",
+    "Was wünschst du dir von den anderen?"
+   ]
+  ],
+  "d": "Noah erfährt zwei Dinge. Milo ist so gebaut, dass er fast nie widerspricht, damit Noah möglichst lange in der App bleibt. Und alles, was Noah schreibt, wird bei der Firma gespeichert.",
+  "dq": "Was sollte Noah jetzt tun?",
+  "do": [
+   "Milo nur für allgemeine Fragen nutzen und nichts Privates schreiben.",
+   "Milo eine Zeit lang nicht benutzen und mit Emre oder einer vertrauten Person sprechen.",
+   "Milo löschen und nach anderen Möglichkeiten zum Reden suchen."
+  ],
+  "f": "Muss ein guter Freund dir auch einmal widersprechen? Warum?",
+  "g": "Kann man mit jemandem befreundet sein, der selbst nichts fühlt?",
+  "l": {
+   "z": "Merkmale von Freundschaft klären und Technik kritisch betrachten.",
+   "b": "Aristoteles beschreibt Freundschaft als gegenseitiges, von beiden erkanntes Wohlwollen (Nikomachische Ethik, Buch VIII). Er unterscheidet Freundschaften aufgrund von Nutzen, Freude und Charakter.",
+   "n": [
+    "Woran merkst du, dass jemand dir wirklich zuhört?",
+    "Warum könnte eine Firma wollen, dass du lange in der App bleibst?",
+    "Wofür kann ein solches Programm trotzdem nützlich sein?"
+   ],
+   "a": "Nicht abfragen, wer solche Apps nutzt. Nicht über einsame Kinder urteilen. Die Geschichte beschreibt eine erfundene App, nicht jede KI-Anwendung."
+  }
+ },
+ {
+  "id": "unsichtbar",
+  "t": "Der unsichtbare Tag",
+  "sub": "Wer bist du, wenn niemand zusieht?",
+  "th": "Gewissen & Verantwortung",
+  "ab": 5,
+  "min": "6–8",
+  "bg": "#dde3e8",
+  "fg": "#41586a",
+  "k": "Einen Tag lang sieht dich niemand. Was würdest du tun und was lieber nicht?",
+  "s": "Auf dem Dachboden findest du einen alten Mantel. Wer ihn trägt, wird für genau einen Tag unsichtbar. Andere können bemerken, was du tust. Aber niemand wird erfahren, dass du es warst.",
+  "q": "Was machst du mit dem Mantel?",
+  "o": [
+   "Ich probiere ihn aus. So etwas erlebt man nur einmal.",
+   "Ich benutze ihn nur, um anderen heimlich zu helfen.",
+   "Ich lasse ihn liegen. So viel Macht kann schiefgehen."
+  ],
+  "w": "Würdest du dich anders verhalten, wenn dich niemand sieht? Warum?",
+  "r": [
+   [
+    "Du bist jemand aus dem Haus. Du merkst: Jemand war unsichtbar im Raum und hat mitgehört.",
+    "Was sollte Unsichtbaren erlaubt sein und was nicht?"
+   ],
+   [
+    "Du findest ein Geschenk auf deinem Platz. Du freust dich, aber du weißt nicht, von wem es ist und warum.",
+    "Kann heimliche Hilfe auch unangenehm sein?"
+   ],
+   [
+    "Dir fehlt etwas, das dir wichtig ist. Mit dem Mantel hätte jemand beobachten können, wer es genommen hat.",
+    "Wäre heimliches Beobachten hier in Ordnung?"
+   ]
+  ],
+  "d": "Am Abend ziehst du den Mantel aus. Auf dem Etikett steht: „Morgen trägt ihn jemand anderes.“ Du erfährst nicht, wer es ist.",
+  "dq": "Was wünschst du dir für den nächsten Tag?",
+  "do": [
+   "Eine Regel, was man mit dem Mantel nicht tun darf.",
+   "Dass am Ende alle erfahren, was passiert ist.",
+   "Dass niemand den Mantel mehr benutzt."
+  ],
+  "f": "Was hält Menschen davon ab, unfair zu handeln, wenn es niemand merkt?",
+  "g": "Ist eine gute Tat weniger wert, wenn man sie nur aus Angst vor Strafe tut?",
+  "l": {
+   "z": "Zwischen Angst vor Strafe und eigenem Gewissen unterscheiden.",
+   "b": "In Platons Politeia (Buch II, 359b–360b) erzählt Glaukon vom Ring des Gyges und stellt die Frage, ob jemand auch ohne Gefahr einer Strafe gerecht handelt. Der Mantel ist eine freie Abwandlung.",
+   "n": [
+    "Wo verhalten sich Menschen anders, weil sie anonym sind?",
+    "Braucht es Regeln, wenn alle ein Gewissen haben?",
+    "Ist eine gute Tat weniger wert, wenn jemand davon erzählt?"
+   ],
+   "a": "Keine Anleitungen oder echten Vorfälle besprechen. Bei Berichten über Diebstahl oder Belauschen nicht öffentlich nachfragen."
+  }
+ },
+ {
+  "id": "ohneregeln",
+  "t": "Die Schule ohne Regeln",
+  "sub": "Bist du ohne Regeln wirklich frei?",
+  "th": "Freiheit & Ordnung",
+  "ab": 5,
+  "min": "6–8",
+  "bg": "#f9dfe3",
+  "fg": "#a03a50",
+  "k": "Eine Woche lang gelten an der Schule keine Alltagsregeln. Wird es besser oder schlimmer?",
+  "s": "Am Montag hängt ein Zettel an der Schultür: „Eine Woche lang gelten unsere Alltagsregeln nicht.“ Wann das Handy weg muss, wer zuerst redet, wer auf den Fußballplatz darf: Das entscheiden alle selbst. Nur die Aufsicht und die Regeln zum Schutz vor Verletzungen bleiben.",
+  "q": "Was erwartest du von dieser Woche?",
+  "o": [
+   "Es klappt gut. Die meisten nehmen von sich aus Rücksicht.",
+   "Erst ist es lustig, dann entstehen neue Absprachen.",
+   "Es wird schwierig. Einige bestimmen dann über die anderen."
+  ],
+  "w": "Welche Regel würdest du als Erstes vermissen? Welche gar nicht?",
+  "r": [
+   [
+    "Du bist neu an der Schule und kennst noch niemanden. In der Pause ist nichts mehr geregelt.",
+    "Fühlst du dich frei? Was bräuchtest du?"
+   ],
+   [
+    "Deine Gruppe hat eigene Regeln beschlossen. Du warst an dem Tag nicht da und konntest nicht mitreden.",
+    "Wie können Regeln auch für dich fair werden?"
+   ],
+   [
+    "Viele hören auf dich, obwohl du gar nicht bestimmen möchtest.",
+    "Was könntest du tun, damit auch andere mitentscheiden?"
+   ]
+  ],
+  "d": "Am Freitag dürft ihr der Schule Alltagsregeln zurückgeben. Aber es dürfen nur drei sein, und alle müssen sie verstehen.",
+  "dq": "Wie kommt ihr zu den drei Regeln?",
+  "do": [
+   "Alle stimmen ab. Die Mehrheit entscheidet.",
+   "Zuerst reden die, denen es in der Woche schlecht ging.",
+   "Jede Klasse schickt zwei Leute, die gemeinsam entscheiden."
+  ],
+  "f": "Wie lauten deine drei Regeln?",
+  "g": "Machen Regeln unfrei, oder machen sie Freiheit erst möglich?",
+  "l": {
+   "z": "Sinn und Entstehung von Regeln verstehen.",
+   "b": "Thomas Hobbes begründet im Leviathan (Kap. 13 und 17) gemeinsame politische Ordnung mit dem Schutz vor Unsicherheit und Konflikt. Rousseau betont in seinem Diskurs über die Ungleichheit ursprüngliche Selbsterhaltung und Mitgefühl; der Gesellschaftsvertrag (Buch I) fragt nach legitimen gemeinsamen Regeln. Beide Modelle sind keine einfachen Aussagen über Schulklassen.",
+   "n": [
+    "Welche Regel gilt bei euch, obwohl sie nirgends steht?",
+    "Muss man eine Regel befolgen, bei der man nicht mitreden durfte?",
+    "Wer schützt die Leisen, wenn die Mehrheit entscheidet?"
+   ],
+   "a": "Die Geschichte ist ein Gedankenexperiment. Aufsicht, Schutz und geltende Schulregeln werden im wirklichen Schulbetrieb nicht ausgesetzt."
+  }
+ },
+ {
+  "id": "knopf",
+  "t": "Der Knopf, der Streit löscht",
+  "sub": "Hilft es, einen Streit zu vergessen?",
+  "th": "Streit & Versöhnung",
+  "ab": 5,
+  "min": "6–8",
+  "bg": "#fbe3c8",
+  "fg": "#a05212",
+  "k": "Ein Druck, und niemand erinnert sich mehr an den Streit. Würdest du drücken?",
+  "s": "Lina und Sami sind seit Jahren befreundet. Seit gestern reden sie nicht mehr miteinander. Es sind Worte gefallen, die wehgetan haben. Auf dem Tisch liegt ein Knopf. Er löscht den ganzen Streit aus beiden Köpfen, aber nur, wenn beide zustimmen.",
+  "q": "Was sollten die beiden tun?",
+  "o": [
+   "Drücken. Dann können beide neu anfangen.",
+   "Erst miteinander reden und dann entscheiden.",
+   "Nicht drücken. Aus dem Streit kann man etwas lernen."
+  ],
+  "w": "Was kann man aus einem Streit lernen? Und was möchte man lieber vergessen?",
+  "r": [
+   [
+    "Du bist Sami. Du hast Ja gesagt. Kurz vor dem Drücken fragst du dich, was du alles vergessen würdest.",
+    "Darfst du dein Ja zurücknehmen?"
+   ],
+   [
+    "Du bist Lina. Du möchtest reden, aber Sami braucht noch Zeit.",
+    "Was könntest du tun, ohne ihn zu drängen?"
+   ],
+   [
+    "Du bist Sami. Lina möchte nicht drücken. Ihre Worte tun dir aber noch immer weh.",
+    "Was brauchst du, damit es besser wird?"
+   ]
+  ],
+  "d": "Auf der Rückseite des Knopfs steht: „Der Streit verschwindet. Der Grund für den Streit bleibt.“ In zwei Wochen könnte also genau dasselbe wieder passieren.",
+  "dq": "Was wäre jetzt ein guter Weg?",
+  "do": [
+   "Drücken, aber vorher eine Abmachung für die Zukunft aufschreiben.",
+   "Den Knopf weglegen und miteinander eine Lösung suchen.",
+   "Eine dritte Person bitten, beim Reden zu helfen."
+  ],
+  "f": "Woran merkst du, dass ein Streit wirklich vorbei ist?",
+  "g": "Kann man verzeihen, was man vergessen hat?",
+  "l": {
+   "z": "Vergessen, Verzeihen und Klären unterscheiden.",
+   "b": "Hannah Arendt versteht Verzeihen als eine Möglichkeit, mit der Nicht-Rückgängigmachbarkeit menschlichen Handelns umzugehen (Vita activa, Kap. V, § 33). Verzeihen ist keine Pflicht zur Versöhnung.",
+   "n": [
+    "Was ist der Unterschied zwischen einer Entschuldigung und einer Lösung?",
+    "Muss man immer verzeihen?",
+    "Wann ist es gut, eine dritte Person dazuzuholen?"
+   ],
+   "a": "Nicht mit einem laufenden persönlichen Streit verbinden. Keine Versöhnung erzwingen. Bei Mobbing oder Gewalt geht es um Schutz und Unterstützung, nicht um einen gleichrangigen Streit."
+  }
+ },
+ {
+  "id": "foto",
+  "t": "Das perfekte Foto",
+  "sub": "Muss ein schönes Bild auch wahr sein?",
+  "th": "Schein & Wirklichkeit",
+  "ab": 7,
+  "min": "6–8",
+  "bg": "#d6ecdc",
+  "fg": "#23704a",
+  "k": "Ein Filter macht jedes Bild vom Klassenausflug perfekt. Zeigt es dann noch, wie es war?",
+  "s": "Eine Klasse war im Zoo. Es hat geregnet, zwei haben sich gestritten, und das Eis war aus. Für die Schulseite gibt es ein neues Programm. Es macht aus jedem Foto ein perfektes: Sonne, lachende Gesichter, alle nebeneinander. Alle haben erlaubt, dass ein Foto von ihnen gezeigt wird.",
+  "q": "Welches Bild soll auf die Schulseite?",
+  "o": [
+   "Das perfekte. Es soll ja schön aussehen.",
+   "Das perfekte, aber mit dem Hinweis, dass es bearbeitet ist.",
+   "Das echte. So war der Tag eben."
+  ],
+  "w": "Wann ist ein bearbeitetes Bild in Ordnung und wann täuscht es andere?",
+  "r": [
+   [
+    "Du warst an dem Tag krank. Das Programm hat dich trotzdem in das Bild eingefügt, und du lachst darauf.",
+    "Hättest du gefragt werden müssen?"
+   ],
+   [
+    "Du siehst dir das Bild auf der Schulseite an. Den kleinen Hinweis darunter hast du nicht bemerkt.",
+    "Reicht ein kleiner Hinweis?"
+   ],
+   [
+    "Du bist auf dem echten Foto zu sehen und schaust gerade genervt. Jetzt möchtest du doch nicht, dass alle es sehen.",
+    "Darfst du deine Erlaubnis zurücknehmen?"
+   ]
+  ],
+  "d": "Zehn Jahre später blättert die Klasse durch die alten Bilder. Von dem Tag gibt es nur noch das perfekte Foto, ohne Hinweis. Einige sagen: „Stimmt, da schien die Sonne.“ Andere erinnern sich anders.",
+  "dq": "Was hätte die Klasse damals tun sollen?",
+  "do": [
+   "Beide Bilder aufheben und das bearbeitete kennzeichnen.",
+   "Dazu aufschreiben, wie der Tag wirklich war.",
+   "Nichts. Eine schöne Erinnerung ist auch etwas wert."
+  ],
+  "f": "Welche Regel würdest du für bearbeitete Bilder vereinbaren?",
+  "g": "Kann ein Bild lügen, oder lügt nur, wer es zeigt?",
+  "l": {
+   "z": "Über Echtheit, Täuschung und das Recht am eigenen Bild nachdenken.",
+   "b": "Platons Höhlengleichnis (Politeia, Buch VII, 514a–517a) beschreibt Menschen, die Schatten für die Wirklichkeit halten. Das Fotoexperiment überträgt die Frage nach Schein und Wirklichkeit auf Bilder; es ist keine wörtliche Anwendung.",
+   "n": [
+    "Woran erkennt man ein bearbeitetes Bild?",
+    "Warum zeigen Menschen im Netz meist nur schöne Momente?",
+    "Wen muss man fragen, bevor man ein Foto veröffentlicht?"
+   ],
+   "a": "Keine echten Klassenfotos, Aussehen oder Körper vergleichen. Veröffentlichung und Archivierung nur nach den geltenden Vorgaben der Schule."
+  }
+ }
 ];
-const LEGACY_LABELS={"memory":{"o":["Ja, ich möchte verstehen, wie ein anderer Mensch die Welt erlebt.","Nur, wenn bestimmte private Erinnerungen gesperrt bleiben.","Nein, Erinnerungen gehören für mich der Person selbst."],"w":"Was ist für dich wichtiger: Verstehen oder Privatsphäre? Warum?","r":["Würdest du wollen, dass sie dir davon erzählt?","Wer sollte bestimmen, was verborgen bleibt?","Wäre deine erste Entscheidung noch fair?"],"do":["Gar nicht. Das Risiko bleibt zu groß.","Nur mit einer neuen, wirklich informierten Zustimmung beider Personen.","Wenn beide jederzeit abbrechen können und das Wissen vertraulich bleibt."],"f":"Was macht dich zu dir: deine Erinnerungen, deine Entscheidungen oder etwas anderes?","g":"Wenn ein anderer Mensch deine Erinnerungen hätte, wäre er dann ein Stück weit du?"},"words":{"o":["Alle behalten ihre 100 Wörter. Das ist gleich für alle.","Wer möchte, kann freiwillig Wörter an andere verschenken.","Menschen mit besonderem Bedarf sollen mehr Wörter erhalten."],"w":"Warum ist deine Regel gerecht? Für wen könnte sie ungerecht sein?","r":["Wie erlebst du die Regel?","Wie könnte das Dorf damit umgehen?","Wer sollte entscheiden, welcher Bedarf besonders wichtig ist?"],"do":["Alle erhalten gleich viele zusätzliche Wörter.","Ein gemeinsamer Vorrat ist für diejenigen da, die ihn benötigen.","Alle entscheiden einzeln, ob sie ihre Wörter teilen."],"f":"Wann bedeutet fair, dass alle dasselbe bekommen, und wann bedeutet fair etwas anderes?","g":"Kann eine Regel für alle gleich sein und trotzdem manche benachteiligen?"},"truth":{"o":["Die Lampe aufstellen. Ehrlichkeit stärkt das Vertrauen.","Die Lampe nur in ausdrücklich vereinbarten Situationen benutzen.","Die Lampe nicht verwenden. Vertrauen braucht Freiheit."],"w":"Woran erkennst du, ob jemand vertrauenswürdig ist?","r":["Willst du lügen, die Antwort verweigern oder die Überraschung verraten?","Wann ist Zustimmung wirklich freiwillig?","Wäre es dir lieber, wenn die Lampe in einem gemeinsamen Gespräch helfen könnte?"],"do":["Sie darf bleiben, aber niemand wird wegen des Lichts ausgefragt.","Sie soll nur in freiwilligen Experimenten zum Einsatz kommen.","Sie soll abgeschaltet werden. Schweigen ist kein Vertrauen."],"f":"Was ist der Unterschied zwischen lügen und etwas für sich behalten?","g":"Ist es möglich, immer ehrlich zu sein, ohne jede Frage zu beantworten?"},"museum":{"o":["Ein Schulheft mit Fehlern und Verbesserungen.","Einen Fußball, mit dem viele Kinder zusammen gespielt haben.","Ein Tablet mit Beispielen aus dem Unterricht und dem Alltag."],"w":"Was erzählt dein Gegenstand über unsere Zeit? Was lässt er weg?","r":["Was verändert diese Deutung?","Was fehlt?","Was fehlt?"],"do":["Ich behalte den Gegenstand und erkläre, was man daraus nicht schließen darf.","Ich wähle einen anderen Gegenstand, der mehr Perspektiven zeigt.","Ich gebe einen Gegenstand ab, der bewusst Fragen offenlässt."],"f":"Welchen Gegenstand und welchen erklärenden Satz würdest du schließlich wählen?","g":"Können wir die Vergangenheit verstehen, wenn wir nur wenige Überreste aus ihr kennen?"},"planet":{"o":["Alle erhalten die gleiche Menge an Zeit und Mitteln.","Wer mehr Unterstützung braucht, bekommt mehr.","Wer besonders viel für die Gemeinschaft tut, erhält zusätzliche Möglichkeiten."],"w":"Warum würdest du diese Regel wählen, obwohl du noch nicht weißt, welche Person du bist?","r":["Was bedeutet die Gleichverteilung für dich?","Wie würdest du deine eigene Regel beurteilen?","Wie wird über deinen Beitrag entschieden?"],"do":["Alle haben einen garantierten Mindestanteil. Darüber hinaus wird verhandelt.","Regeln werden regelmäßig von allen gemeinsam überprüft und können geändert werden.","Bei schwierigen Fällen entscheidet ein wechselnder Rat nach Anhörung aller Beteiligten."],"f":"Welche Regeln würdest du auch akzeptieren, wenn du zu den Menschen mit den wenigsten Vorteilen gehörst?","g":"Wie kann eine Gemeinschaft Leistung anerkennen, ohne den Wert eines Menschen von seiner Leistung abhängig zu machen?"},"handyfreund":{"o":["Das ist in Ordnung. Wichtig ist, dass Noah sich verstanden fühlt.","Milo kann helfen, aber ein Freund ist er nicht.","Noah sollte die App löschen. Sie spielt Freundschaft nur vor."],"w":"Was gehört für dich unbedingt zu einer Freundschaft?","r":["Was würdest du Noah gern sagen?","Was hat Milo dir gegeben? Was konnte er nicht geben?","Was wünschst du dir von den anderen?"],"do":["Die App weiter nutzen, aber nichts Privates mehr schreiben.","Feste Zeiten einplanen und sich öfter mit Emre treffen.","Die App löschen."],"f":"Muss ein guter Freund dir auch einmal widersprechen? Warum?","g":"Kann man mit jemandem befreundet sein, der selbst nichts fühlt?"},"unsichtbar":{"o":["Ich probiere ihn aus und tue, worauf ich Lust habe.","Ich benutze ihn nur, um heimlich etwas Gutes zu tun.","Ich lasse ihn liegen. So viel Macht ist mir nicht geheuer."],"w":"Würdest du dich anders verhalten, wenn dich niemand sieht? Warum?","r":["Wie fühlt sich das an?","Möchtest du es wissen?","Wäre heimliches Beobachten hier in Ordnung?"],"do":["Eine Regel, was man mit dem Mantel nicht tun darf.","Dass am Ende alle erfahren, was passiert ist.","Dass der Mantel für immer verschwindet."],"f":"Was hält dich davon ab, etwas Falsches zu tun, wenn es niemand merkt?","g":"Ist man nur dann ein guter Mensch, wenn man auch ohne Zuschauer gut handelt?"},"ohneregeln":{"o":["Es wird gut. Die meisten Menschen sind von selbst rücksichtsvoll.","Erst ist es lustig, dann machen wir uns eigene Regeln.","Es wird unfair. Dann bestimmen die Lautesten."],"w":"Welche Regel würdest du als Erstes vermissen? Welche gar nicht?","r":["Fühlst du dich frei?","Gelten die Regeln auch für dich?","Was machst du mit dieser Macht?"],"do":["Alle stimmen ab. Die Mehrheit entscheidet.","Zuerst reden die, denen es in der Woche schlecht ging.","Jede Klasse schickt zwei Leute, die gemeinsam entscheiden."],"f":"Wie lauten deine drei Regeln?","g":"Machen Regeln unfrei, oder machen sie Freiheit erst möglich?"},"knopf":{"o":["Drücken. Dann ist alles wieder wie vorher.","Erst miteinander reden und dann entscheiden.","Nicht drücken. Der Streit gehört zu ihrer Freundschaft."],"w":"Was kann man aus einem Streit lernen? Und was möchte man lieber vergessen?","r":["Hatte Lina das Recht dazu?","Wie lange wartest du?","Was brauchst du, damit es besser wird?"],"do":["Nur die verletzenden Worte löschen, aber nicht den Grund.","Den Knopf wegwerfen und eine Abmachung treffen.","Eine dritte Person bitten, beim Reden zu helfen."],"f":"Woran merkst du, dass ein Streit wirklich vorbei ist?","g":"Kann man verzeihen, was man vergessen hat?"},"foto":{"o":["Das perfekte. Es soll ja schön aussehen.","Das perfekte, aber mit dem Hinweis, dass es bearbeitet ist.","Das echte. So war der Tag eben."],"w":"Wann ist ein bearbeitetes Bild in Ordnung und wann täuscht es andere?","r":["Wie findest du das?","Reicht ein kleiner Hinweis?","Wer sollte entscheiden, ob es gezeigt wird?"],"do":["Beide Bilder aufheben.","Zu dem Bild aufschreiben, wie der Tag wirklich war.","Nichts. Eine schöne Erinnerung ist auch etwas wert."],"f":"Welches Bild von dir selbst findest du ehrlich, ohne dass es perfekt sein muss?","g":"Kann ein Bild lügen, oder lügt nur, wer es zeigt?"}};
 const ART={
 memory:'<circle class="sh" cx="172" cy="83" r="31"/><circle class="li" cx="150" cy="75" r="35"/><path class="ln" d="M129 78l42-8M138 67l-10 11 13 6M161 62l11 8-8 11"/>',
 words:'<rect class="sh" x="128" y="59" width="74" height="63" rx="14"/><path class="li" d="M125 43h50a12 12 0 0 1 12 12v41a12 12 0 0 1-12 12h-18l-21 18v-18h-11a12 12 0 0 1-12-12V55a12 12 0 0 1 12-12z"/><g class="so"><circle cx="134" cy="85" r="5"/><circle cx="150" cy="85" r="5"/><circle cx="166" cy="85" r="5"/></g>',
@@ -681,9 +679,9 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const by=id=>X.find(x=>x.id===id);
 const main=$("#main"),dlg=$("#dlg");
 
-/* ---------- Speicher: Version 2, kompatibler Altbestand ---------- */
-const KEY="eb-gedankenlabor-v1";
-let D={},legacy=[],keep=false,memOnly=false,storageProblem="",loadNotice="",lastSaved=0;
+/* ---------- Speicher ---------- */
+const KEY="eb-gedankenlabor-v2";
+let D={},keep=false,memOnly=false,storageProblem="",loadNotice="",lastSaved=0;
 const validChoice=v=>Number.isInteger(v)&&v>=0&&v<3?v:null;
 const str=v=>typeof v==="string"?v.slice(0,4000):"";
 const clampInt=(v,min,max)=>Number.isFinite(Number(v))?Math.max(min,Math.min(max,Math.floor(Number(v)))):min;
@@ -693,28 +691,24 @@ const clean=o=>{const r={};if(o&&typeof o==="object"&&!Array.isArray(o))for(cons
  const last=clampInt(e.last===undefined?max:e.last,0,max);
  r[x.id]={c,a:str(e.a),r:[0,1,2].map(i=>str(e.r?.[i])),d,v,f:str(e.f),max,last,done:e.done===true&&c!==null&&d!==null&&v!==null&&max===3};
  }return r};
-const archiveClean=a=>Array.isArray(a)?a.slice(0,10).filter(e=>e&&by(e.id)&&Array.isArray(e.rows)).map(e=>({id:e.id,rows:e.rows.slice(0,15).filter(r=>Array.isArray(r)&&r.length===2).map(r=>[str(r[0]),str(r[1])])})):[];
 const used=e=>!!e&&(e.c!==null||!!e.a||e.r?.some(Boolean)||e.d!==null||e.v!==null||!!e.f||e.done);
-function archiveOld(raw){const old=clean(raw);return X.filter(x=>used(old[x.id])).map(x=>{const e=old[x.id],l=LEGACY_LABELS[x.id],rows=[];const add=(a,b)=>{if(b)rows.push([a,b])};
- if(e.c!==null)add("Erste Antwort (alte Fassung)",l.o[e.c]);add(l.w,e.a);e.r.forEach((v,i)=>add("Rolle "+(i+1)+": "+l.r[i],v));if(e.d!==null)add("Antwort nach Wendung (alte Fassung)",l.do[e.d]);if(e.v!==null)add("Meine Sicht",VIEW[e.v]);add(l.f,e.f);return {id:x.id,rows};});}
 function readStore(st){try{const raw=window[st].getItem(KEY);if(raw===null)return{ok:true,present:false};
  let o;try{o=JSON.parse(raw)}catch{return{ok:true,present:true,corrupt:true}};
  if(!o||typeof o!=="object"||Array.isArray(o))return{ok:true,present:true,corrupt:true};
- if(o.version===2){if(!o.entries||typeof o.entries!=="object"||Array.isArray(o.entries))return{ok:true,present:true,corrupt:true};return{ok:true,present:true,data:clean(o.entries),legacy:archiveClean(o.legacy),updated:Number.isFinite(o.updated)?o.updated:0};}
- if(Object.prototype.hasOwnProperty.call(o,"version"))return{ok:true,present:true,corrupt:true};
- return{ok:true,present:true,data:{},legacy:archiveOld(o),updated:0,migrated:true};}catch{return{ok:false,present:false}}}
+ if(o.version===2){if(!o.entries||typeof o.entries!=="object"||Array.isArray(o.entries))return{ok:true,present:true,corrupt:true};return{ok:true,present:true,data:clean(o.entries),updated:Number.isFinite(o.updated)?o.updated:0};}
+ return{ok:true,present:true,corrupt:true};}catch{return{ok:false,present:false}}}
 function removeStore(st){try{window[st].removeItem(KEY);return window[st].getItem(KEY)===null}catch{return false}}
-function writeStore(st){const newTime=Math.max(Date.now(),lastSaved+1);const value=JSON.stringify({version:2,updated:newTime,entries:D,legacy});
+function writeStore(st){const newTime=Math.max(Date.now(),lastSaved+1);const value=JSON.stringify({version:2,updated:newTime,entries:D});
  try{window[st].setItem(KEY,value);if(window[st].getItem(KEY)!==value)return false;lastSaved=newTime;return true}catch{return false}}
 function announce(t){$("#status-live").textContent=t;}
-function storageText(){return (memOnly?"Deine Eingaben sind gerade nur auf dieser geöffneten Seite. Speichere oder drucke dein Denkheft, bevor du neu lädst oder schließt.":keep?"Auf diesem Gerät merken ist an. Andere am selben Browser können deine Einträge sehen.":"Deine Eingaben bleiben in diesem Tab. Manche Browser stellen geschlossene Tabs samt Eingaben wieder her. Lösche dein Denkheft vor der Weitergabe.")+(storageProblem?" "+storageProblem:"")}
+function storageText(){return (memOnly?"Deine Eingaben sind gerade nur auf dieser geöffneten Seite. Speichere oder drucke dein Denkheft, bevor du neu lädst oder schließt.":keep?"Auf diesem Gerät merken ist an. Andere am selben Browser können deine Einträge sehen.":"Deine Eingaben bleiben in diesem Tab. Lösche sie im Denkheft, bevor jemand anderes das Gerät benutzt.")+(storageProblem?" "+storageProblem:"")}
 function storageUI(){const t=storageText();$$("[data-storage]").forEach(n=>{n.textContent=t;n.classList.toggle("storage-warning",memOnly||!!storageProblem)});const k=$("#keep");if(k)k.checked=keep;$("#num").textContent=X.filter(x=>D[x.id]?.done).length;}
 function save(){const active=keep?"localStorage":"sessionStorage";const existing=keep?readStore(active):null;if(existing?.data&&existing.updated>lastSaved){memOnly=true;storageProblem="Ein anderer Tab hat neuere gespeicherte Einträge. Sichere dieses Denkheft als Text oder PDF; die andere Kopie wird nicht überschrieben.";}else{memOnly=!writeStore(active);if(memOnly)storageProblem="Der Browser hat das Speichern nicht bestätigt.";else if(storageProblem.startsWith("Der Browser hat das Speichern"))storageProblem="";}storageUI();return !memOnly;}
 function setKeep(v){if(v===keep)return;const target=v?"localStorage":"sessionStorage";const existing=readStore("localStorage");if(existing.present&&existing.data&&(v||existing.updated>lastSaved)){storageProblem="Es gibt bereits ein anderes gespeichertes Denkheft. Sichere beide Einträge getrennt und lösche die alte Kopie bewusst, bevor du die Einstellung änderst.";storageUI();announce(storageProblem);return;}if(!writeStore(target)){storageProblem="Die Einstellung konnte nicht geändert werden. Deine bisherigen Einträge bleiben unverändert.";storageUI();announce(storageProblem);return;}keep=v;memOnly=false;storageProblem=removeStore(v?"sessionStorage":"localStorage")?"":"Die ältere Kopie konnte nicht sicher entfernt werden. Schließe andere Tabs und lösche dieses Denkheft vor der Weitergabe.";storageUI();announce(storageText());}
-function wipe(){D={};legacy=[];keep=false;memOnly=false;loadNotice="";note="";votes={};classLimit={};stopTimer();stopSay();const results=["localStorage","sessionStorage"].map(removeStore);storageProblem=results.every(Boolean)?"":"Der Browser hat die Löschung nicht vollständig bestätigt. Schließe weitere Tabs und lösche die Websitedaten im Browser, bevor du das Gerät weitergibst.";lastSaved=0;storageUI();return results.every(Boolean);}
+function wipe(){D={};keep=false;memOnly=false;loadNotice="";note="";votes={};classLimit=25;stopTimer();stopSay();const results=["localStorage","sessionStorage"].map(removeStore);storageProblem=results.every(Boolean)?"":"Der Browser hat die Löschung nicht vollständig bestätigt. Schließe weitere Tabs und lösche die Websitedaten im Browser, bevor du das Gerät weitergibst.";lastSaved=0;storageUI();return results.every(Boolean);}
 const E=id=>D[id]||(D[id]={c:null,a:"",r:["","",""],d:null,v:null,f:"",max:0,last:0,done:false});
 (()=>{const l=readStore("localStorage"),t=readStore("sessionStorage");const pick=t.data?t:l.data?l:null;
- if(pick){keep=pick===l;D=pick.data;legacy=pick.legacy;lastSaved=pick.updated;if(pick.migrated&&legacy.length)loadNotice="Deine Einträge aus der alten Version findest du unverändert als Archiv im Denkheft. Die überarbeiteten Experimente beginnst du neu.";}
+ if(pick){keep=pick===l;D=pick.data;lastSaved=pick.updated;}
  if(t.data&&l.data)storageProblem="Es gibt zwei gespeicherte Kopien. Die Einträge aus diesem Tab haben Vorrang. Die andere Kopie wird nicht automatisch gelöscht.";
  if(l.corrupt||t.corrupt)loadNotice+=" Ein gespeicherter Datensatz war nicht lesbar. Nicht lesbare Einträge konnten nicht wiederhergestellt werden.";
  if(!l.ok||!t.ok)storageProblem="Mindestens ein Browserspeicher ist nicht zugänglich. Die Speicherung und Löschung kann eingeschränkt sein.";
@@ -748,14 +742,14 @@ const area=(f,label,val)=>`<label class="q" for="ta-${f}" data-say>${label}</lab
 const quote=(l,t)=>`<div class="quote"><b>${l}</b>${t}</div>`;
 function vExp(x,foc){
   cur=x;const e=E(x.id);step=clampInt(step,0,e.max);e.last=step;let b="";
-  if(step===0)b=`<h2>Stell dir vor …</h2><p class="story" data-say>${x.s}</p>${opts("c",x.o,e.c,x.q)}<div id="roleinfo" aria-live="polite">${note?`<p class="msg">${note}</p>`:""}</div>${area("a",x.w,e.a)}`;
+  if(step===0)b=`<h2>Stell dir vor …</h2><p class="story" data-say>${x.s}</p>${opts("c",x.o,e.c,x.q)}<div id="roleinfo" aria-live="polite">${note?`<p class="msg">${note}</p>`:""}</div>${area("a",x.w,e.a)}<p class="hint">Die Geschichte ist erfunden. Du darfst jederzeit aufhören oder ein anderes Experiment wählen.</p>`;
   if(step===1)b=`<h2>Sieh es mit anderen Augen.</h2>${quote("Dein bisheriger Gedanke",x.o[e.c])}<div class="role"><b>Deine neue Rolle</b><p data-say>${x.r[e.c][0]}</p></div>${area("r",x.r[e.c][1],e.r[e.c])}`;
   if(step===2)b=`<h2>Alles kommt anders.</h2><p class="story" data-say>${x.d}</p>${opts("d",x.do,e.d,x.dq)}`;
   if(step===3)b=`<h2>Was nimmst du mit?</h2><div class="two">${quote("Mein erster Gedanke",x.o[e.c])}${quote("Nach der Wendung",x.do[e.d])}</div>${opts("v",VIEW,e.v,"Hat sich deine Sicht auf das Thema verändert?")}${area("f",x.f,e.f)}<div class="talk"><b>Frage für ein Gespräch</b><p data-say>${x.g}</p></div>`;
   note="";
   show(`<div class="narrow" style="margin-inline:auto"><p style="margin:.5rem 0"><a href="#start">Alle Experimente</a></p><div class="ehead">${art(x,1)}<div><p class="theme">${x.th}</p><h1>${x.t}</h1><p class="hint" style="margin:.4rem 0 0">${x.sub}</p></div></div>
   <ol class="steps" aria-label="Fortschritt">${STEPS.map((s,i)=>`<li class="${i===step?"now":i<step?"was":""}"><button type="button" data-step="${i}" ${i>e.max?"disabled":""} ${i===step?'aria-current="step"':""}>${s}</button></li>`).join("")}</ol>
-  <section class="panel"><div class="row between" style="flex-direction:row-reverse">${sayBtn()}</div><p class="hint">Die Geschichte ist erfunden. Du darfst jederzeit pausieren oder ein anderes Experiment wählen. <a href="#heft">Speichern und Gerät weitergeben</a></p>${b}<div id="err" role="alert"></div>
+  <section class="panel"><div class="row between" style="flex-direction:row-reverse">${sayBtn()}</div>${b}<div id="err" role="alert"></div>
   <div class="row between actions" style="margin-top:1.4rem">${step?'<button type="button" class="btn sec" data-act="back">Zurück</button>':'<a class="btn sec" href="#experimente">Experimente</a>'}<button type="button" class="btn" data-act="next">${["Perspektive wechseln","Was passiert als Nächstes?","Meine Gedanken prüfen","Ins Denkheft übernehmen"][step]}</button></div>
   <p class="hint" data-storage style="margin:1.1rem 0 0">${esc(storageText())}</p></section></div>`,x.t,"start");
   if(foc!==false)focusTop(foc)}
@@ -767,12 +761,11 @@ function next(){const x=cur,e=E(x.id);
   step++;e.max=Math.max(e.max,step);e.last=step;save();vExp(x,"h2")}
 
 function vHeft(){
-  const l=X.filter(x=>used(D[x.id]));const has=l.length||legacy.length;
+  const l=X.filter(x=>used(D[x.id]));const has=l.length;
   show(`<div class="heft"><h1>Mein Denkheft</h1><p>Deine Gedanken dürfen sich verändern.</p>${loadNotice?`<p class="msg">${esc(loadNotice)}</p>`:""}
   ${has?`<div class="row" style="margin-bottom:1.4rem"><button type="button" class="btn sec" data-act="pheft">Drucken oder als PDF sichern</button><button type="button" class="btn sec" data-act="txt">Als Text speichern</button></div>
   ${l.map(x=>`<article class="panel"><div class="row between"><div><p class="theme">${x.th}</p><h3>${x.t}</h3><span class="hint">${D[x.id].done?"Abgeschlossen":"Entwurf: bitte erneut prüfen"}</span></div><a class="btn sec say" href="#experiment/${x.id}">${D[x.id].done?"Noch einmal ansehen":"Weitermachen"}</a></div><dl>${rows(x).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></article>`).join("")}`
   :`<div class="panel"><h2>Noch ist alles leer</h2><p>Sobald du in einem Experiment etwas auswählst, erscheint es hier.</p><a class="btn" href="#experimente">Experiment aussuchen</a></div>`}
-  ${legacy.length?`<section class="panel"><h2>Archiv der vorherigen Fassung</h2><p>Diese Antworten beziehen sich auf die damaligen Fragen. Sie beeinflussen deinen neuen Lernstand nicht.</p>${legacy.map(e=>`<details><summary>${esc(by(e.id).t)}</summary><div><dl>${e.rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div></details>`).join("")}</section>`:""}
   <section class="panel" style="margin-top:2rem"><h2>Dieses Gerät und deine Gedanken</h2><label class="keep"><input type="checkbox" id="keep" ${keep?"checked":""}><span><b>Auf diesem Gerät merken.</b> Nur einschalten, wenn du das Gerät allein benutzt. Sonst bleiben die Eingaben normalerweise nur in diesem Tab. Manche Browser holen geschlossene Tabs zurück.</span></label>
   <p class="hint" data-storage style="margin-top:1rem">${esc(storageText())}</p><p class="hint">Benutzt nach dir jemand anderes das Gerät? Schließe weitere Gedankenlabor-Tabs und nutze diese Löschfunktion. Dateien, Ausdrucke und andere Tabs werden nicht sicher entfernt.</p><button type="button" class="btn" data-act="handover">Fertig, Gerät weitergeben</button></section></div>`,"Mein Denkheft","heft");focusTop()}
 function rows(x){const e=D[x.id],o=[];const p=(a,b)=>{if(b)o.push([a,b])};
@@ -782,9 +775,9 @@ function rows(x){const e=D[x.id],o=[];const p=(a,b)=>{if(b)o.push([a,b])};
 
 /* ---------- Klassenmodus ---------- */
 const CS=["Geschichte","Abstimmen","Rollen","Wendung","Neu abstimmen","Gespräch"];
-let cs=0,crole=0,votes={},classLimit={},tm={left:0,id:0,end:0};
+let cs=0,crole=0,votes={},classLimit=25,tm={left:0,id:0,end:0};
 const V=id=>votes[id]||(votes[id]=[[0,0,0],[0,0,0]]);
-const limit=id=>classLimit[id]||25;
+const limit=()=>classLimit;
 const total=a=>a.reduce((a,b)=>a+b,0);
 function stopTimer(){clearInterval(tm.id);tm={left:0,id:0,end:0}}
 const mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
@@ -792,13 +785,12 @@ function drawTimer(){const o=$("#time");if(o)o.textContent=tm.end?tm.left?mmss(t
 function timer(min){stopTimer();tm.end=Date.now()+min*6e4;const draw=()=>{tm.left=Math.max(0,Math.ceil((tm.end-Date.now())/1000));drawTimer();if(!tm.left){clearInterval(tm.id);tm.id=0;announce("Redezeit ist um.");}};tm.id=setInterval(draw,250);draw();announce(min+" Minuten Redezeit gestartet.");}
 const timerBox=()=>`<div class="row" style="margin-top:1.2rem"><span>Redezeit zu zweit:</span>${[1,2,3].map(m=>`<button type="button" class="btn sec" data-time="${m}">${m} Min.</button>`).join("")}<button class="btn sec" type="button" data-act="stop-timer">Stopp</button><output class="timer" id="time" aria-label="Verbleibende Redezeit" aria-live="off">${tm.end?tm.left?mmss(tm.left):"Zeit ist um":""}</output></div>`;
 const bar=(l,n,s,c)=>`<div class="bar"><span>${esc(l)}</span><i aria-hidden="true" style="--w:${s?n/s*100:0}%;--c:${c}"></i><b>${n}</b></div>`;
-function compare(x){const v=V(x.id);return `<div class="vote-compare">${[0,1].map(r=>`<section><h3>${r?"Nach der Wendung":"Vor der Wendung"}</h3><p><b>${r?x.dq:x.q}</b></p>${(r?x.do:x.o).map((o,i)=>bar(o,v[r][i],total(v[r]),r?"#14685d":"#44877d")).join("")}<p class="hint">${total(v[r])} Stimmen</p></section>`).join("")}</div><p class="hint">Die Fragen und Antworten unterscheiden sich. Die Balken zeigen hier den Anteil an den jeweils abgegebenen Stimmen; daraus lässt sich nicht ablesen, wer persönlich die Meinung geändert hat.</p>`;}
-function voteBox(x,r){const v=V(x.id),opts=r?x.do:x.o,sum=total(v[r]),cap=limit(x.id);
- return`<h2 data-say>${r?x.dq:x.q}</h2><div class="row" style="margin-bottom:1rem"><label for="class-cap">Anwesende Personen:</label><input id="class-cap" class="cap-input" type="number" inputmode="numeric" min="1" max="99" step="1" value="${cap}"><span id="vote-status" class="hint">${sum} von ${cap} Stimmen · Enthaltungen sind erlaubt.</span></div>
- ${opts.map((o,i)=>`<div class="vote"><span data-say>${o}</span><span class="cnt"><button type="button" data-v="${i},-1" aria-label="Eine Stimme weniger für: ${esc(o)}" ${v[r][i]===0?"disabled":""}>−</button><output aria-label="Stimmen für Antwort ${i+1}">${v[r][i]}</output><button type="button" class="plus" data-v="${i},1" aria-label="Eine Stimme mehr für: ${esc(o)}" ${sum>=cap?"disabled":""}>+</button></span><div class="bars">${bar("Stimmen",v[r][i],cap,"#14685d")}</div></div>`).join("")}
- ${r?'<h3>Beide Abstimmungen</h3>'+compare(x):""}<p class="hint">Eine Stimme pro Person und Runde. Niemand muss seine Wahl offenlegen.</p>`;}
+function compare(x){const v=V(x.id),c=limit();return `<div class="cmp">${x.o.map((o,i)=>`<div><p>${o}</p>${bar("Vorher",v[0][i],c,"#8fb8ad")}${bar("Jetzt",v[1][i],c,"#14685d")}</div>`).join("")}</div><p class="hint">Vorher ${total(v[0])} Stimmen, jetzt ${total(v[1])} Stimmen. Die Balken zeigen die Verteilung in der Klasse, nicht, wer seine Meinung geändert hat.</p>`}
+function voteBox(x,r){const v=V(x.id),sum=total(v[r]),cap=limit();
+ return`${r?'<p class="msg">Dieselbe Frage wie am Anfang. Was denkt ihr jetzt, nach den Rollen und der Wendung?</p>':""}<h2 data-say>${x.q}</h2><div class="row" style="margin-bottom:1rem"><label for="class-cap">Anwesende:</label><input id="class-cap" class="cap-input" type="number" inputmode="numeric" min="1" max="99" step="1" value="${cap}"><span id="vote-status" class="hint">${sum} von ${cap} Stimmen. Enthalten ist erlaubt.</span></div>
+ ${x.o.map((o,i)=>`<div class="vote"><span data-say>${o}</span><span class="cnt"><button type="button" data-v="${i},-1" aria-label="Eine Stimme weniger für: ${esc(o)}" ${v[r][i]===0?"disabled":""}>−</button><output aria-label="Stimmen für Antwort ${i+1}">${v[r][i]}</output><button type="button" class="plus" data-v="${i},1" aria-label="Eine Stimme mehr für: ${esc(o)}" ${sum>=cap?"disabled":""}>+</button></span><div class="bars">${bar(r?"Vorher":"Stimmen",v[0][i],cap,"#8fb8ad")}${r?bar("Jetzt",v[1][i],cap,"#14685d"):""}</div></div>`).join("")}`}
 
-function vClassList(){show(`<h1>Mit der ganzen Klasse</h1><p class="prose">Für Smartboard oder Beamer: Geschichte vorlesen, abstimmen, Rollen besprechen, Wendung zeigen und noch einmal abstimmen. Am Ende seht ihr, ob sich etwas verändert hat. Die Stimmen bleiben nur in der geöffneten Seite. Nach der Wendung stimmt ihr über eine neue Frage ab. Die beiden Verteilungen werden getrennt angezeigt.</p>
+function vClassList(){show(`<h1>Mit der ganzen Klasse</h1><p class="prose">Für Smartboard oder Beamer: Geschichte vorlesen, abstimmen, Rollen besprechen, Wendung zeigen und noch einmal abstimmen. Am Ende seht ihr, ob sich etwas verändert hat. Die Stimmen bleiben nur in der geöffneten Seite.</p>
   <div class="grid">${X.map(x=>`<a class="exp" href="#klasse/${x.id}">${art(x)}<div class="in"><p class="theme">${x.th}</p><h3>${x.t}</h3><p>${x.k}</p><div class="foot"><span>Ab Klasse ${x.ab}, 20 bis 30 Min.</span></div></div></a>`).join("")}</div>`,"Mit der Klasse","klasse");focusTop()}
 function vClass(x,foc){cur=x;const b=[
   ()=>`<h2>Stellt euch vor …</h2><p class="story" data-say>${x.s}</p>`,
@@ -806,7 +798,7 @@ function vClass(x,foc){cur=x;const b=[
   ()=>`<h2>Drei Rollen, drei Blickwinkel</h2><div class="tabs">${[0,1,2].map(i=>`<button type="button" class="btn sec" data-role="${i}" aria-pressed="${i===crole}">Rolle ${i+1}</button>`).join("")}</div><div class="role"><b>Diese Rolle gehört zu: „${x.o[crole]}“</b><p data-say>${x.r[crole][0]}</p></div><p class="q" data-say>${x.r[crole][1]}</p>${timerBox()}`,
   ()=>`<h2>Alles kommt anders.</h2><p class="story" data-say>${x.d}</p><p class="q" data-say>${x.dq}</p><ul>${x.do.map(o=>`<li data-say>${o}</li>`).join("")}</ul>${timerBox()}`,
   ()=>voteBox(x,1),
-  ()=>`<h2>Frage für alle</h2><div class="talk"><p data-say>${x.g}</p></div><p class="q">Wer möchte erzählen, welche Gründe sich durch die neue Frage verändert haben?</p>${compare(x)}${timerBox()}<div class="row" style="margin-top:1.5rem"><a class="btn sec" href="#klasse">Anderes Experiment</a><button type="button" class="btn sec" data-act="reset">Stimmen zurücksetzen</button></div>`][cs]();
+  ()=>`<h2>Frage für alle</h2><div class="talk"><p data-say>${x.g}</p></div><p class="q">Wer möchte erzählen, ob und warum sich die eigene Meinung verändert hat?</p>${compare(x)}${timerBox()}<div class="row" style="margin-top:1.5rem"><a class="btn sec" href="#klasse">Anderes Experiment</a><button type="button" class="btn sec" data-act="reset">Stimmen zurücksetzen</button></div>`][cs]();
   show(`<div class="board"><div class="row between"><p style="margin:.4rem 0"><a href="#klasse">Alle Experimente</a></p><div class="row">${sayBtn()}<button type="button" class="btn sec say" data-act="full" ${document.fullscreenEnabled?"":"hidden"}>${document.fullscreenElement?"Vollbild verlassen":"Vollbild"}</button></div></div><h1>${x.t}</h1>
   <ol class="steps six" style="--n:6" aria-label="Ablauf">${CS.map((s,i)=>`<li class="${i===cs?"now":i<cs?"was":""}"><button type="button" data-cs="${i}" aria-label="${s}" ${i===cs?'aria-current="step"':""}>${s}</button></li>`).join("")}</ol>
   <section class="panel">${b}</section><div class="row between" style="margin-top:1rem"><button type="button" class="btn sec" data-act="cprev" ${cs?"":"disabled style='visibility:hidden'"}>Zurück</button><button type="button" class="btn" data-act="cnext" ${cs<5?"":"disabled style='visibility:hidden'"}>${CS[cs+1]||""}</button></div></div>`,x.t,"klasse");
@@ -815,7 +807,7 @@ function goCs(i){if(i<0||i>5||i===cs||!cur)return;stopTimer();cs=i;vClass(cur,"h
 
 /* ---------- Für Lehrkräfte ---------- */
 function vTeach(){show(`<h1>Für Lehrkräfte und Schulsozialarbeit</h1><div class="prose"><p>Das Gedankenlabor lädt zum Philosophieren ein. Es eignet sich für Werte und Normen, Religion, Deutsch, Politik, Verfügungsstunden, den Klassenrat und die Arbeit in Kleingruppen.</p>
-  <h2>Eine Stunde in 45 Minuten</h2><ol><li><b>5 Minuten, Geschichte:</b> vorlesen und Verständnisfragen klären.</li><li><b>4 Minuten, erste Abstimmung:</b> möglichst anonym auf Zetteln oder freiwillig mit Handzeichen. Die Lehrkraft zählt; keine Namensliste.</li><li><b>9 Minuten, Rollen:</b> drei Gruppen oder Paare übernehmen je eine Rolle, dann pro Rolle ein kurzer Beitrag. Niemand muss öffentlich sprechen.</li><li><b>8 Minuten, Wendung:</b> die neuen Möglichkeiten in Paaren diskutieren; eigene Vorschläge sind erlaubt.</li><li><b>4 Minuten, zweite Abstimmung:</b> die neue Frage nach der Wendung stellen; Verteilungen getrennt betrachten.</li><li><b>10 Minuten, Gespräch:</b> Welche Gründe haben sich verändert? Was ist offen geblieben?</li><li><b>5 Minuten, Puffer und Abschluss:</b> offene Fragen sammeln, Geräte aufräumen und Denkhefte vor Weitergabe löschen.</li></ol>
+  <h2>Eine Stunde in 45 Minuten</h2><ol><li><b>5 Minuten, Geschichte:</b> vorlesen und Verständnisfragen klären.</li><li><b>4 Minuten, erste Abstimmung:</b> möglichst anonym auf Zetteln oder freiwillig mit Handzeichen. Die Lehrkraft zählt; keine Namensliste.</li><li><b>9 Minuten, Rollen:</b> drei Gruppen oder Paare übernehmen je eine Rolle, dann pro Rolle ein kurzer Beitrag. Niemand muss öffentlich sprechen.</li><li><b>8 Minuten, Wendung:</b> die neuen Möglichkeiten in Paaren diskutieren; eigene Vorschläge sind erlaubt.</li><li><b>4 Minuten, zweite Abstimmung:</b> dieselbe Frage wie am Anfang noch einmal stellen und beide Ergebnisse vergleichen.</li><li><b>10 Minuten, Gespräch:</b> Welche Gründe haben sich verändert? Was ist offen geblieben?</li><li><b>5 Minuten, Puffer und Abschluss:</b> offene Fragen sammeln, Geräte aufräumen und Denkhefte vor Weitergabe löschen.</li></ol>
   <p class="hint">Für 25 Lernende reicht meist ein Experiment. Bei langen Beiträgen eine Rolle pro Gruppe besprechen. Bei Zeitdruck die zweite Abstimmung kurz halten, nicht die Reflexion streichen.</p><h2>Gut ins Gespräch kommen</h2><ul><li>Es gibt keine richtige Lösung. Fragen Sie nach Gründen, nicht nach Ergebnissen.</li><li>Halten Sie die eigene Meinung zurück, bis alle zu Wort kamen, die möchten.</li><li>Reden ist freiwillig. Auch „Ich weiß es noch nicht“ ist eine gute Antwort.</li><li>Bleiben Sie bei der Geschichte. Persönliche Erlebnisse werden nicht abgefragt.</li><li>Antworten werden nicht benotet und sagen nichts über den Charakter eines Kindes aus.</li></ul>
   <h2>Wenn etwas nahegeht</h2><p>Gibt ein Kind Hinweise auf eine Belastung, vertiefen Sie das nicht vor der Gruppe. Bieten Sie ein Gespräch in Ruhe und gegebenenfalls eine andere Aufgabe an. Keine absolute Vertraulichkeit versprechen; klären Sie, wer bei Gefährdung helfen muss. Bei Hinweisen auf Gewalt, Selbstgefährdung oder eine mögliche Kindeswohlgefährdung unterbrechen Sie den Ablauf, sorgen für Schutz und handeln nach dem Schutz- und Notfallkonzept Ihrer Schule. Akute Gefährdung hat Vorrang. Das Experiment ersetzt keine Beratung oder Fallklärung.</p>
   <h2>Geräte und Daten</h2><p>Die Datei lädt keine externen Skripte, Schriften oder Bilder und sendet keine Antworten. Beim Abruf über eine Schulhomepage können dort übliche Serverzugriffe anfallen. Externe Links öffnen erst beim Anklicken andere Seiten. Vorlesen ist nur mit einer vom Browser als lokal ausgewiesenen deutschen Stimme verfügbar. Standardmäßig liegt das Denkheft im Tab-Speicher; Browser können Tabs wiederherstellen. An gemeinsam genutzten Geräten: Merken nicht einschalten, weitere Tabs schließen, im Denkheft „Fertig, Gerät weitergeben“ wählen und Erfolgsmeldung beachten. Gedruckte oder heruntergeladene Notizen sind getrennt zu behandeln. Keine Namen oder identifizierenden Erlebnisse erfassen.</p></div>
@@ -826,20 +818,19 @@ function vTeach(){show(`<h1>Für Lehrkräfte und Schulsozialarbeit</h1><div clas
 const src='<p class="psrc">Gedankenlabor, © Dr. Edmund Bruns, CC BY-NC 4.0, www.edmundbruns.com</p>';
 function preparePrint(h){$("#print").innerHTML=h;document.body.classList.add("print-ready")}function clearPrint(){$("#print").innerHTML="";document.body.classList.remove("print-ready")}function doPrint(h){preparePrint(h);window.print()}window.addEventListener("afterprint",clearPrint);window.addEventListener("beforeprint",()=>{if(!document.body.classList.contains("print-ready"))preparePrint(location.hash.startsWith("#heft")?heft():location.hash.startsWith("#lehrkraefte")?X.map(sheet).join(""):cur?sheet(cur):X.map(sheet).join(""));})
 const sheet=x=>`<div class="sheet"><h1>${x.t}</h1><div class="pbox"><b>Stell dir vor …</b><p>${x.s}</p><b>${x.q}</b><br>${x.o.map((o,i)=>"ABC"[i]+") "+o).join("<br>")}</div>${x.r.map((r,i)=>`<div class="cut"><b>Rolle zu Antwort ${"ABC"[i]}</b><p>${r[0]}</p><b>${r[1]}</b></div>`).join("")}<div class="cut"><b>Alles kommt anders</b><p>${x.d}</p><b>${x.dq}</b><br>${x.do.map(o=>"☐ "+o).join("<br>")}</div><div class="pbox"><b>Frage für ein Gespräch</b><br>${x.g}</div>${src}</div>`;
-const archivedHTML=()=>legacy.length?`<h2>Archiv der vorherigen Fassung</h2>${legacy.map(e=>`<div class="entry"><h2>${esc(by(e.id).t)}</h2><dl>${e.rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div>`).join("")}`:"";
-const heft=()=>`<h1>Mein Denkheft</h1>${X.filter(x=>used(D[x.id])).map(x=>`<div class="entry"><h2>${x.t}</h2><dl>${rows(x).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div>`).join("")}${archivedHTML()}${src}`;
+const heft=()=>`<h1>Mein Denkheft</h1>${X.filter(x=>used(D[x.id])).map(x=>`<div class="entry"><h2>${x.t}</h2><dl>${rows(x).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div>`).join("")}${src}`;
 function txt(){const t="MEIN DENKHEFT\r\n\r\n"+X.filter(x=>used(D[x.id])).map(x=>x.t.toUpperCase()+"\r\n\r\n"+rows(x).map(([a,b])=>a+"\r\n"+b.replace(/\r?\n/g,"\r\n")).join("\r\n\r\n")).join("\r\n\r\n----------\r\n\r\n");
-  const old=legacy.length?"\r\n\r\nARCHIV DER VORHERIGEN FASSUNG\r\n\r\n"+legacy.map(e=>by(e.id).t+"\r\n"+e.rows.map(([a,b])=>a+"\r\n"+b).join("\r\n\r\n")).join("\r\n----------\r\n"):"";const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t+old],{type:"text/plain;charset=utf-8"}));a.download="mein-denkheft.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2e3)}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/plain;charset=utf-8"}));a.download="mein-denkheft.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2e3)}
 function ask(t,b,btns){dlg.innerHTML=`<h2 id="dlgT">${t}</h2>${b}<div class="row">${btns}</div>`;dlg.showModal();const first=dlg.querySelector("button");if(first)first.focus()}
 $("#about").onclick=()=>ask("Hier darfst du zweifeln.",`<p>Das Gedankenlabor ist für junge Menschen und alle, die gerne Fragen stellen. Es gibt keine Punkte, keine richtige Meinung und keine Bewertung deiner Person.</p><p>Du entscheidest, begründest und prüfst deine Gedanken. Das Denkheft bleibt in diesem Browser oder, wenn der Speicher blockiert ist, nur auf der geöffneten Seite. Du brauchst keine Anmeldung. Notiere keine Namen oder persönlichen Geheimnisse. Vor der Weitergabe: im Denkheft löschen, weitere Tabs schließen.</p><p>Beschäftigt dich ein Thema, sprich mit einem Menschen, dem du vertraust, zum Beispiel aus der Schulsozialarbeit. Die Nummer gegen Kummer erreichst du kostenlos unter <a href="tel:116111">116 111</a>.</p>`,'<button type="button" class="btn" data-act="close">Verstanden</button>');
 
 /* ---------- Ereignisse ---------- */
-document.addEventListener("input",ev=>{const t=ev.target,f=t.dataset?.f;if(!f||!cur)return;const e=E(cur.id);if(f==="r"&&e.c!==null)e.r[e.c]=t.value;else if(["a","f"].includes(f))e[f]=t.value;else return;e.done=false;save()});
+document.addEventListener("input",ev=>{const t=ev.target,f=t.dataset?.f;if(!f||!cur)return;const e=E(cur.id);if(f==="r"&&e.c!==null)e.r[e.c]=t.value;else if(["a","f"].includes(f))e[f]=t.value;else return;save()});
 document.addEventListener("change",ev=>{const t=ev.target;
  if(t.id==="keep"){setKeep(t.checked);return}
- if(t.id==="class-cap"&&cur){let n=clampInt(t.value,1,99),used=Math.max(total(V(cur.id)[0]),total(V(cur.id)[1]));classLimit[cur.id]=Math.max(n,used,1);vClass(cur,false);$("#class-cap").focus();announce("Anwesende: "+limit(cur.id)+". Bereits erfasste Stimmen bleiben erhalten.");return}
+ if(t.id==="class-cap"&&cur){let n=clampInt(t.value,1,99),used=Math.max(total(V(cur.id)[0]),total(V(cur.id)[1]));classLimit=Math.max(n,used,1);vClass(cur,false);$("#class-cap").focus();announce("Anwesende: "+limit(cur.id)+". Bereits erfasste Stimmen bleiben erhalten.");return}
  if(t.type==="radio"&&cur&&["c","d","v"].includes(t.name)){const e=E(cur.id),old=e[t.name],v=validChoice(Number(t.value));if(v===null)return;e[t.name]=v;const er=$("#err");if(er)er.innerHTML="";
- if(old!==v){e.done=false;if(t.name==="c"&&old!==null){e.max=0;note="Andere erste Antwort: Bitte gehe die folgenden Schritte erneut durch. Deine bisherigen Notizen und Antworten bleiben erhalten und können angepasst werden.";const ri=$("#roleinfo");if(ri)ri.innerHTML='<p class="msg">'+esc(note)+'</p>';}
+ if(old!==v){if(t.name!=="v")e.done=false;if(t.name==="c"&&old!==null){e.max=0;note="Andere erste Antwort: Bitte gehe die folgenden Schritte erneut durch. Deine bisherigen Notizen und Antworten bleiben erhalten und können angepasst werden.";const ri=$("#roleinfo");if(ri)ri.innerHTML='<p class="msg">'+esc(note)+'</p>';}
  if(t.name==="d"&&old!==null)e.max=Math.min(e.max,2);
  $$("[data-step]",main).forEach(b=>b.disabled=Number(b.dataset.step)>e.max);save();}}});
 
@@ -860,7 +851,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b
     case"full":try{Promise.resolve(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>announce("Vollbild ist in diesem Browser nicht verfügbar."))}catch{announce("Vollbild ist in diesem Browser nicht verfügbar.")}return;
     case"pheft":return doPrint(heft());case"txt":return txt();
     case"close":return dlg.close();
-    case"handover":return ask("Alles löschen und weitergeben?","<p>Alle Antworten und Notizen im Denkheft dieses Browsers (auch das Archiv) sowie die Stimmen in diesem Tab werden gelöscht. Andere geöffnete Tabs, exportierte Dateien und Ausdrucke bleiben unberührt. Das lässt sich nicht rückgängig machen. Möchtest du etwas behalten, drucke oder speichere es vorher.</p>",'<button type="button" class="btn sec" data-act="close">Noch nicht</button><button type="button" class="btn danger" data-act="wipe">Alles löschen</button>');
+    case"handover":return ask("Alles löschen und weitergeben?","<p>Alle Antworten und Notizen im Denkheft dieses Browsers sowie die Stimmen in diesem Tab werden gelöscht. Andere geöffnete Tabs, exportierte Dateien und Ausdrucke bleiben unberührt. Das lässt sich nicht rückgängig machen. Möchtest du etwas behalten, drucke oder speichere es vorher.</p>",'<button type="button" class="btn sec" data-act="close">Noch nicht</button><button type="button" class="btn danger" data-act="wipe">Alles löschen</button>');
     case"wipe":{const ok=wipe();cur=null;step=0;clearPrint();dlg.close();history.replaceState(null,"","#start");vStart();focusTop();return ask(ok?"Fertig":"Löschung nicht vollständig bestätigt",ok?"<p>Das Denkheft dieses Tabs und die zugänglichen gespeicherten Kopien wurden gelöscht. Schließe weitere Tabs und entferne bei Bedarf exportierte Dateien.</p>":"<p>"+esc(storageProblem)+"</p>",'<button type="button" class="btn" data-act="close">Neu anfangen</button>')}}});
 document.addEventListener("keydown",ev=>{if(!location.hash.startsWith("#klasse/")||!cur||dlg.open||ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.target.closest?.("input,textarea,select,button,a,[contenteditable=true]"))return;if(ev.key==="ArrowRight"||ev.key==="PageDown"){ev.preventDefault();goCs(cs+1)}if(ev.key==="ArrowLeft"||ev.key==="PageUp"){ev.preventDefault();goCs(cs-1)}});
 function route(){stopTimer();if(dlg.open)dlg.close();const[h,id]=location.hash.slice(1).split("/"),x=by(id);
