@@ -1,7 +1,7 @@
 // Schach-AG-Planer: private Seite mit Passwort. © Dr. Edmund Bruns
 import { DurableObject } from 'cloudflare:workers';
 
-const PFAD = /^(plan\/(einstellungen|stand|kalender)|termine\/\d{4}-\d{2}-\d{2})$/;
+const PFAD = /^(plan\/(einstellungen|stand|kalender)|termine\/\d{4}-\d{2}-\d{2}|anwesend\/\d{4}-\d{2}-\d{2}|gruppe\/\d{4}-[12])$/;
 const TAGE = 180;
 const enc = new TextEncoder();
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -34,7 +34,20 @@ export class Speicher extends DurableObject {
   async gueltig(t) { const k = 'sitzung:' + await summe(t), bis = await this.s.get(k); if (!bis) return false; if (bis < Date.now()) { await this.s.delete(k); return false; } return true; }
   async abmelden() { for (const k of (await this.s.list({ prefix: 'sitzung:' })).keys()) await this.s.delete(k); }
   async alles() { return Object.fromEntries([...(await this.s.list({ prefix: 'd:' }))].map(([k, v]) => [k.slice(2), v])); }
-  async setzen(p, v) { await this.s.put('d:' + p, v); }
+  async setzen(p, v) { await this.s.put('d:' + p, v); if (/^(gruppe|anwesend)/.test(p) && !(await this.s.getAlarm())) await this.s.setAlarm(Date.now() + 7 * 864e5); }
+  // Kinderlisten und Anwesenheit loeschen sich nach dem Halbjahr: 1. Halbjahr am 1. Mai, 2. Halbjahr am 1. Oktober.
+  async alarm() {
+    const heute = new Date().toISOString().slice(0, 10); let rest = 0;
+    const frist = (j, h) => h === 1 ? `${j + 1}-05-01` : `${j + 1}-10-01`;
+    for (const k of (await this.s.list({ prefix: 'd:' })).keys()) {
+      let m, ende;
+      if ((m = k.match(/^d:gruppe\/(\d{4})-([12])$/))) ende = frist(+m[1], +m[2]);
+      else if ((m = k.match(/^d:anwesend\/(\d{4})-(\d{2})/))) { const j = +m[1], mo = +m[2]; ende = mo >= 8 ? frist(j, 1) : mo === 1 ? frist(j - 1, 1) : frist(j - 1, 2); }
+      else continue;
+      if (heute >= ende) await this.s.delete(k); else rest++;
+    }
+    if (rest) await this.s.setAlarm(Date.now() + 7 * 864e5);
+  }
 }
 
 const KOPF = {
@@ -48,12 +61,12 @@ const cookie = t => `__Host-planer=${t}; Path=/; Max-Age=${TAGE * 86400}; HttpOn
 
 export default {
   async fetch(req, env) {
-    const eu = env.SPEICHER.jurisdiction('eu'), url = new URL(req.url), sp = eu.get(eu.idFromName('planer'));
+    const eu = env.LOKAL ? env.SPEICHER : env.SPEICHER.jurisdiction('eu'), url = new URL(req.url), sp = eu.get(eu.idFromName('planer'));
     const p = url.pathname, schreibt = req.method !== 'GET' && req.method !== 'HEAD';
     const roboter = (req.headers.get('Authorization') || '').match(/^Bearer (.{20,100})$/)?.[1];
     if (roboter) { // Sonntagslauf: darf lesen und nur die Kalenderdaten schreiben
       if (!env.SONNTAG_PRUEFSUMME || !gleich(await summe(roboter), env.SONNTAG_PRUEFSUMME)) return json({ fehler: 'kein Zugang' }, 401);
-      if (req.method === 'GET' && p === '/api/daten') return json(await sp.alles());
+      if (req.method === 'GET' && p === '/api/daten') return json(Object.fromEntries(Object.entries(await sp.alles()).filter(([k]) => /^(plan|termine)\//.test(k))));
       if (req.method === 'PUT' && p === '/api/doc/plan/kalender') return speichern(req, sp, 'plan/kalender');
       return json({ fehler: 'nicht erlaubt' }, 403);
     }

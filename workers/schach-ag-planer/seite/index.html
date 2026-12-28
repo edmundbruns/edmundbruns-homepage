@@ -36,6 +36,10 @@ select,textarea{width:100%;font-size:17px;padding:10px 12px;border:2px solid var
 <main class="w" id="std" hidden></main>
 <style>#rueck{background:var(--tint);padding-block:28px 32px;margin-top:36px}.st{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.st button{flex:1 1 170px;text-align:center}.st [aria-pressed=true]{background:var(--deep);color:#fff}.st #s_ok[aria-pressed=true]{background:#1f7a3d;border-color:#1f7a3d}
 #offen{display:flex;flex-wrap:wrap;gap:8px 20px;margin:4px 0 16px}#offen label{display:flex;gap:9px;align-items:center;min-height:44px}#offen input{width:22px;height:22px;accent-color:#14555f}#rueck textarea{min-height:88px;display:block;margin-top:6px}.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}#msg{margin-top:12px;font-weight:600}</style>
+<style>#anw{padding-block:28px 32px;margin-top:36px;border-top:3px solid var(--deep)}#anw ul{list-style:none;margin:14px 0 0;padding:0}#anw li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}#anw .n{font-weight:700;font-size:19px;overflow-wrap:anywhere}#anw .n small{display:block;font-weight:400;font-size:15px;color:var(--mut)}#anw .w3{display:flex;gap:6px}#anw .w3 button{min-width:74px;text-align:center;padding:8px 10px}#anw [data-w=da][aria-pressed=true]{background:#1f7a3d;border-color:#1f7a3d;color:#fff}#anw [data-w=fehlt][aria-pressed=true],#anw [data-w=ent][aria-pressed=true]{background:var(--gelb);border-color:var(--gelb);color:#2b1c0c}#neukind{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:end}#neukind label{flex:1 1 240px}#neukind input{font:inherit;width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;display:block;margin-top:4px}#zahl{font-weight:700;margin-top:14px}#anw .kn{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}@media(max-width:560px){#anw li{grid-template-columns:minmax(0,1fr)}#anw .w3 button{flex:1}}</style>
+<section id="anw" hidden><div class="w"><h3 id="af"></h3><div class="kn"><button id="alleda" class="p">Alle sind da</button></div><ul id="al"></ul><p id="zahl" role="status"></p>
+<form id="neukind"><label>Kind hinzufügen, Vorname oder Kürzel<input id="kname" maxlength="40" autocomplete="off"></label><button>Hinzufügen</button></form>
+<div class="kn"><button id="bearb">Liste bearbeiten</button><button id="csv">Anwesenheit herunterladen</button></div><p id="am" role="status" style="margin-top:12px;font-weight:600"></p></div></section>
 <section id="rueck" hidden><div class="w"><h3 id="rf"></h3><div class="st"><button id="s_ok">Geschafft</button><button id="s_teil">Teilweise geschafft</button><button id="s_aus">Ausgefallen</button></div>
 <div id="offenw" hidden><p>Kreuze an, was beim nächsten Mal noch dran ist.</p><div id="offen"></div></div>
 <div class="zwei"><label>Notiz für die nächste Stunde, ohne Namen von Kindern<textarea id="notiz" maxlength="1500"></textarea></label><label>Anderes Thema für diesen Termin<select id="thema" style="margin-top:6px"></select></label></div><p id="msg" role="status"></p></div></section>
@@ -88,7 +92,7 @@ const kl=()=>{const k=E.klassen||[];return 'Klasse '+(k.length>2&&k.at(-1)-k[0]=
 function zeiten(w){const T=[18,21,36].includes(w),D=[11,26,35].includes(w);
  return T?[[[0,5],[1,5],[2,20]],[[3,5],[4,15],[5,10]]]:D?[[[0,5],[1,10],[2,15]],[[3,5],[4,18],[5,7]]]:w===2?[[[0,6],[1,12],[2,12,1]],[[2,8,2],[3,10],[4,7],[5,5]]]:[[[0,6],[1,12],[2,12,1]],[[2,12,2],[3,5],[4,7],[5,6]]]}
 const uhr=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
-function koffer(s){const p=packen(s.w);return p.length?`<div class="kof"><h3>Das brauchst du für ${E.kinder} Kinder</h3><ul>${p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${E.kinder%2?'<p>Ungerade Zahl: Zwei Kinder spielen, ein drittes ist Schiedsrichter. Danach wechseln.</p>':''}</div>`:''}
+function koffer(s){const p=packen(s.w);return p.length?`<div class="kof"><h3>Das brauchst du für ${anzahl()} Kinder</h3><ul>${p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${anzahl()%2?'<p>Ungerade Zahl: Zwei Kinder spielen, ein drittes ist Schiedsrichter. Danach wechseln.</p>':''}</div>`:''}
 function verlauf(s,t){
  if(!s.w)return '<div class="blk"><h3>14:00 bis 14:30 Uhr</h3><div class="ph"><div class="z"><b>30 Min.</b>Nachholen</div><div><p class="t">Offene Themen aus dem Halbjahr</p><p>Nimm die Aufgaben, die beim Lerncheck schwer waren. Wer sicher ist, hilft als Partner.</p></div><div class="m"><a href="https://ludgerus-schachdiplom.netlify.app/" target="_blank" rel="noopener">Ludgerus-Schachdiplom online</a></div></div></div><p class="pause">Pause bis 15:00 Uhr</p><div class="blk"><h3>15:00 bis 15:30 Uhr</h3><div class="ph"><div class="z"><b>30 Min.</b>Spielen</div><div><p class="t">Freie Partien in der Aufsteiger-Runde</p><p>Wer gewinnt, rückt ein Brett nach oben. Wer verliert, rückt ein Brett nach unten.</p></div><div class="m"><a href="https://edmundbruns.github.io/schachstunde/#woche-10" target="_blank" rel="noopener">Ergebnisliste in der SchachStunde</a></div></div></div>';
  const teil=n=>s.w===9||s.w===10||s.w===20?['','Erste Runde','Zweite Runde, Rollen gewechselt'][n]:s.w<3?['','Erster Teil','Zweiter Teil'][n]:['','Zuerst zu zweit','Dann das Arbeitsblatt allein'][n];
@@ -100,13 +104,13 @@ function zeige(){if(G)return;
  const naechste=T.find(x=>!x.s)||T.at(-1);if(!wahl||!T.some(x=>x.d===wahl))wahl=naechste.d;
  const t=T.find(x=>x.d===wahl),i=T.indexOf(t),aus=t.s==='aus',s=aus?null:st(t.w);
  $('lade').hidden=true;$('frage').hidden=true;for(const k of['weg','std','rueck','liste'])$(k).hidden=false;
- $('kopf').textContent=hj().name+', '+TAGE[E.tag]+', 14:00 bis 15:30 Uhr, '+kl()+', '+E.kinder+' Kinder';
+ $('kopf').textContent=hj().name+', '+TAGE[E.tag]+', 14:00 bis 15:30 Uhr, '+kl()+', '+anzahl()+' Kinder';
  const name=x=>x.s==='aus'?(x.grund?'Fällt aus: '+x.grund:'Ausgefallen'):st(x.w).thema+(x.fort?' (Fortsetzung)':'');
  $('weg').innerHTML=T.map(x=>`<button data-d="${x.d}" aria-pressed="${x.d===wahl}" aria-label="${esc(lang(x.d)+': '+name(x))}">${kurz(x.d)}${x.s==='ok'?'<span class="s ok">✓</span>':x.s==='teil'?'<span class="s x">teilweise</span>':x.s==='aus'?'<span class="s x">entfällt</span>':x===naechste?'<span class="s">♟</span>':x===T.at(-1)?'<span class="s">♛</span>':''}</button>`).join('');
  const vor=T.slice(0,i).reverse().find(x=>x.r.notiz),h=s?.h||{};
  $('std').innerHTML=`<p class="datum">${esc(lang(t.d))}${t.d===heute?', heute':''}</p>`+(aus?'<h2>Dieser Termin fällt aus</h2><p class="ziel">'+(t.grund?esc(t.grund)+'. ':'')+'Das Thema steht beim nächsten Termin.</p>'+(t.grund?'<p style="margin-top:16px"><button id="doch">Findet doch statt</button></p>':''):
  `<h2>${esc(s.thema)}${t.fort?' (Fortsetzung)':''}</h2><p class="ziel">„${esc(s.ziel)}“</p>`)+(!aus&&t.hin.length?`<p class="merk">Bitte prüfen: ${esc(t.hin.join('; '))}</p>`:'')+(vor?`<p class="merk">Notiz vom ${kurz(vor.d)}: ${esc(vor.r.notiz)}</p>`:'')+(aus?'':
- (s.w&&dl?`<div class="dl"><button class="p" data-pdf="lehrkraft">Für dich herunterladen<small>Verlauf und Lösungen, PDF, ${s.sL} Seiten</small></button><button class="p" data-pdf="kinder">Zum Kopieren herunterladen<small>${esc(s.kopie.map(x=>x.replace(/ \(.*/,'')).join(', '))}, PDF, ${s.sK} Seiten</small></button></div>`:'')+(i===0&&(E.start||1)>1?'<p class="merk">Erste Stunde: Beginne mit Kennenlernspiel und AG-Regeln aus <a style="color:inherit" href="https://edmundbruns.github.io/schachstunde/#woche-1" target="_blank" rel="noopener">Stunde 1</a>. Kürze dafür die Übung.</p>':'')+(s.w===36&&(E.start||1)<19?'<p class="merk">Lass Jahresrätsel und Jahres-Lerncheck weg. Sie enthalten Themen, die ihr noch nicht hattet.</p>':'')+koffer(s)+(E.vor==='gemischt'?'':verlauf(s,t))+
+ '<p style="margin-top:18px"><button id="zuranw">Anwesenheit eintragen</button></p>'+(s.w&&dl?`<div class="dl"><button class="p" data-pdf="lehrkraft">Für dich herunterladen<small>Verlauf und Lösungen, PDF, ${s.sL} Seiten</small></button><button class="p" data-pdf="kinder">Zum Kopieren herunterladen<small>${esc(s.kopie.map(x=>x.replace(/ \(.*/,'')).join(', '))}, PDF, ${s.sK} Seiten</small></button></div>`:'')+(i===0&&(E.start||1)>1?'<p class="merk">Erste Stunde: Beginne mit Kennenlernspiel und AG-Regeln aus <a style="color:inherit" href="https://edmundbruns.github.io/schachstunde/#woche-1" target="_blank" rel="noopener">Stunde 1</a>. Kürze dafür die Übung.</p>':'')+(s.w===36&&(E.start||1)<19?'<p class="merk">Lass Jahresrätsel und Jahres-Lerncheck weg. Sie enthalten Themen, die ihr noch nicht hattet.</p>':'')+koffer(s)+(E.vor==='gemischt'?'':verlauf(s,t))+
  (h.hilfe?`<div class="hin"><p><b>${E.vor==='gemischt'?'Für Anfänger':'Hilfe'}</b>${esc(h.hilfe)}</p><p><b>${E.vor==='gemischt'?'Für Erfahrene':'Für Schnelle'}</b>${esc(h.zusatz)}</p><p><b>Wenn die Zeit knapp wird</b>${esc(h.kuerzen)}</p></div>`:'')+(E.vor==='gemischt'?verlauf(s,t):'')+(s.w?`<p style="margin-top:20px"><a href="https://edmundbruns.github.io/schachstunde/#woche-${s.w}" target="_blank" rel="noopener">Diese Stunde in der SchachStunde öffnen</a></p>`:''));
  $('rf').textContent='Wie lief die Stunde am '+kurz(t.d)+'?';
  for(const k of['ok','teil','aus'])$('s_'+k).setAttribute('aria-pressed',(t.s||'')===k);
@@ -114,6 +118,7 @@ function zeige(){if(G)return;
  $('offenw').hidden=t.r.status!=='teil';$('offen').innerHTML=s?s.ph.map((p,j)=>`<label><input type="checkbox" id="o${j}" value="${j}" ${t.r.offen?.includes(j)?'checked':''}>${esc(p.n)}</label>`).join(''):'';
  if(document.activeElement!==$('notiz'))$('notiz').value=t.r.notiz||'';
  $('thema').innerHTML='<option value="">Nach Plan</option>'+L.map(x=>`<option value="${x.w}" ${t.r.thema===x.w?'selected':''}>${x.w}. ${esc(x.thema)}</option>`).join('');$('thema').disabled=aus;
+ anwesenheit(t);
  let html='',letzte='';for(const x of plan){if(x.frei){if(x.frei!==letzte)html+=`<li class="f">${esc(x.frei)}</li>`;letzte=x.frei;continue}
   html+=`<li><button data-d="${x.d}"><span class="d">${dat(x.d).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})}</span><span>${esc(name(x))}</span><span class="${x.s==='ok'?'g':'d'}">${{ok:'Geschafft',teil:'Teilweise',aus:''}[x.s]||''}</span></button></li>`}
  $('liste').querySelector('ol').innerHTML=html;
@@ -133,7 +138,7 @@ const FRAGEN=[
  {k:'maedchen',q:'Gib ein, wie viele Mädchen dabei sind. Das zählt nur für eine Mädchenmannschaft im Schulschach.',min:0,frei:1}];
 let G=null,schritt=0;
 function frage(neu){if(!G||neu){G={};schritt=0}malFrage()}
-function malFrage(){const f=FRAGEN[schritt];$('lade').hidden=true;$('frage').hidden=false;for(const k of['weg','std','rueck','liste'])$(k).hidden=true;
+function malFrage(){const f=FRAGEN[schritt];$('lade').hidden=true;$('frage').hidden=false;for(const k of['weg','std','anw','rueck','liste'])$(k).hidden=true;
  $('fq').textContent=f.q;$('fm').textContent='';const alt=G[f.k]??S.hj?.[G.hj]?.[f.k],w=f.k==='hj'?halbjahre().filter(h=>h.bis>=HEUTE).map(h=>[h.id,h.name]):f.w;
  $('ff').innerHTML=(f.mehr?Array.from({length:10},(_,i)=>`<button type="button" class="klasse" data-kl="${i+1}" aria-pressed="${(alt||[]).includes(i+1)}">${i+1}</button>`).join('')+'<button style="flex-basis:100%;max-width:140px">Weiter</button>':w?w.map(([v,n])=>`<button type="button" data-a="${v}">${esc(n)}</button>`).join(''):`<input id="fz" type="number" inputmode="numeric" min="${f.min}" max="${f.max||G.kinder}" value="${alt??''}" aria-labelledby="fq"><button>Weiter</button>`+(f.frei?'<button type="button" data-a="">Ohne Angabe weiter</button>':''))+(schritt?'<button type="button" data-zur="1">Zurück</button>':'');
  (w||f.mehr?$('fq'):$('fz')).focus({preventScroll:true})}
@@ -141,16 +146,34 @@ function antwort(v){const f=FRAGEN[schritt];G[f.k]=v;if(f.k==='vor')G.start=VOR.
  if(schritt<FRAGEN.length)return malFrage();const {hj:id,...n}=G,alt=S.hj?.[id];G=null;S={...S,aktiv:id};E=alt||{};plansetzen({...n,ab:alt?.ab||HEUTE});scrollTo(0,0)}
 $('ff').addEventListener('submit',e=>{e.preventDefault();const f=FRAGEN[schritt];if(f.mehr){const k=[...document.querySelectorAll('[data-kl][aria-pressed=true]')].map(b=>+b.dataset.kl);if(!k.length){$('fm').textContent='Wähle mindestens eine Klasse.';return}return antwort(k)}const max=f.max||G.kinder,v=Number($('fz').value);if($('fz').value===''||!Number.isInteger(v)||v<f.min||v>max){$('fm').textContent=`Gib eine Zahl von ${f.min} bis ${max} ein.`;return}antwort(v)});
 // Mengen aus der Kinderzahl
-function packen(w){const n=E.kinder;if(!n)return[];const p=Math.floor(n/2),o=[`${p} ${p===1?'Brett':'Bretter'} mit Figuren`];
+const anzahl=()=>kinder().length||E.kinder;
+function packen(w){const n=anzahl();if(!n)return[];const p=Math.floor(n/2),o=[`${p} ${p===1?'Brett':'Bretter'} mit Figuren`];
  if([20,21,36].includes(w))o.push(`${p} ${p===1?'Schachuhr':'Schachuhren'}, falls vorhanden`);
  if(w)for(const x of st(w).kopie){const l=x.replace(/ \((zwei|vier) pro Blatt\)/,''),z=/Aufbaukarte/.test(x)?Math.ceil(p/6):/Turnierkarten/.test(x)?Math.ceil(n/4):/Urkunden: /.test(x)?n-1:/rkunde|Partieformular/.test(x)?Math.ceil(n/2):/^Arbeits|^Lerncheck|Test Teil/.test(x)?n:1;if(!(w===36&&(E.start||1)<19&&/^Arbeits|^Lerncheck/.test(x)))o.push(`${z} × ${l}`)}
  else o.push('1 × Ergebnisliste Aufsteiger-Runde');return o}
-const bild=()=>JSON.stringify([S,K.stand,Object.keys(R).sort().map(k=>[k,R[k].status,R[k].notiz,R[k].thema,R[k].offen])]);
+const bild=()=>JSON.stringify([S,K.stand,GR,A,Object.keys(R).sort().map(k=>[k,R[k].status,R[k].notiz,R[k].thema,R[k].offen])]);
 // Kurzfassung des berechneten Plans, damit Claude sonntags den nächsten Termin lesen kann
 const stand=()=>({halbjahr:hj()?.name||null,gruppe:{klassen:E.klassen||[],vorkenntnisse:VOR.find(x=>x[0]===E.vor)?.[1]||null,kinder:E.kinder??null,maedchen:E.maedchen??null},termine:plan.filter(x=>!x.frei).map(x=>({datum:x.d,woche:x.w??null,thema:x.w==null?'Ausgefallen'+(x.grund?': '+x.grund:''):st(x.w).thema,fortsetzung:!!x.fort,offen:x.fort||[],hinweise:x.hin,packen:x.w==null?[]:packen(x.w)})),passtNichtMehr:raus.map(w=>st(w).thema)});
 const sortiert=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(a=>[a,v[a]])):v);
 // Aendern sich Kalenderdaten, wird die Kurzfassung beim Oeffnen nachgezogen
 async function abgleich(){try{const d=await db?.doc('plan/stand').get?.();if(d&&!d.metadata?.fromCache&&!G&&hj()&&E.tag){rechne();const n=stand();if(!d.exists||sortiert(d.data())!==sortiert(n))await db.doc('plan/stand').set(n)}}catch(x){}}
+// Anwesenheit: Liste je Halbjahr, Eintraege je Termin
+let GR={},A={},bearbeiten=false,sicher=null;const kinder=()=>GR[S.aktiv]?.kinder||[];
+const NAMEN={da:'da',fehlt:'fehlt',ent:'entschuldigt'};
+function anwesenheit(t){const k=kinder(),a=A[t.d]||{},aus=t.s==='aus';$('anw').hidden=aus;if(aus)return;
+ $('af').textContent=k.length?'Wer ist am '+kurz(t.d)+' da?':'Trage die Kinder deiner Gruppe ein.';
+ const tage=plan.filter(x=>!x.frei&&A[x.d]&&Object.keys(A[x.d]).length);
+ $('al').innerHTML=k.map(x=>{const e=tage.filter(d=>A[d.d][x.id]),da=e.filter(d=>A[d.d][x.id]==='da').length;
+  return `<li><span class="n">${esc(x.name)}${e.length?`<small>${da} von ${e.length} Terminen da</small>`:''}</span><span class="w3">${bearbeiten?`<button data-weg="${esc(x.id)}">${sicher===x.id?'Wirklich entfernen':'Entfernen'}</button>`:Object.keys(NAMEN).map(w=>`<button data-w="${w}" data-kind="${esc(x.id)}" aria-pressed="${a[x.id]===w}" aria-label="${esc(x.name)} ${NAMEN[w]}">${w==='ent'?'entsch.':NAMEN[w]}</button>`).join('')}</span></li>`}).join('');
+ const z=w=>k.filter(x=>a[x.id]===w).length,offen=k.length-z('da')-z('fehlt')-z('ent');
+ $('zahl').textContent=k.length?`${z('da')} da, ${z('fehlt')} ${z('fehlt')===1?'fehlt':'fehlen'}, ${z('ent')} entschuldigt${offen?`, ${offen} offen`:''}`:'';
+ $('alleda').parentNode.hidden=!k.length||bearbeiten;$('neukind').hidden=k.length>0&&!bearbeiten;$('csv').hidden=!tage.length;$('bearb').hidden=!k.length;$('bearb').textContent=bearbeiten?'Fertig':'Liste bearbeiten'}
+const letzt={};
+function merken(pfad,daten){letzt[pfad]=daten;kette=kette.then(()=>{if(letzt[pfad]!==daten)return;return db.doc(pfad).set(daten).then(()=>{$('am').textContent='Gespeichert.'})}).catch(()=>{$('am').textContent='Nicht gespeichert. Prüfe die Verbindung und tippe noch einmal.'})}
+const eintrag=n=>{A={...A,[wahl]:{...(A[wahl]||{}),...n}};for(const k in A[wahl])if(!A[wahl][k])delete A[wahl][k];$('am').textContent='';anwesenheit(plan.find(x=>x.d===wahl));merken('anwesend/'+wahl,A[wahl])};
+const liste=k=>{GR={...GR,[S.aktiv]:{kinder:k}};zeige();merken('gruppe/'+S.aktiv,GR[S.aktiv])};
+$('neukind').addEventListener('submit',e=>{e.preventDefault();const n=$('kname').value.trim();if(!n)return;if(kinder().some(x=>x.name.toLowerCase()===n.toLowerCase())){$('am').textContent='Diesen Namen gibt es schon. Ergänze zum Beispiel einen Buchstaben.';return}
+ bearbeiten=true;$('kname').value='';liste([...kinder(),{id:'k'+Date.now().toString(36),name:n}].sort((a,b)=>a.name.localeCompare(b.name,'de')));$('kname').focus()});
 let kette=Promise.resolve();
 function sichern(pfad,daten,text){if(!db){$('msg').textContent='Nicht gespeichert: Lade die Seite neu.';return}
  kette=kette.then(()=>db.doc(pfad).set(daten)).then(()=>{rechne();return db.doc('plan/stand').set(stand())}).then(()=>{$('msg').textContent=text||'Gespeichert.'}).catch(()=>{$('msg').textContent='Speichern hat nicht geklappt. Tippe noch einmal.'})}
@@ -163,7 +186,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(b.dataset.zur){schritt--;return malFrage()}
  if(b.id==='doch')return termin({statt:true},'Der Termin findet statt.');
  if(b.id==='neufrage'){frage(true);scrollTo(0,0);return}
- if(b.dataset.d){const ausListe=b.closest('#liste');wahl=b.dataset.d;$('msg').textContent='';$('notiz').blur();zeige();if(ausListe)$('std').scrollIntoView();else $('weg').querySelector('[aria-pressed=true]').focus();return}
+ if(b.dataset.kind){const w=b.dataset.w,id=b.dataset.kind;eintrag({[id]:A[wahl]?.[id]===w?null:w});$('al').querySelector(`[data-kind="${id}"][data-w="${w}"]`)?.focus();return}
+ if(b.dataset.weg){if(sicher!==b.dataset.weg){sicher=b.dataset.weg;zeige();return}const id=sicher;sicher=null;for(const d in A)if(id in A[d]){const{[id]:_,...rest}=A[d];A={...A,[d]:rest};merken('anwesend/'+d,rest)}liste(kinder().filter(x=>x.id!==id));return}
+ if(b.id==='zuranw'){$('anw').scrollIntoView();return}
+ if(b.id==='alleda'){const a=A[wahl]||{};eintrag(Object.fromEntries(kinder().filter(x=>!a[x.id]).map(x=>[x.id,'da'])));return}
+ if(b.id==='bearb'){bearbeiten=!bearbeiten;sicher=null;zeige();return}
+ if(b.id==='csv'){const T=plan.filter(x=>!x.frei&&A[x.d]&&Object.keys(A[x.d]).length),f=x=>'"'+(/^[=+@\-]/.test(x)?"'":'')+String(x).replace(/"/g,'""')+'"',z=[['Kind',...T.map(x=>dat(x.d).toLocaleDateString('de-DE'))],...kinder().map(k=>[k.name,...T.map(x=>NAMEN[A[x.d][k.id]]||'')])];dl.save({filename:'Anwesenheit Schach-AG '+S.aktiv+'.csv',data:new Blob(['\ufeff'+z.map(l=>l.map(f).join(';')).join('\r\n')],{type:'text/csv'})});return}
+ if(b.dataset.d){const ausListe=b.closest('#liste');wahl=b.dataset.d;$('am').textContent='';$('msg').textContent='';$('notiz').blur();zeige();if(ausListe)$('std').scrollIntoView();else $('weg').querySelector('[aria-pressed=true]').focus();return}
  if(b.id?.startsWith('s_')){const k=b.id.slice(2),alt=R[wahl]?.status===k;const n=alt?{status:null,offen:null}:{status:k,offen:k==='teil'?[3,4,5]:null};
   termin(n,alt?'Zurückgenommen.':{ok:'Gespeichert. Weiter geht es mit dem nächsten Thema.',teil:'Gespeichert. Der Rest steht beim nächsten Termin.',aus:'Gespeichert. Das Thema rückt auf den nächsten Termin.'}[k]);return}
  if(b.dataset.pdf){const n=`schach-woche-${String(plan.find(x=>x.d===wahl).w).padStart(2,'0')}-${b.dataset.pdf}.pdf`;try{await dl.save({filename:n,data:await pdf(n)})}catch(x){if(x===0||x instanceof TypeError)$('msg').textContent='Die Datei konnte nicht geladen werden. Öffne die Stunde in der SchachStunde.'}}});
@@ -196,6 +225,8 @@ const pdf=async n=>{const e=EIGEN&&$(n);if(e)return new Blob([Uint8Array.from(at
  let a=0,z=0;const da=()=>{if(a&&z){clearTimeout(uhr);bereit=true;los();abgleich()}};
  db.doc('plan/einstellungen').onSnapshot(s=>{const v=bild();S=s.exists?{...s.data()}:S;E=S.hj?.[S.aktiv]||{};if(a&&v===bild())return;a=1;da()},()=>{a=1;da()});
  db.doc('plan/kalender').onSnapshot(s=>{if(!s.exists)return;const v=bild();K={...K,...s.data()};if(bereit&&v!==bild())los();if(bereit)abgleich()},()=>{});
+ db.collection('gruppe').onSnapshot(s=>{const v=bild();GR=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(bereit&&v!==bild())los()},()=>{});
+ db.collection('anwesend').onSnapshot(s=>{const v=bild();A=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(bereit&&v!==bild())los()},()=>{});
  db.collection('termine').onSnapshot(s=>{const v=bild();R=Object.fromEntries(s.docs.map(d=>[d.id,{...d.data()}]));if(z&&v===bild())return;z=1;da()},()=>{z=1;da()});
 })();
 }
