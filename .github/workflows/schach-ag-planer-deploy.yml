@@ -1,0 +1,20 @@
+name: Schach-AG-Planer veröffentlichen
+on:
+  push:
+    branches: [main]
+    paths: ['workers/schach-ag-planer/**', '.github/workflows/schach-ag-planer-deploy.yml']
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Worker schach-ag-planer veröffentlichen
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 480e351e75c5fbf638b262039af377a1
+          workingDirectory: workers/schach-ag-planer
+          command: deploy

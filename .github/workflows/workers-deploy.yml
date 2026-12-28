@@ -2,7 +2,7 @@ name: Schach-Duell-Server veröffentlichen
 on:
   push:
     branches: [main]
-    paths: ['workers/**', '.github/workflows/workers-deploy.yml']
+    paths: ['workers/schach-duell/**', '.github/workflows/workers-deploy.yml']
   workflow_dispatch:
 jobs:
   deploy:

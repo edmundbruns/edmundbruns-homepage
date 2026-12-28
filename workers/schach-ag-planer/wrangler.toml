@@ -1,0 +1,23 @@
+name = "schach-ag-planer"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "./seite"
+binding = "SEITE"
+run_worker_first = true
+
+[vars]
+# Nur eine Pruefsumme, kein Schluessel. Der Startlink steht nicht im Archiv. Ohne SONNTAG_PRUEFSUMME ist der Zugang fuer den Sonntagslauf aus.
+START_PRUEFSUMME = "78e2087975d32835e44422e56587f4c2a6b8f64a74944f28b8e3e8d16e195a6a"
+SONNTAG_PRUEFSUMME = ""
+
+[[durable_objects.bindings]]
+name = "SPEICHER"
+class_name = "Speicher"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Speicher"]
