@@ -1,7 +1,7 @@
 // Schach-AG-Planer: private Seite mit Passwort. © Dr. Edmund Bruns
 import { DurableObject } from 'cloudflare:workers';
 
-const PFAD = /^(plan\/(einstellungen|stand|kalender)|termine\/\d{4}-\d{2}-\d{2}|anwesend\/\d{4}-\d{2}-\d{2}|gruppe\/\d{4}-[12])$/;
+const PFAD = /^(plan\/(einstellungen|stand|kalender)|(termine|anwesend)\/\d{4}-\d{2}-\d{2}(-[b-z])?|gruppe\/\d{4}-[12](-[b-z])?)$/; // -b, -c ... = weitere Kurse im selben Halbjahr
 const TAGE = 180;
 const enc = new TextEncoder();
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -35,13 +35,14 @@ export class Speicher extends DurableObject {
   async abmelden() { for (const k of (await this.s.list({ prefix: 'sitzung:' })).keys()) await this.s.delete(k); }
   async alles() { return Object.fromEntries([...(await this.s.list({ prefix: 'd:' }))].map(([k, v]) => [k.slice(2), v])); }
   async setzen(p, v) { await this.s.put('d:' + p, v); if (/^(gruppe|anwesend)/.test(p) && !(await this.s.getAlarm())) await this.s.setAlarm(Date.now() + 7 * 864e5); }
+  async loeschen(p) { await this.s.delete('d:' + p); }
   // Kinderlisten und Anwesenheit loeschen sich nach dem Halbjahr: 1. Halbjahr am 1. Mai, 2. Halbjahr am 1. Oktober.
   async alarm() {
     const heute = new Date().toISOString().slice(0, 10); let rest = 0;
     const frist = (j, h) => h === 1 ? `${j + 1}-05-01` : `${j + 1}-10-01`;
     for (const k of (await this.s.list({ prefix: 'd:' })).keys()) {
       let m, ende;
-      if ((m = k.match(/^d:gruppe\/(\d{4})-([12])$/))) ende = frist(+m[1], +m[2]);
+      if ((m = k.match(/^d:gruppe\/(\d{4})-([12])(-[b-z])?$/))) ende = frist(+m[1], +m[2]);
       else if ((m = k.match(/^d:anwesend\/(\d{4})-(\d{2})/))) { const j = +m[1], mo = +m[2]; ende = mo >= 8 ? frist(j, 1) : mo === 1 ? frist(j - 1, 1) : frist(j - 1, 2); }
       else continue;
       if (heute >= ende) await this.s.delete(k); else rest++;
@@ -91,6 +92,10 @@ export default {
     }
     if (p === '/api/daten' && req.method === 'GET') return json(await sp.alles());
     if (p.startsWith('/api/doc/') && req.method === 'PUT') return speichern(req, sp, p.slice(9));
+    if (p.startsWith('/api/doc/') && req.method === 'DELETE') { // nur zum Loeschen eines Kurses
+      const d = p.slice(9); if (!PFAD.test(d) || d.startsWith('plan/')) return json({ fehler: 'unbekannt' }, 404);
+      await sp.loeschen(d); return json({ ok: 1 });
+    }
     if (p === '/api/abmelden' && req.method === 'POST') { await sp.abmelden(); return json({ ok: 1 }, 200, { 'Set-Cookie': '__Host-planer=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax' }); }
     if (schreibt || p.startsWith('/api/')) return json({ fehler: 'unbekannt' }, 404);
     const r = await env.SEITE.fetch(req), a = new Response(r.body, r); for (const k in KOPF) a.headers.set(k, KOPF[k]); return a;
@@ -98,7 +103,7 @@ export default {
 };
 async function speichern(req, sp, pfad) {
   if (!PFAD.test(pfad)) return json({ fehler: 'unbekannt' }, 404);
-  const text = await req.text(); if (text.length > 100000) return json({ fehler: 'zu lang' }, 413);
+  const text = await req.text(); if (text.length > 500000) return json({ fehler: 'zu lang' }, 413);
   let v; try { v = JSON.parse(text); } catch { return json({ fehler: 'kein JSON' }, 400); }
   if (!v || typeof v !== 'object' || Array.isArray(v)) return json({ fehler: 'kein Objekt' }, 400);
   await sp.setzen(pfad, v); return json({ ok: 1 });
