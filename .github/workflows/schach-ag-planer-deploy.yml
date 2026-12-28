@@ -17,4 +17,5 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: 480e351e75c5fbf638b262039af377a1
           workingDirectory: workers/schach-ag-planer
+          wranglerVersion: '4.177.0'
           command: deploy

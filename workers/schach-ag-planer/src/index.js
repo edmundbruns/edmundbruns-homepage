@@ -48,7 +48,7 @@ const cookie = t => `__Host-planer=${t}; Path=/; Max-Age=${TAGE * 86400}; HttpOn
 
 export default {
   async fetch(req, env) {
-    const url = new URL(req.url), sp = env.SPEICHER.get(env.SPEICHER.idFromName('planer'));
+    const eu = env.SPEICHER.jurisdiction('eu'), url = new URL(req.url), sp = eu.get(eu.idFromName('planer'));
     const p = url.pathname, schreibt = req.method !== 'GET' && req.method !== 'HEAD';
     const roboter = (req.headers.get('Authorization') || '').match(/^Bearer (.{20,100})$/)?.[1];
     if (roboter) { // Sonntagslauf: darf lesen und nur die Kalenderdaten schreiben
