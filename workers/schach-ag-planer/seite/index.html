@@ -153,7 +153,7 @@ function packen(w){const n=anzahl();if(!n)return[];const p=Math.floor(n/2),o=[`$
  else o.push('1 × Ergebnisliste Aufsteiger-Runde');return o}
 const bild=()=>JSON.stringify([S,K.stand,GR,A,Object.keys(R).sort().map(k=>[k,R[k].status,R[k].notiz,R[k].thema,R[k].offen])]);
 // Kurzfassung des berechneten Plans, damit Claude sonntags den nächsten Termin lesen kann
-const stand=()=>({halbjahr:hj()?.name||null,gruppe:{klassen:E.klassen||[],vorkenntnisse:VOR.find(x=>x[0]===E.vor)?.[1]||null,kinder:E.kinder??null,maedchen:E.maedchen??null},termine:plan.filter(x=>!x.frei).map(x=>({datum:x.d,woche:x.w??null,thema:x.w==null?'Ausgefallen'+(x.grund?': '+x.grund:''):st(x.w).thema,fortsetzung:!!x.fort,offen:x.fort||[],hinweise:x.hin,packen:x.w==null?[]:packen(x.w)})),passtNichtMehr:raus.map(w=>st(w).thema)});
+const stand=()=>({halbjahr:hj()?.name||null,gruppe:{klassen:E.klassen||[],vorkenntnisse:VOR.find(x=>x[0]===E.vor)?.[1]||null,kinder:anzahl()??null,maedchen:E.maedchen??null},termine:plan.filter(x=>!x.frei).map(x=>({datum:x.d,woche:x.w??null,thema:x.w==null?'Ausgefallen'+(x.grund?': '+x.grund:''):st(x.w).thema,fortsetzung:!!x.fort,offen:x.fort||[],hinweise:x.hin,packen:x.w==null?[]:packen(x.w)})),passtNichtMehr:raus.map(w=>st(w).thema)});
 const sortiert=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(a=>[a,v[a]])):v);
 // Aendern sich Kalenderdaten, wird die Kurzfassung beim Oeffnen nachgezogen
 async function abgleich(){try{const d=await db?.doc('plan/stand').get?.();if(d&&!d.metadata?.fromCache&&!G&&hj()&&E.tag){rechne();const n=stand();if(!d.exists||sortiert(d.data())!==sortiert(n))await db.doc('plan/stand').set(n)}}catch(x){}}
@@ -171,7 +171,7 @@ function anwesenheit(t){const k=kinder(),a=A[t.d]||{},aus=t.s==='aus';$('anw').h
 const letzt={};
 function merken(pfad,daten){letzt[pfad]=daten;kette=kette.then(()=>{if(letzt[pfad]!==daten)return;return db.doc(pfad).set(daten).then(()=>{$('am').textContent='Gespeichert.'})}).catch(()=>{$('am').textContent='Nicht gespeichert. Prüfe die Verbindung und tippe noch einmal.'})}
 const eintrag=n=>{A={...A,[wahl]:{...(A[wahl]||{}),...n}};for(const k in A[wahl])if(!A[wahl][k])delete A[wahl][k];$('am').textContent='';anwesenheit(plan.find(x=>x.d===wahl));merken('anwesend/'+wahl,A[wahl])};
-const liste=k=>{GR={...GR,[S.aktiv]:{kinder:k}};zeige();merken('gruppe/'+S.aktiv,GR[S.aktiv])};
+const liste=k=>{GR={...GR,[S.aktiv]:{kinder:k}};zeige();merken('gruppe/'+S.aktiv,GR[S.aktiv]);kette=kette.then(abgleich)};
 $('neukind').addEventListener('submit',e=>{e.preventDefault();const n=$('kname').value.trim();if(!n)return;if(kinder().some(x=>x.name.toLowerCase()===n.toLowerCase())){$('am').textContent='Diesen Namen gibt es schon. Ergänze zum Beispiel einen Buchstaben.';return}
  bearbeiten=true;$('kname').value='';liste([...kinder(),{id:'k'+Date.now().toString(36),name:n}].sort((a,b)=>a.name.localeCompare(b.name,'de')));$('kname').focus()});
 let kette=Promise.resolve();

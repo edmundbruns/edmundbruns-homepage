@@ -68,6 +68,7 @@ export default {
       if (!env.SONNTAG_PRUEFSUMME || !gleich(await summe(roboter), env.SONNTAG_PRUEFSUMME)) return json({ fehler: 'kein Zugang' }, 401);
       if (req.method === 'GET' && p === '/api/daten') return json(Object.fromEntries(Object.entries(await sp.alles()).filter(([k]) => /^(plan|termine)\//.test(k))));
       if (req.method === 'PUT' && p === '/api/doc/plan/kalender') return speichern(req, sp, 'plan/kalender');
+      if (req.method === 'GET' && (p === '/stunden.json' || p === '/kalender-lesen.txt' || p === '/kalender.json')) { const r = await env.SEITE.fetch(new Request(url.origin + p)); return new Response(r.body, r); }
       return json({ fehler: 'nicht erlaubt' }, 403);
     }
     if (schreibt && req.headers.get('Origin') !== url.origin) return json({ fehler: 'fremde Herkunft' }, 403);

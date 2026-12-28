@@ -1,0 +1,35 @@
+# Liest den oeffentlichen Schulkalender der Ludgerusschule (Quelle: IServ) wie ein Besucher und gibt JSON aus.
+import json,os,re,datetime as D
+from playwright.sync_api import sync_playwright
+def jahrgaenge(t):
+    o=set()
+    for m in re.finditer(r'(?:Jahrg[aä]nge?|Jg\.?|Klassen?|Kl\.?|KL\.?)\s*((?:\d{1,2}[A-Za-z]?\s*(?:\+|-|–|,|und|/|u\.)?\s*)+)',t):
+        s=m.group(1)
+        for a,b in re.findall(r'(\d{1,2})\s*[-–]\s*(\d{1,2})',s): o|=set(range(int(a),int(b)+1))
+        o|={int(x) for x in re.findall(r'\d{1,2}',s)}
+    if not o and 'Grundschule' in t:o=set(range(1,5))
+    if not o and 'Oberschule' in t:o=set(range(5,11))
+    return sorted(x for x in o if 1<=x<=10)
+with sync_playwright() as p:
+    px=os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
+    k={'proxy':{'server':px}} if px else {}
+    if os.path.exists('/usr/bin/google-chrome'):k['executable_path']='/usr/bin/google-chrome'
+    g=p.chromium.launch(**k).new_page();g.goto('https://ludgerusschule-rhede.de/termine/',timeout=60000)
+    g.wait_for_selector('.ics-calendar li.event',state='attached',timeout=45000)
+    R=g.evaluate("()=>[...document.querySelectorAll('.ics-calendar li.event')].map(l=>[l.className,l.closest('td').querySelector('[id]').id.slice(-8),(l.querySelector('.time')||{}).textContent||'',(l.querySelector('.title')||l).textContent.trim().replace(/\\s+/g,' ')])")
+iso=lambda s:f'{s[:4]}-{s[4:6]}-{s[6:8]}'
+E={}
+for c,tag,z,t in R:
+    m=re.search(r'd(\d{8})_(\d{8})',c);von=bis=iso(tag)
+    if m:von=iso(m[1]);bis=str(D.date.fromisoformat(iso(m[2]))-D.timedelta(days=1))
+    h=re.findall(r'\d{1,2}:\d\d',z);h=[x.zfill(5) for x in h]
+    if h and not(h[0]<'15:30' and (h[1] if len(h)>1 else h[0])>'14:00'):continue
+    if re.search(r'schulfrei|unterrichtsfrei|ferien|p[aä]dagogischer? tag|schilf|studientag',t,re.I):a='frei'
+    elif re.search(r'konferenz|dienstbesprechung|elternsprech',t,re.I):a='hinweis'
+    elif not h and re.search(r'fahrt|entdeckertag|ausflug|gemeinschaftstage|kennlerntage|praktikum|projektwoche|projekttag|austausch|wandertag|sportfest|jugendspiele|profilfindung',t,re.I):a='weg'
+    elif h or re.search(r'prüfung',t,re.I):a='hinweis'
+    else:continue
+    j=jahrgaenge(t)
+    if a=='weg' and not j:a='hinweis'
+    E[(von,bis,t)]={'von':von,'bis':bis,'art':a,'jg':j,'titel':t+(f' ({h[0]} Uhr)' if h else ''),'quelle':'Schulkalender'}
+print(json.dumps(sorted(E.values(),key=lambda x:x['von']),ensure_ascii=False,indent=0))
